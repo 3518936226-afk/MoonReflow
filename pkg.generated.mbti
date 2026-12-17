@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "3518936226-afk/moonreflow"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn wrap(String, width~ : Int32, tab_stop? : Int32, ambiguous_wide? : Bool) -> Array[Row]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Row {
+  line : Int32
+  start : Int32
+  end : Int32
+  text : String
+  columns : Int32
+  substituted : Bool
+}
+
+// Type aliases
+
+// Traits
