@@ -21,6 +21,15 @@ pub struct Row {
   substituted : Bool
 }
 
+type Viewport
+pub fn Viewport::Viewport(width~ : Int32, height~ : Int32, tab_stop? : Int32, ambiguous_wide? : Bool, keep_lines? : Int32, cache_lines? : Int32) -> Self
+pub fn Viewport::append(Self, String) -> Unit
+pub fn Viewport::first_line(Self) -> Int32
+pub fn Viewport::last_line(Self) -> Int32
+pub fn Viewport::rows(Self) -> Array[Row]
+pub fn Viewport::source(Self, Int32) -> String?
+pub fn Viewport::work(Self) -> (Int64, Int64)
+
 // Type aliases
 
 // Traits

@@ -1,0 +1,126 @@
+///|
+priv struct Slot {
+  id : Int32
+  index : Wrap
+}
+
+///|
+/// A terminal transcript. The view starts at the live tail. Input is
+/// retained as source lines. Wrapping is demand-driven and cache-bounded.
+struct Viewport {
+  store : Store
+  policy : Policy
+  height : Int32
+  cache : FixedArray[Slot?]
+  mut scanned : Int64
+  mut builds : Int64
+}
+
+///|
+/// Width and height are clamped to 1..1048576. The retention limit
+/// includes the active line. Cache entries count hard lines.
+pub fn Viewport::Viewport(
+  width~ : Int32,
+  height~ : Int32,
+  tab_stop~ : Int32 = 8,
+  ambiguous_wide~ : Bool = false,
+  keep_lines~ : Int32 = 2147483647,
+  cache_lines~ : Int32 = 512,
+) -> Viewport {
+  {
+    store: Store::new(keep_lines.max(1)),
+    policy: policy(width, tab_stop, ambiguous_wide),
+    height: height.clamp(min=1, max=1_048_576),
+    cache: FixedArray::make(cache_lines.clamp(min=1, max=65536), None),
+    scanned: 0L,
+    builds: 0L,
+  }
+}
+
+///|
+/// Append decoded Unicode. CRLF is one break even across calls. Empty
+/// appends have no effect. No layout is computed until it is requested.
+pub fn Viewport::append(self : Viewport, text : String) -> Unit {
+  self.store.append(text)
+}
+
+///|
+/// The first retained hard line ID, initially zero.
+pub fn Viewport::first_line(self : Viewport) -> Int32 {
+  self.store.first()
+}
+
+///|
+/// The active hard line ID, including an empty line after a trailing break.
+pub fn Viewport::last_line(self : Viewport) -> Int32 {
+  self.store.last
+}
+
+///|
+/// Original text without the line terminator, or None for an absent ID.
+pub fn Viewport::source(self : Viewport, line : Int32) -> String? {
+  if line < self.first_line() || line > self.last_line() {
+    return None
+  }
+  if line == self.last_line() {
+    Some(self.store.tail.all())
+  } else {
+    Some(self.store.lines[line % self.store.capacity])
+  }
+}
+
+///|
+/// Cumulative UTF-16 units passed into wrapping and number of fresh
+/// hard-line layouts. Frame construction and ingestion are separate costs.
+pub fn Viewport::work(self : Viewport) -> (Int64, Int64) {
+  (self.scanned, self.builds)
+}
+
+///|
+fn Viewport::index(self : Viewport, line : Int32) -> Wrap {
+  let slot = line % self.cache.length()
+  let result = match self.cache[slot] {
+    Some(entry) if entry.id == line &&
+      entry.index.policy.width == self.policy.width => entry.index
+    _ => {
+      let index = Wrap::new(self.policy)
+      self.cache[slot] = Some({ id: line, index, })
+      self.builds += 1L
+      index
+    }
+  }
+  let size = self.store.length(line)
+  if result.size < size {
+    let text = self.store.range(line, result.size, size)
+    self.scanned += text.length().to_int64()
+    result.feed(text)
+  }
+  result
+}
+
+///|
+fn Viewport::row(self : Viewport, line : Int32, index : Wrap, i : Int32) -> Row {
+  index.materialize(
+    line,
+    i,
+    self.store.range(line, index.starts[i], index.end(i)),
+  )
+}
+
+///|
+/// Resolve only the lines needed for the visible frame, oldest first.
+pub fn Viewport::rows(self : Viewport) -> Array[Row] {
+  let out = []
+  let mut line = self.last_line()
+  while line >= self.first_line() && out.length() < self.height {
+    let index = self.index(line)
+    let mut i = index.starts.length() - 1
+    while i >= 0 && out.length() < self.height {
+      out.push(self.row(line, index, i))
+      i -= 1
+    }
+    line -= 1
+  }
+  out.rev_in_place()
+  out
+}
