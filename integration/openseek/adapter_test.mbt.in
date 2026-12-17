@@ -1,0 +1,43 @@
+///|
+test "an OpenSeek Surface can replace its current frame without replaying history" {
+  let v = @flow.Viewport(width=4, height=3)
+  v.append("log 1\nABC你Z\nlog 3")
+  assert_true(v.pin(line=1,offset=3,at=1))
+  let color : @style.Style = @style.error
+  let first = @reflow.render(v,width=4,height=3,style_for=fn(line) {
+    if line == 1 { color } else { @style.default }
+  })
+  assert_eq(first.height(),3)
+  assert_eq(first.line_at(0).text(),"ABC")
+  assert_eq(first.line_at(1).text(),"你Z")
+  assert_true(first.line_at(1).spans()[0].style() == color)
+  v.append("\n\nnew result\n")
+  let second = @reflow.render(v,width=5,height=3)
+  assert_eq(second.line_at(1).text(),"ABC你")
+  assert_eq(second.line_at(2).text(),"Z")
+  assert_eq(first.line_at(1).text(),"你Z")
+}
+
+///|
+test "shared input domain against OpenSeek Doc::layout at 41 widths" {
+  let corpus = [
+    "", "one", "你好", "ab中d", "one\r\ntwo\nthree", "line\rnext\r", "long".repeat(200),
+    "CLI: 数据→模型 → output", "foo/bar/baz.mbt:127", "e\u{301} 中文 hello",
+    "警告 👩🏽‍💻 update", "🇨🇳 🇺🇸", "x\n\nx\n", "🚀 build success",
+    "⚙️ build\n✓ 4/4", "⏺ tool \n└─ grep", "很多段需要换行的中文，审阅起来要流畅。",
+  ]
+  let mut count = 0
+  for raw in corpus {
+    let d = @doc.Doc([@doc.Text::plain(raw)])
+    let v = @flow.Viewport(width=2,height=1000)
+    v.append(raw)
+    for columns in 2..<43 {
+      let original = d.layout(width=columns).map(line => line.text())
+      let surface = @reflow.render(v,width=columns,height=1000)
+      let result = Array::makei(surface.height(),i => surface.line_at(i).text())
+      assert_true(result == original, msg="width=\{columns}, text=\{raw}")
+      count += 1
+    }
+  }
+  assert_eq(count,697)
+}

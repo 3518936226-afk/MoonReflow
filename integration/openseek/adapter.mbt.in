@@ -1,0 +1,16 @@
+///|
+/// Render a reflow viewport through OpenSeek's own styled Surface.
+/// Callers can style individual source lines, independent of soft breaks.
+pub fn render(
+  view : @flow.Viewport,
+  width~ : Int32,
+  height~ : Int32,
+  style_for~ : (Int32) -> @style.Style = _ => @style.default,
+) -> @surface.Surface {
+  view.resize(width~, height~)
+  let rows = view.rows().map(r => {
+    let span = @surface.Span(@displaytext.DisplayText(r.text), style=style_for(r.line))
+    @surface.Line([span])
+  })
+  @surface.Surface(width~, rows~, cursor=@surface.Cursor(row=0, col=0))
+}

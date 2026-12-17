@@ -1,0 +1,14 @@
+import {
+  "3518936226-afk/moonreflow" @flow,
+  "moonbit-community/displaytext",
+  "moonbitlang/openseek_tui/tui/internal/surface",
+  "moonbitlang/openseek_tui/tui/style",
+}
+
+import {
+  "3518936226-afk/moonreflow" @flow,
+  "moonbitlang/openseek_tui/tui/doc",
+  "moonbitlang/openseek_tui/tui/style",
+} for "test"
+
+supported_targets = "+native+wasm"

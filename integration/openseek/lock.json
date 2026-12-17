@@ -1,0 +1,46 @@
+{
+  "commit": "9b5f058a1642527a545d9e676281800f63c2ddab",
+  "repo": "https://github.com/moonbitlang/openseek",
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "openseek_tui/tui/doc/doc.mbt": "62b0be0b2a9cdd719d450736acd19f19f6774415347eef9a4607a0befe1c0d18",
+    "openseek_tui/tui/doc/doc_test.mbt": "ea698a67723281e36ff1c9620f5d1a5800888ee5f6e1647df74dc4e09809bad7",
+    "openseek_tui/tui/doc/moon.pkg": "5422387b1beab3852489f9cd59a25869b5b7bba1857bc4a558f3626865a1bdf0",
+    "openseek_tui/tui/doc/to_doc.mbt": "3440763b19ea245aa7ba96da6270379bb5fe51045e7ff98590e0e1abb425a181",
+    "openseek_tui/tui/internal/surface/exports.mbt": "202ec80cb6bdc1405ac4dc27609bf82cdd448ffb8db03fbb0ba310d025f542d3",
+    "openseek_tui/tui/internal/surface/moon.pkg": "83b957e622c05e71999c6050f01e9e2ae5eb3e53ad5b9e1196f2004176488ad9",
+    "openseek_tui/tui/internal/surface/surface.mbt": "c77e5acabd1918675292a1c3958d3a2f5dc0bb8a4488559560fe5dadfc45638b",
+    "openseek_tui/tui/internal/surface/surface_test.mbt": "7d9cb68170c05665fe33257d587763b16377f9a15d184c5de0e92fe643e1377b",
+    "openseek_tui/tui/internal/text/moon.pkg": "d5564e842284ef897ba87fdd3b196b5ac4f0625799823612593b85daf4f45f86",
+    "openseek_tui/tui/internal/text/sanitize_test.mbt": "cffddd2b3386ee6b47c42d26758ff7108007b1cad0d9562a7054b92d313594ce",
+    "openseek_tui/tui/internal/text/text.mbt": "2b7ec7d73b972efd95ae5906561cdc6d005b0874346f005fc606c11aaf3659ce",
+    "openseek_tui/tui/style/moon.pkg": "9984db12b72e38ffd6c8f7bfc691d24ff905bc058ffb1058d4a31d013e5563b7",
+    "openseek_tui/tui/style/style.mbt": "081b2c1590c99058e48fdadb251f057ed6a7e8f67ac7d8a6ba222aa978e8fff4"
+  },
+  "deps": {
+    "moonbit-community/tty": {
+      "version": "0.8.0",
+      "sha256": "f4e40665a7a3dfa3c763462fc91477d71710f9217c224ecd08b3497310502020",
+      "repo": "https://github.com/moonbit-community/tonyfettes-tty",
+      "license": "Apache-2.0"
+    },
+    "moonbit-community/displaytext": {
+      "version": "0.1.7",
+      "sha256": "48957c287460abab216c9354e923ff71ed904920b309010093aaf0aaccbcd256",
+      "repo": "https://github.com/moonbit-community/displaytext",
+      "license": "Apache-2.0"
+    },
+    "moonbit-community/unicodewidth": {
+      "version": "0.2.1",
+      "sha256": "4db67e5fee7d040eb60d84c9627232633b6fb8d7118773fa78288e3804ea6fd3",
+      "repo": "https://github.com/moonbit-community/unicodewidth.mbt",
+      "license": "Apache-2.0"
+    },
+    "moonbit-community/unicode-segmentation": {
+      "version": "0.6.0",
+      "sha256": "38ae64cb7f88368943986c4cb7f8a3613ceb1c145d3d412f37506629f5f512e6",
+      "repo": "https://github.com/moonbit-community/tonyfettes-unicode",
+      "license": "Apache-2.0"
+    }
+  }
+}
