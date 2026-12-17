@@ -3,7 +3,7 @@
 Only the moonc gen-test-info / build-package / link-core and moon generate-test-driver steps are
 taken from the official dry-run plan. Never invoke a shell on compiler output.
 """
-import os, sys, json, shlex, subprocess as sub, shutil
+import os, json, shlex, subprocess as sub
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -19,6 +19,19 @@ def native(root=ROOT, package=None, out=None):
         sub.run([moon,'bundle','--target','native','--warn-list','-a'],cwd=sdk/'lib/core',check=True)
     args=['build',package] if package else ['test']
     plan=run(moon,*args,'--release','--target','native','--dry-run',capture=True)
+    # -all-pkgs also supplies compiler-generated dependencies (e.g.
+    # #derive(Debug)). A dry run does not materialize that manifest.
+    run(moon,'check','--target','native','--release','-d')
+    folder=root/'_build/native/release'
+    manifest=json.loads((folder/'check/all_pkgs.json').read_bytes())
+    output_dir=folder/args[0]
+    output_dir.mkdir(parents=True,exist_ok=True)
+    for item in manifest['packages']:
+        artifact=Path(item['artifact'])
+        if artifact.is_relative_to(folder/'check'):
+            item['artifact']=str(output_dir/artifact.relative_to(folder/'check'))
+    local_manifest=output_dir/'native_packages.json'
+    local_manifest.write_text(json.dumps(manifest,ensure_ascii=False),'utf-8')
     binaries=[]
     for line in plan.splitlines():
         if ' gen-test-info ' not in line and ' build-package ' not in line and ' link-core ' not in line and ' generate-test-driver ' not in line:continue
@@ -32,7 +45,7 @@ def native(root=ROOT, package=None, out=None):
             program=compiler;key='-o'
         else:continue
         if '-all-pkgs' in args:
-            i=args.index('-all-pkgs'); del args[i:i+2]
+            args[args.index('-all-pkgs')+1]=local_manifest.as_posix()
         args=[a.replace('$MOON_HOME',sdk.as_posix()) for a in args]
         output=(root / args[args.index(key)+1]).resolve()
         if not output.is_relative_to(root/'_build'): raise ValueError(output)
