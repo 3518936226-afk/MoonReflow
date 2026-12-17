@@ -1,6 +1,6 @@
 ///|
 /// A Fenwick tree over 128-line pages. Each retained committed line has
-/// one 32-bit height. Only page aggregates need 64 bits. Physical slots
+/// one 32-bit entry. Only page aggregates need 64 bits. Physical slots
 /// follow a ring so eviction never shifts a prefix or renumbers a line.
 /// The active line is deliberately outside this tree.
 priv struct Directory {
@@ -9,7 +9,7 @@ priv struct Directory {
   // -1 means a width change invalidated even the empty prefix.
   mut next : Int32
   mut known : Int32
-  limits : Array[Int32]
+  limits : Array[ValidWidths]
   heights : Array[Int32]
   tree : Array[Int64]
 }
@@ -44,35 +44,81 @@ fn Directory::pages(self : Directory, count : Int32) -> Int64 {
 }
 
 ///|
-/// A positive code stores a height that depends on the current width.
-/// A nonpositive code stores the negated intrinsic width of a single
-/// unwrapped line without tabs or substitutions. For any window at
-/// least that wide, its height MUST stay one. Empty lines use zero.
+/// A positive value is an ordinary height with no proof. Otherwise the
+/// magnitude packs a 20-bit intrinsic cell count and (height - 1) in
+/// 11 bits. A larger entry always falls back to the ordinary height.
 fn fit_code(index : Wrap) -> Int32 {
   let rows = index.count()
-  if rows == 1 && !index.special {
-    if index.plain {
-      -index.size
-    } else {
-      -index.widths[0]
-    }
+  if rows > 2048 || index.special || !index.portable {
+    return rows
+  }
+  let mut cells = 0
+  if index.plain {
+    cells = index.size
   } else {
-    rows
+    for width in index.widths {
+      cells += width
+      if cells > 1_048_575 {
+        return rows
+      }
+    }
+  }
+  if cells > 1_048_575 {
+    return rows
+  }
+  -((cells << 11) | (rows - 1))
+}
+
+///|
+fn saved_height(code : Int32) -> Int32 {
+  if code > 0 {
+    code
+  } else {
+    (-code & 2047) + 1
   }
 }
 
 ///|
-fn needed(code : Int32) -> Int32 {
+/// Widths in this inclusive interval preserve a height, not particular
+/// break offsets. For k rows and W cells require
+///   (k-1) * w < W <= k * w - (k-1).
+/// A nonfinal row wastes at most one cell. A kth break would require
+/// the last two parts together to exceed w. See docs/ARCHITECTURE.md.
+fn lower(code : Int32) -> Int32 {
   if code > 0 {
-    1_048_577
+    return 1_048_577
+  }
+  let k = saved_height(code)
+  let cells = -code >> 11
+  if k == 1 {
+    cells
   } else {
-    -code
+    ((cells + 2 * (k - 1)) / k).max(2)
+  }
+}
+
+///|
+fn upper(code : Int32) -> Int32 {
+  if code > 0 {
+    return 0
+  }
+  let k = saved_height(code)
+  if k == 1 {
+    1_048_576
+  } else {
+    ((-code >> 11) - 1) / (k - 1)
   }
 }
 
 ///|
 fn Directory::height(self : Directory, i : Int32) -> Int32 {
-  self.heights[i].max(1)
+  saved_height(self.heights[i])
+}
+
+///|
+priv struct ValidWidths {
+  mut lo : Int32
+  mut hi : Int32
 }
 
 ///|
@@ -83,23 +129,33 @@ fn Directory::set_limit(
   previous : Int32,
 ) -> Unit {
   let page = slot >> 7
-  let next = needed(value)
+  let lo = lower(value)
+  let hi = upper(value)
   if page == self.limits.length() {
-    self.limits.push(next)
-  } else if next >= self.limits[page] {
-    self.limits[page] = next
-  } else if previous == self.limits[page] {
-    // On a decrease of the maximum, inspect just this page. Never
-    // discard the maximum of a different line on a partial rebuild.
+    self.limits.push({ lo, hi, })
+    return
+  }
+  let bounds = self.limits[page]
+  if previous != -2147483648 &&
+    (
+      (bounds.lo == lower(previous) && lo < bounds.lo) ||
+      (bounds.hi == upper(previous) && hi > bounds.hi)
+    ) {
+    // Recompute the intersection only when replacing an endpoint.
     let first = page << 7
-    let mut bound = 0
+    bounds.lo = 0
+    bounds.hi = 1_048_576
     for j in first..<(first + (self.heights.length() - first).min(128)) {
-      bound = bound.max(needed(self.heights[j]))
-      if bound == previous {
+      let code = self.heights[j]
+      bounds.lo = bounds.lo.max(lower(code))
+      bounds.hi = bounds.hi.min(upper(code))
+      if code > 0 {
         break
       }
     }
-    self.limits[page] = bound
+  } else {
+    bounds.lo = bounds.lo.max(lo)
+    bounds.hi = bounds.hi.min(hi)
   }
 }
 
@@ -109,12 +165,13 @@ fn Directory::reuse(self : Directory, w : Int32, budget : Int32) -> Int32 {
     return 0
   }
   let i = self.slot(self.next)
-  if self.limits[i >> 7] <= w {
+  let bounds = self.limits[i >> 7]
+  if bounds.lo <= w && w <= bounds.hi {
     // Never skip across the page, ring seam, initialization frontier or
     // caller's budget, even when every retained line is known to fit.
     let available = (128 - (i & 127)).min(self.capacity - i)
     available.min(self.known - self.next).min(budget)
-  } else if needed(self.heights[i]) <= w {
+  } else if lower(self.heights[i]) <= w && w <= upper(self.heights[i]) {
     1
   } else {
     0
@@ -128,7 +185,7 @@ fn Directory::invalidate(self : Directory, line : Int32) -> Unit {
   if line < self.known {
     let i = self.slot(line)
     self.heights[i] = self.height(i)
-    self.limits[i >> 7] = 1_048_577
+    self.limits[i >> 7] = { lo: 1_048_577, hi: 0, }
   }
 }
 
@@ -140,19 +197,19 @@ fn Directory::put(self : Directory, line : Int32, code : Int32) -> Unit {
     // Include older pages covered by the new Fenwick node.
     self.tree.push(self.pages(page - 1) - self.pages(page & (page - 1)))
   }
-  let mut previous = -1
+  let mut previous = -2147483648
   let old = if slot == self.heights.length() {
     self.heights.push(code)
     0
   } else {
     let prior = self.heights[slot]
-    previous = needed(prior)
+    previous = prior
     self.heights[slot] = code
-    prior.max(1)
+    saved_height(prior)
   }
   self.set_limit(slot, code, previous)
   self.known = self.known.max(line + 1)
-  let delta = (code.max(1) - old).to_int64()
+  let delta = (saved_height(code) - old).to_int64()
   if delta == 0L {
     return
   }
@@ -230,7 +287,7 @@ fn Directory::select(self : Directory, first : Int32, target : Int64) -> Cursor 
 /// Prepare exact scroll coordinates for at most `budget` more committed
 /// lines. Completion is explicit. New committed lines require another call,
 /// a tail-only append does not. A width change requires fresh validation.
-/// A certificate can skip guaranteed single rows without segmentation.
+/// A certificate can skip unchanged heights without segmentation.
 /// The budget counts hard lines, not time or the number of characters.
 pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
   let directory = match self.directory {
