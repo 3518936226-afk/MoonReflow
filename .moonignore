@@ -1,0 +1,13 @@
+work/
+out/
+evidence/
+tools/
+scripts/
+bench/
+examples/
+integration/
+fixtures/
+demo/
+ci/
+.github/
+.git/
