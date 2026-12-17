@@ -115,3 +115,37 @@ pub fn segments(text : String) -> String {
 pub fn columns(text : String, wide : Bool) -> Int32 {
   @cells.columns(text, ambiguous_wide=wide)
 }
+
+///|
+#export_name("edit")
+pub fn edit(
+  v : @flow.Viewport,
+  line : Int32,
+  start : Int32,
+  end : Int32,
+  insert : String,
+) -> Bool {
+  v.edit(line~, start~, end~, insert~)
+}
+
+///|
+#export_name("hit")
+pub fn hit(v : @flow.Viewport, y : Int32, x : Int32) -> String {
+  match v.hit(row=y, column=x) {
+    Some(a) => {
+      let result : Json = {
+        "line": Json(a.line),
+        "offset": Json(a.offset),
+        "at": Json(a.at),
+      }
+      result.stringify()
+    }
+    None => "null"
+  }
+}
+
+///|
+#export_name("cached")
+pub fn cached(v : @flow.Viewport) -> Double {
+  v.cached_rows().to_double()
+}
