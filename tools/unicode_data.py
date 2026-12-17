@@ -1,24 +1,37 @@
 """Build the two-level Unicode 17 property trie. No Python Unicode database used."""
 from pathlib import Path
-import hashlib,json,sys,urllib.request
+import hashlib,json,sys,urllib.request,zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'work/upstream/unicode'
 LOCK = ROOT / 'tools/unicode.lock.json'
 
-def inputs(fetch=False):
+ARCHIVE=ROOT/'fixtures/ucd17.zip'
+def inputs(fetch=False,pack=False):
     DATA.mkdir(exist_ok=True,parents=True)
     for item in json.loads(LOCK.read_text(encoding="utf-8")):
         p=DATA/Path(item["file"]).name
-        if not p.is_file() and fetch:
+        local=ROOT/'fixtures'/p.name
+        if p.name=='LICENSE.txt':local=ROOT/'LICENSE-UNICODE'
+        if fetch:
             with urllib.request.urlopen(item["url"], timeout=45) as r:
                 raw=r.read()
-        else:
+        elif local.is_file():
+            raw=local.read_bytes()
+        elif pack:
             raw=p.read_bytes()
+        else:
+            with zipfile.ZipFile(ARCHIVE) as z:raw=z.read(p.name)
         if hashlib.sha256(raw).hexdigest()!=item["sha256"]:
             raise SystemExit("Unicode input hash mismatch: "+p.name)
-        if not p.exists():
-            p.write_bytes(raw)
+        if not p.exists():p.write_bytes(raw)
+        elif p.read_bytes()!=raw:raise ValueError("Local UCD cache differs: "+p.name)
+    if pack:
+        with zipfile.ZipFile(ARCHIVE,'w',compression=zipfile.ZIP_DEFLATED) as z:
+            for item in json.loads(LOCK.read_text(encoding='utf-8')):
+                p=DATA/Path(item['file']).name
+                if (ROOT/'fixtures'/p.name).is_file():continue
+                z.writestr(zipfile.ZipInfo(p.name,(2026,1,1,0,0,0)),p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 
 def rows(name):
     for line in (DATA/(name+'.txt')).read_text(encoding='utf8').splitlines():
@@ -80,7 +93,7 @@ def generate():
     return source
 
 if __name__=='__main__':
-    inputs('--fetch' in sys.argv)
+    inputs('--fetch' in sys.argv,'--pack' in sys.argv)
     s=generate()
     p=ROOT/'cells/properties.mbt'
     if '--check' in sys.argv:

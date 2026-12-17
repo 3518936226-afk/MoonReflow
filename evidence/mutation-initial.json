@@ -1,0 +1,400 @@
+{
+  "type": "synthetic hand-selected faults",
+  "backend": "js",
+  "sources": "c7874d1fd402fa913a37603e71a491596976f1ce6c46ac49a0a23835de543263",
+  "control": {
+    "status": "passed",
+    "total": 75,
+    "failed": 0,
+    "witnesses": []
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "store.mbt",
+      "original": "self.cr && text[0].to_int() == 10",
+      "replacement": "self.cr && text[0].to_int() == 13",
+      "intent": "split CRLF",
+      "status": "killed",
+      "total": 75,
+      "failed": 4,
+      "witnesses": [
+        {
+          "location": "viewport_test.mbt:2",
+          "name": "streaming a partial final glyph cannot duplicate a row"
+        },
+        {
+          "location": "history_test.mbt:68",
+          "name": "an empty chunk between CR and LF preserves a single line break"
+        },
+        {
+          "location": "bound_test.mbt:2",
+          "name": "bounded ingestion refuses a too-long line without partial append or stale pin"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "file": "store.mbt",
+      "original": "if n == cap {",
+      "replacement": "if n > cap {",
+      "intent": "one extra source unit admitted",
+      "status": "killed",
+      "total": 75,
+      "failed": 2,
+      "witnesses": [
+        {
+          "location": "bound_test.mbt:2",
+          "name": "bounded ingestion refuses a too-long line without partial append or stale pin"
+        },
+        {
+          "location": "stream/decode_test.mbt:57",
+          "name": "a denied line can be retried without splitting the preceding scalar or moving the user"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "file": "layout.mbt",
+      "original": "self.before + n > self.policy.width",
+      "replacement": "self.before + n >= self.policy.width",
+      "intent": "exact fit wraps early",
+      "status": "killed",
+      "total": 75,
+      "failed": 18,
+      "witnesses": [
+        {
+          "location": "wrap_test.mbt:2",
+          "name": "display rows preserve grapheme boundaries and source coordinates"
+        },
+        {
+          "location": "viewport_test.mbt:2",
+          "name": "streaming a partial final glyph cannot duplicate a row"
+        },
+        {
+          "location": "scroll_test.mbt:2",
+          "name": "scroll one display row, pause at history, and resume at the tail"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "file": "layout.mbt",
+      "original": "self.widths[self.widths.length() - 1] = self.before\n",
+      "replacement": "self.widths[self.widths.length() - 1] = self.before + 1\n",
+      "intent": "provisional cluster leaks one column",
+      "status": "killed",
+      "total": 75,
+      "failed": 8,
+      "witnesses": [
+        {
+          "location": "wrap_test.mbt:2",
+          "name": "display rows preserve grapheme boundaries and source coordinates"
+        },
+        {
+          "location": "regression_test.mbt:2",
+          "name": "VS16 moving a provisional glyph must return its cells to the previous row"
+        },
+        {
+          "location": "regression_test.mbt:14",
+          "name": "a flag crossing a soft wrap leaves the preceding row at its real width"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "file": "layout.mbt",
+      "original": "(p.tab - col % p.tab).min(p.width - col)",
+      "replacement": "(p.tab - col % p.tab).min(p.width)",
+      "intent": "tab crosses right margin",
+      "status": "killed",
+      "total": 75,
+      "failed": 2,
+      "witnesses": [
+        {
+          "location": "hit_test.mbt:2",
+          "name": "a screen column maps to a source cluster and remains stable after arbitrary reflow"
+        },
+        {
+          "location": "history_test.mbt:43",
+          "name": "source survives visible control replacement and tabs do not split"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "file": "navigation.mbt",
+      "original": "a.at.min(self.height - 1)",
+      "replacement": "a.at.min(self.height)",
+      "intent": "height clamps one row too late",
+      "status": "survived",
+      "total": 75,
+      "failed": 0,
+      "witnesses": []
+    },
+    {
+      "id": "M07",
+      "file": "navigation.mbt",
+      "original": "d.next = -1",
+      "replacement": "d.next = self.first_line()",
+      "intent": "prematurely ready empty prefix",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "fit_test.mbt:58",
+          "name": "even a one-line directory is unavailable after a width change until measured"
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "file": "edit.mbt",
+      "original": "self.store.cr = false",
+      "replacement": "self.store.cr = true",
+      "intent": "collapse a newline across an edit",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "cr_test.mbt:2",
+          "name": "inserting text between a pending CR and a later LF interrupts the pair"
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "file": "edit.mbt",
+      "original": "d.invalidate(line)",
+      "replacement": "d.invalidate(line + 1)",
+      "intent": "discard the wrong prior proof",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "fit_test.mbt:32",
+          "name": "edits during a partial rebuild invalidate old fit proofs"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "file": "cells/scanner.mbt",
+      "original": "incb == 1 && self.indic == 2",
+      "replacement": "incb == 1 && self.indic == 0",
+      "intent": "lose Indic linker context",
+      "status": "killed",
+      "total": 75,
+      "failed": 19,
+      "witnesses": [
+        {
+          "location": "cells/official_test.mbt:2",
+          "name": "Unicode 17 grapheme vectors 1..32"
+        },
+        {
+          "location": "cells/official_test.mbt:330",
+          "name": "Unicode 17 grapheme vectors 65..96"
+        },
+        {
+          "location": "cells/official_test.mbt:494",
+          "name": "Unicode 17 grapheme vectors 97..128"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "file": "cells/scanner.mbt",
+      "original": "ep && self.pict == 2",
+      "replacement": "ep && self.pict == 1",
+      "intent": "break an emoji ZWJ sequence",
+      "status": "killed",
+      "total": 75,
+      "failed": 8,
+      "witnesses": [
+        {
+          "location": "cells/official_test.mbt:3282",
+          "name": "Unicode 17 grapheme vectors 641..672"
+        },
+        {
+          "location": "cells/official_test.mbt:3774",
+          "name": "Unicode 17 grapheme vectors 737..766"
+        },
+        {
+          "location": "cells/columns_test.mbt:2",
+          "name": "columns are a terminal policy for a complete cluster"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "file": "cells/scanner.mbt",
+      "original": "!(g == 6 && self.ri_odd)",
+      "replacement": "!(g == 6 && !self.ri_odd)",
+      "intent": "wrong flag parity",
+      "status": "killed",
+      "total": 75,
+      "failed": 22,
+      "witnesses": [
+        {
+          "location": "cells/official_test.mbt:2",
+          "name": "Unicode 17 grapheme vectors 1..32"
+        },
+        {
+          "location": "cells/official_test.mbt:166",
+          "name": "Unicode 17 grapheme vectors 33..64"
+        },
+        {
+          "location": "cells/official_test.mbt:330",
+          "name": "Unicode 17 grapheme vectors 65..96"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "file": "stream/decode.mbt",
+      "original": "lo = 144",
+      "replacement": "lo = 145",
+      "intent": "reject first valid supplementary range",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "stream/decode_test.mbt:34",
+          "name": "reject surrogate, overlong, out of range and unexpected continuations"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "file": "stream/decode.mbt",
+      "original": "hi = 159",
+      "replacement": "hi = 158",
+      "intent": "reject the last valid pre-surrogate page",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "stream/decode_test.mbt:34",
+          "name": "reject surrogate, overlong, out of range and unexpected continuations"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "file": "hit.mbt",
+      "original": "x <= col && col < x + n",
+      "replacement": "x <= col && col <= x + n",
+      "intent": "right boundary goes to previous cell",
+      "status": "killed",
+      "total": 75,
+      "failed": 2,
+      "witnesses": [
+        {
+          "location": "locate_test.mbt:2",
+          "name": "map each half of an emoji, a tab, a control and a combining cell back to visible source"
+        },
+        {
+          "location": "hit_test.mbt:2",
+          "name": "a screen column maps to a source cluster and remains stable after arbitrary reflow"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "file": "patch.mbt",
+      "original": "let delta = i - j",
+      "replacement": "let delta = j - i",
+      "intent": "reverse scroll translation",
+      "status": "killed",
+      "total": 75,
+      "failed": 2,
+      "witnesses": [
+        {
+          "location": "patch_test.mbt:21",
+          "name": "a pure scroll transports one new row, the fixed-grid fallback repaints every changed row"
+        },
+        {
+          "location": "patch_test.mbt:41",
+          "name": "every update exactly reproduces its frame with minimal changes for one shift"
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "file": "projection.mbt",
+      "original": "slot.index.size >= n",
+      "replacement": "slot.index.size > n",
+      "intent": "thrash on equal hot lines",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "projection_budget_test.mbt:2",
+          "name": "equal-sized lines do not steal each other's projection on every resize"
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "file": "rank.mbt",
+      "original": "cells + 2 * (k - 1)",
+      "replacement": "cells + (k - 1)",
+      "intent": "ignore slack due to wide clusters",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "envelope_test.mbt:22",
+          "name": "rounding by total width would undercount a wide cluster at the boundary"
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "file": "rank.mbt",
+      "original": "((-code >> 11) - 1) / (k - 1)",
+      "replacement": "(-code >> 11) / (k - 1)",
+      "intent": "incorrect upper endpoint",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "envelope_test.mbt:22",
+          "name": "rounding by total width would undercount a wide cluster at the boundary"
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "file": "find.mbt",
+      "original": "max_lines.min(self.last_line() - from + 1)",
+      "replacement": "(max_lines - 1).min(self.last_line() - from + 1)",
+      "intent": "skip the final line of the search budget",
+      "status": "killed",
+      "total": 75,
+      "failed": 1,
+      "witnesses": [
+        {
+          "location": "find_test.mbt:2",
+          "name": "literal search crosses soft wraps and fragment boundaries without moving the pin"
+        }
+      ]
+    }
+  ],
+  "restored": {
+    "status": "passed",
+    "total": 75,
+    "failed": 0,
+    "witnesses": []
+  },
+  "killed": 19,
+  "status": "FAIL"
+}
