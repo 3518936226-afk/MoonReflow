@@ -13,6 +13,7 @@ struct Viewport {
   mut height : Int32
   cache : FixedArray[Slot?]
   mut directory : Directory?
+  mut hot_id : Int32
   mut focus : Anchor?
   mut evicted : Bool
   mut scanned : Int64
@@ -35,6 +36,7 @@ pub fn Viewport::Viewport(
     policy: policy(width, tab_stop, ambiguous_wide),
     height: height.clamp(min=1, max=1_048_576),
     cache: FixedArray::make(cache_lines.clamp(min=1, max=65536), None),
+    hot_id: -1,
     directory: None,
     focus: None,
     evicted: false,
@@ -131,8 +133,8 @@ pub fn Viewport::work(self : Viewport) -> (Int64, Int64) {
 fn Viewport::index(self : Viewport, line : Int32) -> Wrap {
   let slot = line % self.cache.length()
   let result = match self.cache[slot] {
-    Some(entry) if entry.id == line &&
-      entry.index.policy.width == self.policy.width => entry.index
+    Some(entry) if entry.id == line && entry.index.project(self.policy) =>
+      entry.index
     _ => {
       let index = Wrap::new(self.policy)
       self.cache[slot] = Some({ id: line, index, })
@@ -143,6 +145,13 @@ fn Viewport::index(self : Viewport, line : Int32) -> Wrap {
   let size = self.store.length(line)
   if result.size < size {
     let text = self.store.range(line, result.size, size)
+    if result.size == 0 && size >= 256 {
+      if printable_ascii(text) {
+        result.plain = true
+      } else {
+        self.consider(line, result, size)
+      }
+    }
     self.scanned += text.length().to_int64()
     result.feed(text)
   }
@@ -154,7 +163,7 @@ fn Viewport::row(self : Viewport, line : Int32, index : Wrap, i : Int32) -> Row 
   index.materialize(
     line,
     i,
-    self.store.range(line, index.starts[i], index.end(i)),
+    self.store.range(line, index.start(i), index.end(i)),
   )
 }
 
@@ -169,7 +178,7 @@ pub fn Viewport::rows(self : Viewport) -> Array[Row] {
   let mut line = self.last_line()
   while line >= self.first_line() && out.length() < self.height {
     let index = self.index(line)
-    let mut i = index.starts.length() - 1
+    let mut i = index.count() - 1
     while i >= 0 && out.length() < self.height {
       out.push(self.row(line, index, i))
       i -= 1

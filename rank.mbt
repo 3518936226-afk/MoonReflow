@@ -136,7 +136,7 @@ pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
   let mut n = budget
   while n > 0 && directory.next < self.last_line() {
     let line = directory.next
-    let height = self.index(line).starts.length()
+    let height = self.index(line).count()
     directory.put(line, height)
     directory.next += 1
     n -= 1
@@ -152,7 +152,7 @@ pub fn Viewport::total_rows(self : Viewport) -> Int64? {
     return None
   }
   let prefix = d.before(self.first_line(), self.last_line())
-  Some(prefix + self.index(self.last_line()).starts.length().to_int64())
+  Some(prefix + self.index(self.last_line()).count().to_int64())
 }
 
 ///|
@@ -170,7 +170,7 @@ pub fn Viewport::row_number(
     offset <= self.store.length(line) else {
     return None
   }
-  let row = floor_index(self.index(line).starts, offset)
+  let row = self.index(line).locate(offset)
   Some(d.before(self.first_line(), line) + row.to_int64())
 }
 
@@ -184,12 +184,12 @@ pub fn Viewport::seek_row(self : Viewport, row : Int64) -> Bool {
   let prefix = d.before(self.first_line(), self.last_line())
   let dest = if row >= prefix {
     let line = self.last_line()
-    if row - prefix >= self.index(line).starts.length().to_int64() {
+    if row - prefix >= self.index(line).count().to_int64() {
       return false
     }
     Cursor::{ line, row: (row - prefix).to_int(), }
   } else {
     d.select(self.first_line(), row)
   }
-  self.pin(line=dest.line, offset=self.index(dest.line).starts[dest.row])
+  self.pin(line=dest.line, offset=self.index(dest.line).start(dest.row))
 }

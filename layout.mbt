@@ -33,7 +33,9 @@ fn policy(width : Int32, tab : Int32, wide : Bool) -> Policy {
 /// can change width after an append. Its previous wrapping decision is
 /// reversible in constant time, even for a long run of combining marks.
 priv struct Wrap {
-  policy : Policy
+  mut policy : Policy
+  mut projection : Projection?
+  mut plain : Bool
   scanner : @cells.Scanner
   starts : Array[Int32]
   widths : Array[Int32]
@@ -48,6 +50,8 @@ priv struct Wrap {
 ///|
 fn Wrap::new(p : Policy) -> Wrap {
   {
+    projection: None,
+    plain: false,
     policy: p,
     scanner: @cells.Scanner(ambiguous_wide=p.wide),
     starts: [0],
@@ -94,8 +98,24 @@ fn advance(p : Policy, k : Int32, column : Int32, cells : Int32) -> Int32 {
 
 ///|
 fn Wrap::feed(self : Wrap, text : String) -> Unit {
+  if self.plain {
+    if text.is_empty() {
+      return
+    }
+    if printable_ascii(text) {
+      ignore(self.scanner.push(text.get_char(text.length() - 1).unwrap()))
+      self.size += text.length()
+      self.cluster = self.size - 1
+      return
+    }
+    self.promote()
+  }
+  if self.projection is Some(_) && self.size > 2_097_152 - text.length() {
+    self.projection = None
+  }
   for ch in text {
-    if self.scanner.push(ch) {
+    let fresh = self.scanner.push(ch)
+    if fresh {
       self.before = self.widths[self.widths.length() - 1]
       self.cluster = self.size
       self.kind = kind(ch)
@@ -119,15 +139,22 @@ fn Wrap::feed(self : Wrap, text : String) -> Unit {
       self.widths[self.widths.length() - 1] = self.before + n
     }
     self.size += ch.utf16_len()
+    if self.projection is Some(tape) {
+      if self.kind != 0 || raw > 2 {
+        self.projection = None
+      } else {
+        tape.record(fresh, self.cluster, self.size, raw)
+      }
+    }
   }
 }
 
 ///|
 fn Wrap::end(self : Wrap, i : Int32) -> Int32 {
-  if i + 1 == self.starts.length() {
+  if i + 1 == self.count() {
     self.size
   } else {
-    self.starts[i + 1]
+    self.start(i + 1)
   }
 }
 
@@ -166,10 +193,14 @@ fn Wrap::materialize(self : Wrap, line : Int32, i : Int32, raw : String) -> Row 
   }
   {
     line,
-    start: self.starts[i],
+    start: self.start(i),
     end: self.end(i),
     text,
-    columns: self.widths[i],
+    columns: if self.plain {
+      raw.length()
+    } else {
+      self.widths[i]
+    },
     substituted,
   }
 }

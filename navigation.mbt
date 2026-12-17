@@ -92,7 +92,7 @@ fn Viewport::retreat(self : Viewport, from : Cursor, rows : Int32) -> Cursor {
   while left > row && line > self.first_line() {
     left -= row + 1
     line -= 1
-    row = self.index(line).starts.length() - 1
+    row = self.index(line).count() - 1
   }
   { line, row: (row - left).max(0), }
 }
@@ -100,7 +100,7 @@ fn Viewport::retreat(self : Viewport, from : Cursor, rows : Int32) -> Cursor {
 ///|
 fn Viewport::top_for(self : Viewport, a : Anchor) -> Cursor {
   let line = a.line
-  let row = floor_index(self.index(line).starts, a.offset)
+  let row = self.index(line).locate(a.offset)
   self.retreat({ line, row, }, a.at.min(self.height - 1))
 }
 
@@ -111,7 +111,7 @@ fn Viewport::from_top(self : Viewport, top : Cursor) -> Array[Row] {
   let out = []
   while line <= self.last_line() && out.length() < self.height {
     let index = self.index(line)
-    while i < index.starts.length() && out.length() < self.height {
+    while i < index.count() && out.length() < self.height {
       out.push(self.row(line, index, i))
       i += 1
     }
@@ -124,7 +124,7 @@ fn Viewport::from_top(self : Viewport, top : Cursor) -> Array[Row] {
 ///|
 fn Viewport::tail_top(self : Viewport) -> Cursor {
   let line = self.last_line()
-  let row = self.index(line).starts.length() - 1
+  let row = self.index(line).count() - 1
   self.retreat({ line, row, }, self.height - 1)
 }
 
@@ -134,7 +134,7 @@ fn Viewport::forward(self : Viewport, from : Cursor, rows : Int32) -> Cursor {
   let mut row = from.row
   let mut left = rows
   while left > 0 {
-    let available = self.index(line).starts.length() - row
+    let available = self.index(line).count() - row
     if left < available || line == self.last_line() {
       row += left.min(available - 1)
       break
@@ -172,6 +172,6 @@ pub fn Viewport::scroll(self : Viewport, delta : Int32) -> Unit {
     return
   }
   let line = next.line
-  let offset = self.index(line).starts[next.row]
+  let offset = self.index(line).start(next.row)
   ignore(self.pin(line~, offset~))
 }

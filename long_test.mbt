@@ -1,0 +1,48 @@
+///|
+test "a million printable ASCII units can change width without a character rescan" {
+  let s = "abcdefgh".repeat(125000)
+  let v = @moonreflow.Viewport(width=83, height=3)
+  v.append(s)
+  ignore(v.rows())
+  for w in [79, 131, 1, 130, 1024, 2] {
+    v.resize(width=w, height=3)
+    let visible = v.rows()
+    @debug.assert_eq(visible[2].end, 1000000)
+    @debug.assert_eq(visible[0].columns, w)
+  }
+  @debug.assert_eq(v.work(), (1000000L, 1L))
+}
+
+///|
+test "a digit at an ASCII wrap boundary can become a keycap in a later fragment" {
+  for n in [1, 2, 3, 4, 5, 6, 7, 8, 23, 64, 65, 511, 512, 1024] {
+    let s = "Z".repeat(n) + "4"
+    let v = @moonreflow.Viewport(width=6, height=2048)
+    v.append(s)
+    ignore(v.rows())
+    for w in [1, 3, 7] {
+      v.resize(width=w, height=2048)
+      @debug.assert_eq(v.rows(), @moonreflow.wrap(s, width=w))
+    }
+    v.append("\u{fe0f}\u{20e3}!")
+    @debug.assert_eq(
+      v.rows(),
+      @moonreflow.wrap(s + "\u{fe0f}\u{20e3}!", width=7),
+    )
+  }
+}
+
+///|
+test "cached mixed-width transcriptions should resize without resegmenting" {
+  let s = "Hello 中🚀👩🏽‍💻0e\u{301}x\u{200b}".repeat(140) + "✈"
+  let v = @moonreflow.Viewport(width=82, height=4000)
+  v.append(s)
+  ignore(v.rows())
+  for w in [2, 3, 4, 7, 9, 50, 65, 73, 23, 6] {
+    v.resize(width=w, height=4000)
+    @debug.assert_eq(v.rows(), @moonreflow.wrap(s, width=w))
+  }
+  @debug.assert_eq(v.work(), (s.length().to_int64(), 1L))
+  v.append("\u{fe0f}")
+  @debug.assert_eq(v.rows(), @moonreflow.wrap(s + "\u{fe0f}", width=6))
+}
