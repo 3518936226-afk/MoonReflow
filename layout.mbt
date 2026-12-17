@@ -45,6 +45,7 @@ priv struct Wrap {
   mut broke : Bool
   mut kind : Int32
   mut special : Bool
+  mut portable : Bool
 }
 
 ///|
@@ -62,6 +63,7 @@ fn Wrap::new(p : Policy) -> Wrap {
     broke: false,
     kind: 0,
     special: false,
+    portable: true,
   }
 }
 
@@ -139,12 +141,11 @@ fn Wrap::feed(self : Wrap, text : String) -> Unit {
       self.widths[self.widths.length() - 1] = self.before + n
     }
     self.size += ch.utf16_len()
-    if self.projection is Some(tape) {
-      if self.kind != 0 || raw > 2 {
-        self.projection = None
-      } else {
-        tape.record(fresh, self.cluster, self.size, raw)
-      }
+    if self.kind != 0 || raw > 2 {
+      self.portable = false
+      self.projection = None
+    } else if self.projection is Some(tape) {
+      tape.record(fresh, self.cluster, self.size, raw)
     }
   }
 }

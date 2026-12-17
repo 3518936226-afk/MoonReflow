@@ -1,0 +1,7 @@
+[3518936226-afk/moonreflow] test projection_budget_test.mbt:2 ("equal-sized lines do not steal each other's projection on every resize") failed: projection_budget_test.mbt:14:3-14:42@3518936226-afk/moonreflow FAILED: `(10240, 10) != (7168, 7)`
+diff:
+-(10240, 10) +(7168, 7)
+[3518936226-afk/moonreflow] test projection_budget_test.mbt:18 ("a larger ineligible line does not evict a useful projection") failed: projection_budget_test.mbt:30:3-30:42@3518936226-afk/moonreflow FAILED: `(10245, 10) != (7173, 7)`
+diff:
+-(10245, 10) +(7173, 7)
+Total tests: 66, passed: 64, failed: 2.

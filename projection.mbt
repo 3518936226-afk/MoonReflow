@@ -141,6 +141,7 @@ fn Viewport::consider(
   id : Int32,
   current : Wrap,
   n : Int32,
+  fully_scanned : Bool,
 ) -> Unit {
   if n < 1024 || n > 2_097_152 || self.policy.width == 1 {
     return
@@ -149,7 +150,8 @@ fn Viewport::consider(
     if self.cache[self.hot_id % self.cache.length()] is Some(slot) &&
       slot.id == self.hot_id &&
       slot.index.projection is Some(_) {
-      if slot.index.size > n {
+      // Do not displace a live table on a tie or for an unchecked suffix.
+      if !fully_scanned || slot.index.size >= n {
         return
       }
       slot.index.projection = None

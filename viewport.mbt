@@ -132,13 +132,13 @@ pub fn Viewport::work(self : Viewport) -> (Int64, Int64) {
 ///|
 fn Viewport::index(self : Viewport, line : Int32) -> Wrap {
   let slot = line % self.cache.length()
-  let mut resizing = false
+  let mut eligible_prefix = -1
   let result = match self.cache[slot] {
     Some(entry) if entry.id == line && entry.index.project(self.policy) =>
       entry.index
     _ => {
-      if self.cache[slot] is Some(old) && old.id == line {
-        resizing = true
+      if self.cache[slot] is Some(old) && old.id == line && old.index.portable {
+        eligible_prefix = old.index.size
       }
       let index = Wrap::new(self.policy)
       self.cache[slot] = Some({ id: line, index, })
@@ -152,8 +152,8 @@ fn Viewport::index(self : Viewport, line : Int32) -> Wrap {
     if result.size == 0 && size >= 256 {
       if printable_ascii(text) {
         result.plain = true
-      } else if resizing {
-        self.consider(line, result, size)
+      } else if eligible_prefix >= 0 {
+        self.consider(line, result, size, eligible_prefix == size)
       }
     }
     self.scanned += text.length().to_int64()
