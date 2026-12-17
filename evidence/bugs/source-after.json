@@ -1,0 +1,20 @@
+{
+  "seed": 20261218,
+  "steps": 80,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "versions": [
+    "18.0.0"
+  ],
+  "policyOverrides": [
+    "one cell per lone regional indicator"
+  ],
+  "status": "PASS",
+  "cases": 1,
+  "events": 1,
+  "distribution": {
+    "source": 1
+  },
+  "corpusSHA256": "717213bc135ea60ac926649375d0880437043371bc3b32aeab99472850c4f405"
+}

@@ -1,0 +1,524 @@
+{
+  "seed": 20261218,
+  "steps": 90,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "versions": [
+    "18.0.0"
+  ],
+  "policyOverrides": [
+    "one cell per lone regional indicator"
+  ],
+  "status": "FAIL",
+  "cases": 0,
+  "events": 0,
+  "case": 0,
+  "original": {
+    "width": 13,
+    "height": 1,
+    "tab": 12,
+    "cache": 5,
+    "keep": 10,
+    "events": [
+      [
+        "append",
+        "\n"
+      ],
+      [
+        "append",
+        "\u00df\u200b("
+      ],
+      [
+        "append",
+        "\u00e9"
+      ],
+      [
+        "append",
+        ")"
+      ],
+      [
+        "follow"
+      ],
+      [
+        "append",
+        "\u4f60"
+      ],
+      [
+        "append",
+        "\n\n"
+      ],
+      [
+        "append",
+        "\u200f"
+      ],
+      [
+        "append",
+        "\ud83c\udf4e"
+      ],
+      [
+        "resize",
+        5,
+        1
+      ],
+      [
+        "append",
+        "X\tz"
+      ],
+      [
+        "append",
+        "\ud83c\udfe0\u4f60\uff21\uff22"
+      ],
+      [
+        "append",
+        "\u200b\ud83c\udfe0"
+      ],
+      [
+        "resize",
+        19,
+        1
+      ],
+      [
+        "scroll",
+        2
+      ],
+      [
+        "scroll",
+        100
+      ],
+      [
+        "append",
+        "\ud83c\uddef\ud83c\uddf5\u2026123"
+      ],
+      [
+        "append",
+        "4\t"
+      ],
+      [
+        "pin",
+        2,
+        0,
+        0
+      ],
+      [
+        "source",
+        0
+      ],
+      [
+        "pin",
+        2,
+        0,
+        3
+      ],
+      [
+        "pin",
+        2,
+        0,
+        3
+      ],
+      [
+        "append",
+        "\u2026"
+      ],
+      [
+        "append",
+        "a"
+      ],
+      [
+        "append",
+        "\u009b"
+      ],
+      [
+        "pin",
+        1,
+        4,
+        0
+      ],
+      [
+        "append",
+        " "
+      ],
+      [
+        "resize",
+        10,
+        7
+      ],
+      [
+        "append",
+        "e"
+      ],
+      [
+        "append",
+        "\u0301\u202e\ud83d\udc4d\ud83c\udffd\u00df\u009b"
+      ],
+      [
+        "append",
+        "\r\n\n"
+      ],
+      [
+        "follow"
+      ],
+      [
+        "append",
+        "\n "
+      ],
+      [
+        "append",
+        "\r\n-"
+      ],
+      [
+        "append",
+        "\ud83c\udf4e\ud83c\udff3"
+      ],
+      [
+        "append",
+        "\ufe0f\u200d\ud83c\udf08"
+      ],
+      [
+        "pin",
+        6,
+        0,
+        2
+      ],
+      [
+        "scroll",
+        100
+      ],
+      [
+        "append",
+        "moon"
+      ],
+      [
+        "append",
+        ".b"
+      ],
+      [
+        "append",
+        "it"
+      ],
+      [
+        "scroll",
+        2
+      ],
+      [
+        "append",
+        "\u4f60"
+      ],
+      [
+        "append",
+        "\ud83d\udc68\u200d"
+      ],
+      [
+        "append",
+        "\ud83d\udc69\u200d"
+      ],
+      [
+        "append",
+        "\ud83d\udc67"
+      ],
+      [
+        "append",
+        "\u200d\ud83d\udc66"
+      ],
+      [
+        "resize",
+        10,
+        5
+      ],
+      [
+        "pin",
+        3,
+        14,
+        3
+      ],
+      [
+        "resize",
+        19,
+        7
+      ],
+      [
+        "append",
+        "\u2192\ud83c\udf4e\u2764\ufe0fmoon.bit\uff21\uff22\u202e"
+      ],
+      [
+        "resize",
+        6,
+        6
+      ],
+      [
+        "append",
+        "-1"
+      ],
+      [
+        "append",
+        "234"
+      ],
+      [
+        "append",
+        "\u00df\ud83c\udff3\ufe0f\u200d"
+      ],
+      [
+        "append",
+        "\ud83c\udf08\u597d"
+      ],
+      [
+        "scroll",
+        -100
+      ],
+      [
+        "resize",
+        11,
+        4
+      ],
+      [
+        "append",
+        "\u200b\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb\u2764\ufe0f\u009b\u53f0\u9636\ud83c\udde8\ud83c\uddf3"
+      ],
+      [
+        "append",
+        "\u009b\ud83c\udf4ee\u0301\ud83c\udde8\ud83c\uddf3\u001b[31m"
+      ],
+      [
+        "append",
+        "\u001b"
+      ],
+      [
+        "append",
+        "["
+      ],
+      [
+        "append",
+        "31m\ud83c\udf4e"
+      ],
+      [
+        "append",
+        "b\n\n"
+      ],
+      [
+        "append",
+        ""
+      ],
+      [
+        "pin",
+        5,
+        0,
+        2
+      ],
+      [
+        "scroll",
+        -3
+      ],
+      [
+        "scroll",
+        -2
+      ],
+      [
+        "append",
+        "moon.bit\ud83c\udde8\ud83c\uddf3e\u0301\u200f"
+      ],
+      [
+        "resize",
+        10,
+        4
+      ],
+      [
+        "append",
+        "\u00ea"
+      ],
+      [
+        "append",
+        "\u2026"
+      ],
+      [
+        "append",
+        "(\u00e9"
+      ],
+      [
+        "append",
+        ")"
+      ],
+      [
+        "append",
+        "e\u0301"
+      ],
+      [
+        "append",
+        "\u2026\u202e"
+      ],
+      [
+        "append",
+        ""
+      ],
+      [
+        "pin",
+        5,
+        0,
+        3
+      ],
+      [
+        "pin",
+        6,
+        1,
+        1
+      ],
+      [
+        "append",
+        "\u2705\ud83c\udff3\ufe0f"
+      ],
+      [
+        "append",
+        "\u200d"
+      ],
+      [
+        "append",
+        "\ud83c\udf08"
+      ],
+      [
+        "append",
+        "\u2705\r\n\ud83d\udc4d\ud83c\udffd\ud83c\uddef\ud83c\uddf5"
+      ],
+      [
+        "resize",
+        17,
+        4
+      ],
+      [
+        "scroll",
+        -3
+      ],
+      [
+        "source",
+        6
+      ],
+      [
+        "append",
+        "\u200b"
+      ],
+      [
+        "append",
+        "\r"
+      ],
+      [
+        "append",
+        "a\u001b"
+      ],
+      [
+        "append",
+        "[31mabc\u597d\u00ea"
+      ]
+    ]
+  },
+  "diff": {
+    "step": 19,
+    "category": "ret",
+    "expected": {
+      "rows": [
+        {
+          "line": 2,
+          "start": 0,
+          "end": 0,
+          "columns": 0,
+          "text": "",
+          "substituted": false
+        }
+      ],
+      "anchor": {
+        "line": 2,
+        "offset": 0,
+        "at": 0
+      },
+      "first": 0,
+      "last": 3,
+      "evicted": false,
+      "ret": ""
+    },
+    "actual": {
+      "rows": [
+        {
+          "line": 2,
+          "start": 0,
+          "end": 0,
+          "text": "",
+          "columns": 0,
+          "substituted": false
+        }
+      ],
+      "anchor": {
+        "line": 2,
+        "offset": 0,
+        "at": 0
+      },
+      "first": 0,
+      "last": 3,
+      "evicted": false,
+      "ret": [
+        ""
+      ]
+    }
+  },
+  "reduced": {
+    "trace": {
+      "width": 13,
+      "height": 1,
+      "tab": 12,
+      "cache": 5,
+      "keep": 10,
+      "events": [
+        [
+          "source",
+          0
+        ]
+      ]
+    },
+    "calls": 4,
+    "diff": {
+      "step": 0,
+      "category": "ret",
+      "expected": {
+        "rows": [
+          {
+            "line": 0,
+            "start": 0,
+            "end": 0,
+            "columns": 0,
+            "text": "",
+            "substituted": false
+          }
+        ],
+        "anchor": null,
+        "first": 0,
+        "last": 0,
+        "evicted": false,
+        "ret": ""
+      },
+      "actual": {
+        "rows": [
+          {
+            "line": 0,
+            "start": 0,
+            "end": 0,
+            "text": "",
+            "columns": 0,
+            "substituted": false
+          }
+        ],
+        "anchor": null,
+        "first": 0,
+        "last": 0,
+        "evicted": false,
+        "ret": [
+          ""
+        ]
+      }
+    }
+  },
+  "distribution": {
+    "append": 60,
+    "follow": 2,
+    "resize": 9,
+    "scroll": 8,
+    "pin": 9,
+    "source": 2
+  },
+  "corpusSHA256": "9fbcc3b5e2e63f4c2d4a319cfb36b3ab7c98d78e426c70aea71b76b03fd6eee4"
+}

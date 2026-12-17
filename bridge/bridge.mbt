@@ -52,7 +52,10 @@ pub fn scroll(v : @flow.Viewport, delta : Int32) -> Unit {
 ///|
 #export_name("source")
 pub fn source(v : @flow.Viewport, line : Int32) -> String {
-  Json(v.source(line)).stringify()
+  match v.source(line) {
+    Some(text) => Json(text).stringify()
+    None => "null"
+  }
 }
 
 ///|

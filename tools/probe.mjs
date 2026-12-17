@@ -1,0 +1,25 @@
+// JSON-lines transport for an external oracle. No layout logic lives here.
+import * as api from "../_build/js/release/build/bridge/bridge.js";
+import {createInterface} from "node:readline";
+
+function execute(trace) {
+  const {width,height,keep,cache,tab}=trace;
+  const v=api.create(width,height,keep,cache,tab,false);
+  return trace.events.map(([op,...args])=>{
+    let ret=null;
+    if(op==="append")api.append(v,args[0]);
+    else if(op==="pin")ret=!!api.pin(v,...args);
+    else if(op==="resize")api.resize(v,...args);
+    else if(op==="scroll")api.scroll(v,args[0]);
+    else if(op==="follow")api.follow(v);
+    else if(op==="source")ret=JSON.parse(api.source(v,args[0]));
+    else throw Error("Unknown event: "+op);
+    const {units,builds,...view}=JSON.parse(api.frame(v));
+    return {...view,ret};
+  });
+}
+const lines=createInterface({input:process.stdin,crlfDelay:Infinity});
+for await (const line of lines) {
+  try{process.stdout.write(JSON.stringify(execute(JSON.parse(line)))+"\n");}
+  catch(e){process.stdout.write(JSON.stringify({error:String(e)})+"\n");}
+}

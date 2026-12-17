@@ -1,0 +1,25 @@
+{
+  "seed": 20261218,
+  "steps": 90,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "versions": [
+    "18.0.0"
+  ],
+  "policyOverrides": [
+    "one cell per lone regional indicator"
+  ],
+  "status": "PASS",
+  "cases": 600,
+  "events": 54000,
+  "distribution": {
+    "append": 35162,
+    "follow": 2083,
+    "resize": 6653,
+    "scroll": 4451,
+    "pin": 4232,
+    "source": 1419
+  },
+  "corpusSHA256": "485223cd181b5c4d51431ae3460f6b10d8b4f6512d678f11ca8d5fce23bb1f20"
+}

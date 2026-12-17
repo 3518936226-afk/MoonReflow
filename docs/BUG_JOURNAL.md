@@ -14,3 +14,7 @@ The official [Emoji 17](https://www.unicode.org/Public/17.0.0/emoji/emoji-test.t
 ## R3 • Direction marks and spacing after substitution
 
 A direct test found that three out of twelve Bidi_Control values reached the displayed row. Expand the visible replacement rule to U+061C, U+200E and U+200F. A separate test with ESC and U+093E measured two columns although rendering the substituted row measured one. Standalone GCB SpacingMark no longer adds a cell in this profile. The original source stays accessible to callers, who must treat it as untrusted. The [before](../evidence/bugs/bidi-before.log) and [after](../evidence/bugs/bidi-after.log) logs cover these regressions. In the before log invisible direction controls are escaped for inspection.
+
+## R4 • A foreign interface must specify absence
+
+On seed 20261218, the first cross-language trace disagreed. Four deletion trials reduced it to asking for source line zero on an empty document. MoonBit's `Json(Option[String])` yielded an array containing an empty string. The JS contract needs a string for an empty but available line and null for a missing line. An explicit match now serializes that distinction. [Original and reduced traces](../evidence/bugs/source-before.json) · [Replay](../evidence/bugs/source-after.json). Run `python -B tools/oracle.py --replay evidence/bugs/source-before.json --out work/replay.json` after building the JS bridge.
