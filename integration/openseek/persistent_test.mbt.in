@@ -1,0 +1,27 @@
+///|
+test "persistent OpenSeek surface rows survive shifts, style changes and edits" {
+  let v = @flow.Viewport(width=12,height=3)
+  v.append("甲\n乙\n丙\n丁")
+  let renderer = @reflow.Renderer()
+  let before = renderer.frame(v,width=12,height=3)
+  assert_eq(renderer.rebuilt(),3)
+  assert_eq(before.line_at(0).text(),"乙")
+  v.append("\n戊")
+  let after = renderer.frame(v,width=12,height=3)
+  assert_eq(renderer.rebuilt(),1)
+  assert_eq(after.line_at(0).text(),"丙")
+  assert_eq(before.line_at(0).text(),"乙")
+  let changed = renderer.frame(v,width=12,height=3,style_for=id => {
+    if id==2 { @style.error } else { @style.default }
+  })
+  assert_eq(renderer.rebuilt(),1)
+  assert_true(changed.line_at(0).spans()[0].style()==@style.error)
+  assert_true(after.line_at(0).spans()[0].style()==@style.default)
+  assert_true(v.edit(line=3,start=0,end=1,insert="🧭"))
+  let edit = renderer.frame(v,width=12,height=3)
+  assert_eq(renderer.rebuilt(),2)
+  assert_eq(edit.line_at(1).text(),"🧭")
+  assert_eq(changed.line_at(1).text(),"丁")
+  ignore(renderer.frame(v,width=12,height=3))
+  assert_eq(renderer.rebuilt(),0)
+}

@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/bench",
+  "3518936226-afk/moonreflow" @flow,
+  "moonbitlang/openseek_tui/tui/doc",
+  "moonbitlang/openseek_tui/tui/internal/surface",
+  "moonbitlang/openseek_tui/tui/reflow",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "+wasm"

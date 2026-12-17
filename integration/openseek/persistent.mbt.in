@@ -1,0 +1,53 @@
+///|
+/// Retains only the previous visible frame. One renderer per display.
+/// Layout belongs to the caller's viewport. Colors are sampled on each
+/// frame so a theme change cannot reuse a stale OpenSeek span.
+struct Renderer {
+  mut source : Array[@flow.Row]
+  mut styles : Array[@style.Style]
+  mut lines : Array[@surface.Line]
+  mut changed : Int
+}
+
+///|
+pub fn Renderer::Renderer() -> Renderer {
+  { source: [],styles: [],lines: [],changed:0 }
+}
+
+///|
+/// Number of OpenSeek Line objects constructed by the last frame call.
+pub fn Renderer::rebuilt(self : Renderer) -> Int {
+  self.changed
+}
+
+///|
+pub fn Renderer::frame(
+  self : Renderer,
+  view : @flow.Viewport,
+  width~ : Int,
+  height~ : Int,
+  style_for~ : (Int) -> @style.Style = _ => @style.default,
+) -> @surface.Surface {
+  view.resize(width~,height~)
+  let source = view.rows()
+  let patch = @flow.diff(self.source,source)
+  let styles = source.map(r => style_for(r.line))
+  let mut next = 0
+  self.changed = 0
+  let lines = Array::makei(source.length(),i => {
+    let j = i+patch.shift
+    let dirty = next < patch.updates.length() && patch.updates[next].0 == i
+    if dirty { next += 1 }
+    if !dirty && styles[i] == self.styles[j] {
+      self.lines[j]
+    } else {
+      self.changed += 1
+      let span = @surface.Span(@displaytext.DisplayText(source[i].text), style=styles[i])
+      @surface.Line([span])
+    }
+  })
+  self.source = source
+  self.styles = styles
+  self.lines = lines
+  @surface.Surface(width~,rows=lines,cursor=@surface.Cursor(row=0,col=0))
+}

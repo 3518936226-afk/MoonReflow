@@ -1,0 +1,106 @@
+///|
+fn line(i : Int) -> String {
+  let part = match i%4 {
+    0 => " 🧭 确认是否有重复数据，保留时区与采集时间"
+    1 => " src/render.mbt   let next = layout(state, width)"
+    2 => " 分析提交记录，核对测试用例中的边界条件。"
+    _ => " file=observations.log step=7 passed=52"
+  }
+  i.to_string()+part
+}
+
+///|
+fn surface(rows : Array[@surface.Line], w : Int, h : Int) -> @surface.Surface {
+  let start = (rows.length()-h).max(0)
+  @surface.Surface(width=w,rows=rows[start:].to_owned(),cursor=@surface.Cursor(row=0,col=0))
+}
+
+///|
+fn tail(texts : Array[@doc.Text], w : Int,h : Int) -> @surface.Surface {
+  // Every hard line produces at least one row.
+  let first = (texts.length()-h).max(0)
+  surface(@doc.Doc(texts[first:].to_owned()).layout(width=w),w,h)
+}
+
+///|
+fn incremental(prev : @surface.Surface, fresh : @doc.Text, w : Int,h : Int) -> @surface.Surface {
+  let extra = @doc.Doc([fresh]).layout(width=w)
+  let keep = (h-extra.length()).clamp(min=0,max=prev.height())
+  let rows = Array::makei(keep,i => prev.line_at(prev.height()-keep+i))
+  rows.append(extra)
+  surface(rows,w,h)
+}
+
+///|
+fn check(a : @surface.Surface,b : @surface.Surface) -> Unit {
+  if a.height() != b.height() { abort("height mismatch") }
+  for i in 0..<a.height() {
+    if a.line_at(i).text() != b.line_at(i).text() { abort("text mismatch") }
+  }
+}
+
+///|
+fn run(n : Int, resizing : Bool) -> Unit {
+  let h = 24
+  let init = Array::makei(n,line)
+  let texts = init.map(@doc.Text::plain)
+  let full = @doc.Doc(texts)
+  let v = @flow.Viewport(width=66,height=h)
+  let v2 = @flow.Viewport(width=66,height=h)
+  let renderer = @reflow.Renderer()
+  v.append(init.join("\n"))
+  v2.append(init.join("\n"))
+  let mut held = tail(texts,66,h)
+  check(held,renderer.frame(v2,width=66,height=h))
+  check(held,@reflow.render(v,width=66,height=h))
+  for i in 0..<30 {
+    let w = if resizing { [33,80,56,41,64][i%5] } else { 66 }
+    let s = line(n+i)
+    let add = @doc.Text::plain(s)
+    let chunk = "\n"+s
+    if !resizing { texts.push(add) }
+    let mut all = held
+    let mut limited = held
+    let mut direct = held
+    let mut cached = held
+    let times = FixedArray::make(5,0.0)
+    // Rotate the timed operations to avoid a fixed order.
+    for j in 0..<5 {
+      let k = (i+j)%5
+      let t = @bench.monotonic_clock_start()
+      match k {
+        0 => {
+          let d = if resizing { full } else { @doc.Doc(texts) }
+          all = surface(d.layout(width=w),w,h)
+        }
+        1 => limited = tail(texts,w,h)
+        2 => {
+          if !resizing { v.append(chunk) }
+          direct = @reflow.render(v,width=w,height=h)
+        }
+        3 => {
+          if !resizing { v2.append(chunk) }
+          cached = renderer.frame(v2,width=w,height=h)
+        }
+        _ => if !resizing { held = incremental(held,add,w,h) }
+      }
+      times[k] = @bench.monotonic_clock_end(t)
+    }
+    check(all,limited)
+    check(all,direct)
+    check(all,cached)
+    if !resizing { check(all,held) }
+    if i >= 5 {
+      let mode = if resizing { "resize" } else { "append" }
+      println("MR \{mode} \{n} \{w} \{times[0]} \{times[1]} \{times[2]} \{times[3]} \{times[4]} \{renderer.rebuilt()}")
+    }
+  }
+}
+
+///|
+fn main {
+  for n in [256,4096] {
+    run(n,false)
+    run(n,true)
+  }
+}
