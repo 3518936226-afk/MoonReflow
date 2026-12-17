@@ -13,6 +13,10 @@ python -B tools/verify.py
 
 生成本机独立的 `work/verify-*/` 目录，包含每阶段日志、实际编译的离线包、测试消费者和报告。指定 `--out work/my-run` 时目录必须尚不存在。若需离线运行，先备好 SDK、编译器和所选附加套件。只要有一个阶段不符合预期，就返回非零状态。
 
+## 源码压缩包的路径
+
+请将源码解压到独立目录。若在其他仓库的被忽略子目录内执行，当前锁定版 `moon package` 可能成功退出却写出空 ZIP。此时 `tools/consumer.py` 会报错。对照检查 `git check-ignore -v README.md`，改在独立目录解压后重试。不要删除外层忽略规则。参见 [打包复验](BUG_JOURNAL.md#packaging)。
+
 ## Windows x64 完整复现
 
 使用 PowerShell 7，在新源码目录执行。请先安装 Python 3.14.4、Node 24.20.0（含 npm）和 GCC，原机使用 MinGW GCC 15.2.0。准备步骤会联网下载固定 SDK、core、Oracle 库、Chromium 和 TypeScript，安装范围限于项目 work 目录。请为测试和浏览器缓存预留磁盘空间。

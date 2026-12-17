@@ -10,7 +10,7 @@ MoonReflow 是面向终端应用、日志阅读器和 AI 对话记录的 MoonBit
 
 拿到离线体验包后双击 `MoonReflow.html`。默认把 48 列改成 36 列，观察同一个 🌘 在普通排版中下移 3 行、在右侧保持原位。也可以自己点选字形，改变列宽，再去阅读器载入本机 UTF-8 文本。数据在本地处理。
 
-已有锁定版 MoonBit、Python 和 Node 时，从源码根目录运行以下命令。
+请将源码解压到独立目录，避开其他仓库的 Git 忽略目录，防止打包时文件被跳过。已有锁定版 MoonBit、Python 和 Node 时，从源码根目录运行以下命令。
 
 ```sh
 moon test --target wasm-gc

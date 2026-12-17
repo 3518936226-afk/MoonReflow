@@ -54,3 +54,10 @@ The directory now has a distinct invalid state. Even a zero-budget measurement c
 原实现从 requestAnimationFrame 的回调直接继续下一批工作，下一批可能抢在绘制及输入事件之前。现将批次目标从 18 ms 缩到 8 ms，在绘制回调后另起任务继续，并为后台页保留计时器回退。8 ms 是检查点目标，超长单条记录仍可能超过它。
 
 [修复后 20 次](../evidence/browser/cancel-paint.log) 都在可取消期间收到点击，旧文档保持不变。[浏览器回归](../tools/viewer.py) 先实际点击取消三次，再跑完百万行并核对首尾。这验证了原机上的交互，极快的任务仍可能早于用户完成点击。
+
+<a id="packaging"></a>
+## R12 · 外层仓库忽略目录中的空包
+
+发行复验把 `git archive` 解压到父仓库忽略的 work 子目录，路径还包含中文和空格。JS、Wasm-GC、Wasm 测试通过。锁定版 `moon package --frozen` 返回成功，但 ZIP 的条目数为 0。消费者在导入之前拦截，缺失项包含 moon.mod、根包和 cells。
+
+同一路径、同一份源码，仅在这份一次性的测试副本中初始化独立 Git 边界，再次打包得到 72 个条目。因此无需移除中文、空格或修改外层配置。这里记录的是工具链与目录环境的组合行为，未修改 MoonBit SDK。验收程序继续拒绝空包，现在还会直接提示检查父级忽略规则。普通用户可直接解压到独立目录。

@@ -21,6 +21,9 @@ def assemble(zipfile_path,out):
     lib.mkdir(parents=True)
     with zipfile.ZipFile(zipfile_path) as z:
         names=set(z.namelist())
+        if not names:
+            raise ValueError('moon package produced an empty archive. Check parent .gitignore rules. '
+                             'Unpack in a standalone folder outside ignored directories, then retry.')
         required={'moon.pkg','moon.mod','rank.mbt','layout.mbt','cells/properties.mbt',
                   'cells/moon.pkg','stream/moon.pkg','LICENSE','LICENSE-UNICODE','README.md'}
         if not required<=names:raise AssertionError(required-names)
