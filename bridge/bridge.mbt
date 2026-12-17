@@ -9,6 +9,14 @@ pub fn create(
   tab : Int32,
   wide : Bool,
 ) -> @flow.Viewport {
+  require_value(
+    int32(width) &&
+    int32(height) &&
+    int32(keep) &&
+    int32(cache) &&
+    int32(tab) &&
+    flag(wide),
+  )
   @flow.Viewport(
     width~,
     height~,
@@ -22,18 +30,21 @@ pub fn create(
 ///|
 #export_name("append")
 pub fn append(v : @flow.Viewport, s : String) -> Unit {
+  require_value(scalar_text(s))
   v.append(s)
 }
 
 ///|
 #export_name("resize")
 pub fn resize(v : @flow.Viewport, w : Int32, h : Int32) -> Unit {
+  require_value(int32(w) && int32(h))
   v.resize(width=w, height=h)
 }
 
 ///|
 #export_name("pin")
 pub fn pin(v : @flow.Viewport, n : Int32, x : Int32, y : Int32) -> Bool {
+  guard int32(n) && int32(x) && int32(y) else { return false }
   v.pin(line=n, offset=x, at=y)
 }
 
@@ -46,12 +57,14 @@ pub fn follow(v : @flow.Viewport) -> Unit {
 ///|
 #export_name("scroll")
 pub fn scroll(v : @flow.Viewport, delta : Int32) -> Unit {
+  require_value(int32(delta))
   v.scroll(delta)
 }
 
 ///|
 #export_name("source")
 pub fn source(v : @flow.Viewport, line : Int32) -> String {
+  guard int32(line) else { return "null" }
   match v.source(line) {
     Some(text) => Json(text).stringify()
     None => "null"
@@ -103,6 +116,7 @@ pub fn frame(v : @flow.Viewport) -> String {
 ///|
 #export_name("wrap")
 pub fn wrap(text : String, w : Int32, tab : Int32, wide : Bool) -> String {
+  require_value(int32(w) && int32(tab) && flag(wide) && scalar_text(text))
   Json::array(
     @flow.wrap(text, width=w, tab_stop=tab, ambiguous_wide=wide).map(row),
   ).stringify()
@@ -111,12 +125,14 @@ pub fn wrap(text : String, w : Int32, tab : Int32, wide : Bool) -> String {
 ///|
 #export_name("segments")
 pub fn segments(text : String) -> String {
+  require_value(scalar_text(text))
   Json(@cells.boundaries(text)).stringify()
 }
 
 ///|
 #export_name("columns")
 pub fn columns(text : String, wide : Bool) -> Int32 {
+  require_value(flag(wide) && scalar_text(text))
   @cells.columns(text, ambiguous_wide=wide)
 }
 
@@ -129,12 +145,16 @@ pub fn edit(
   end : Int32,
   insert : String,
 ) -> Bool {
+  guard int32(line) && int32(start) && int32(end) && scalar_text(insert) else {
+    return false
+  }
   v.edit(line~, start~, end~, insert~)
 }
 
 ///|
 #export_name("hit")
 pub fn hit(v : @flow.Viewport, y : Int32, x : Int32) -> String {
+  guard int32(y) && int32(x) else { return "null" }
   match v.hit(row=y, column=x) {
     Some(a) => {
       let result : Json = {
@@ -157,12 +177,14 @@ pub fn cached(v : @flow.Viewport) -> Double {
 ///|
 #export_name("tryAppend")
 pub fn try_append(v : @flow.Viewport, text : String, cap : Int32) -> Bool {
+  guard int32(cap) && scalar_text(text) else { return false }
   v.try_append(text, max_line_units=cap)
 }
 
 ///|
 #export_name("measure")
 pub fn measure(v : @flow.Viewport, budget : Int32) -> Bool {
+  guard int32(budget) else { return false }
   v.measure(budget~)
 }
 
@@ -178,15 +200,14 @@ pub fn total_rows(v : @flow.Viewport) -> Double {
 ///|
 #export_name("seek")
 pub fn seek(v : @flow.Viewport, pos : Double) -> Bool {
-  pos >= 0.0 &&
-  pos <= 9007199254740991.0 &&
-  pos.to_int64().to_double() == pos &&
-  v.seek_row(pos.to_int64())
+  guard integral(pos) else { return false }
+  pos >= 0.0 && v.seek_row(pos.to_int64())
 }
 
 ///|
 #export_name("rank")
 pub fn rank(v : @flow.Viewport, line : Int32, offset : Int32) -> Double {
+  guard int32(line) && int32(offset) else { return -1.0 }
   match v.row_number(line~, offset~) {
     Some(n) => n.to_double()
     None => -1.0
@@ -217,6 +238,7 @@ fn failure(e : @stream.Failure) -> String {
 ///|
 #export_name("decode")
 pub fn decode(d : @stream.Decoder, buf : Bytes) -> String {
+  require_value(binary(buf))
   match d.push(buf) {
     Ok(s) => Json(s).stringify()
     Err(e) => failure(e)
@@ -231,6 +253,7 @@ pub fn ingest(
   buf : Bytes,
   cap : Int32,
 ) -> String {
+  require_value(binary(buf) && int32(cap))
   match d.append_to(v, buf, max_line_units=cap) {
     Ok(_) => "null"
     Err(e) => failure(e)
@@ -268,6 +291,7 @@ pub fn screen() -> Screen {
 ///|
 #export_name("update")
 pub fn update(s : Screen, v : @flow.Viewport, shift : Bool) -> String {
+  require_value(flag(shift))
   let rows = v.rows()
   let p = @flow.diff(s.rows, rows, allow_shift=shift)
   let (units, builds) = v.work()
@@ -294,6 +318,7 @@ pub fn update(s : Screen, v : @flow.Viewport, shift : Bool) -> String {
 ///|
 #export_name("locate")
 pub fn locate(v : @flow.Viewport, line : Int32, offset : Int32) -> String {
+  guard int32(line) && int32(offset) else { return "null" }
   match v.locate(line~, offset~) {
     Some(b) => {
       let out : Json = {

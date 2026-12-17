@@ -1,0 +1,54 @@
+// Call the low-level ABI directly. No TypeScript or public wrapper guards.
+import * as m from '../_build/js/release/build/bridge/bridge.js';
+import {strict as assert} from 'node:assert';
+const tests=[];
+function run(label,fn) {
+  try {fn();tests.push([label,true])}catch(e){tests.push([label,false,e.message.slice(0,180)])}
+}
+const make=()=>m.create(2,5,10,4,8,false);
+run('split surrogate before commit',()=>{
+  const v=make();
+  const accepted=m.tryAppend(v,'\ud83d',80);
+  m.frame(v);
+  const second=m.tryAppend(v,'\ude00',80);
+  const source=JSON.parse(m.source(v,0));
+  const row=JSON.parse(m.frame(v)).rows[0];
+  assert.deepEqual({accepted,second,source,end:row.end,text:row.text},{accepted:false,second:false,source:'',end:0,text:''});
+});
+run('NaN cannot mutate text or corrupt measured height',()=>{
+  const v=make();m.append(v,'abc\ndef');m.measure(v,10);m.frame(v);
+  const accepted=m.edit(v,NaN,0,1,'ZZZ');
+  assert.deepEqual([accepted,JSON.parse(m.source(v,0)),JSON.parse(m.frame(v)).rows.length,m.totalRows(v)],[false,'abc',4,4]);
+});
+run('fractional cell and line',()=>{
+  const v=make();m.append(v,'abc');
+  assert.equal(JSON.parse(m.hit(v,0.5,0)),null);
+  assert.equal(m.pin(v,0.5,0,0),false);
+  assert.equal(m.tryAppend(v,'xyz',3.5),false);
+});
+run('all foreign coordinate calls reject non-Int32',()=>{
+  const v=make();m.append(v,'abc\ndef');m.measure(v,10);
+  const initial=m.frame(v);
+  for(const n of [0.5,NaN,Infinity,-Infinity,2147483648,-2147483649,"0",true,null,undefined]) {
+    assert.equal(m.edit(v,n,0,1,'Z'),false);assert.equal(m.edit(v,0,n,1,'Z'),false);
+    assert.equal(m.pin(v,0,0,n),false);assert.equal(m.rank(v,n,0),-1);
+    assert.equal(m.source(v,n),'null');assert.equal(m.locate(v,0,n),'null');
+    assert.equal(m.measure(v,n),false);assert.equal(m.tryAppend(v,'x',n),false);
+    assert.throws(()=>m.resize(v,n,3));assert.throws(()=>m.scroll(v,n));
+    assert.throws(()=>m.create(8,n,8,8,8,true));
+    assert.equal(m.frame(v),initial);
+  }
+});
+run('well-formed strings and bytes only',()=>{
+  const v=make(),d=m.decoder();
+  for(const bad of ['\ud83d','q\udfff','\ud83d\t',null,undefined,1,{}]) {
+    assert.equal(m.tryAppend(v,bad,80),false);assert.equal(m.edit(v,0,0,0,bad),false);
+    assert.throws(()=>m.append(v,bad));assert.throws(()=>m.wrap(bad,4,8,false));
+    assert.throws(()=>m.segments(bad));assert.throws(()=>m.columns(bad,false));
+  }
+  assert.throws(()=>m.ingest(d,v,[256],12));assert.throws(()=>m.decode(d,{}));
+  assert.equal(m.position(d),0);assert.equal(m.tryAppend(v,'😀',8),true);
+  assert.equal(JSON.parse(m.source(v,0)),'😀');
+});
+for(const test of tests)console.log(JSON.stringify(test));
+if(tests.some(([,ok])=>!ok))process.exitCode=1;

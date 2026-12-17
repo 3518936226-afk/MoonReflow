@@ -1,0 +1,5 @@
+["split surrogate before commit",false,"Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   accepted: true,\n+   end: 1,\n+   second: true,\n+   source: '😀',\n-   accepted: false,\n-   end: 0,\n-   second:"]
+["NaN cannot mutate text or corrupt measured height",false,"Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   true,\n+   'ZZZbc',\n+   5,\n-   false,\n-   'abc',\n    4,\n-   4\n  ]\n"]
+["fractional cell and line",false,"Cannot read properties of undefined (reading 'columns')"]
+["all foreign coordinate calls reject non-Int32",false,"Expected values to be strictly equal:\n\ntrue !== false\n"]
+["well-formed strings and bytes only",false,"Expected values to be strictly equal:\n\ntrue !== false\n"]
