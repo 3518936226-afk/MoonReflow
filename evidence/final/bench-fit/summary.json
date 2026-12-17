@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "profile": "full",
+  "base": "dfb8d189c002351f671c2d5833607996ae44eedb",
+  "current": "81bafd8ce804687fce61dd06fc5189229f12a01121470c57421276b3ae07abcf",
+  "profiles": {
+    "flat": {
+      "sha256": "d26865373024be06fc437ef10a23073d826d7b39feca54d27ceb9483b4e26114",
+      "base": {
+        "lines": 1000000,
+        "cold_ms": 690.0214,
+        "resize_ms": 632.3267,
+        "builds_with_frame": 1000000,
+        "units_with_frame": 31250000
+      },
+      "current": {
+        "lines": 1000000,
+        "cold_ms": 697.3197,
+        "resize_ms": 0.1035,
+        "builds_with_frame": 24,
+        "units_with_frame": 750
+      }
+    },
+    "sparse": {
+      "sha256": "69184e58c37809fb3224d03f61dfa42f28a9104120a82227cd31d72ca1db2733",
+      "base": {
+        "lines": 1000000,
+        "cold_ms": 688.7117,
+        "resize_ms": 679.5338,
+        "builds_with_frame": 1000000,
+        "units_with_frame": 31525359
+      },
+      "current": {
+        "lines": 1000000,
+        "cold_ms": 714.8647,
+        "resize_ms": 13.6721,
+        "builds_with_frame": 3913,
+        "units_with_frame": 397642
+      }
+    },
+    "wrapped": {
+      "sha256": "ba1fc2ed59afcbc8c83c03fbeff162cb71a5f7b60314166d16cebb5d47510b4c",
+      "base": {
+        "lines": 30000,
+        "cold_ms": 37.2518,
+        "resize_ms": 38.6293,
+        "builds_with_frame": 30000,
+        "units_with_frame": 1860000
+      },
+      "current": {
+        "lines": 30000,
+        "cold_ms": 41.2181,
+        "resize_ms": 0.0101,
+        "builds_with_frame": 12,
+        "units_with_frame": 744
+      }
+    },
+    "churn": {
+      "sha256": "f3e1b87bd95ddb823c7edf520299c0cd070853df75ca47026fc6b95c0c9bca4a",
+      "base": {
+        "lines": 30000,
+        "cold_ms": 39.1984,
+        "resize_ms": 40.0898,
+        "builds_with_frame": 30000,
+        "units_with_frame": 1860000
+      },
+      "current": {
+        "lines": 30000,
+        "cold_ms": 38.7845,
+        "resize_ms": 58.9832,
+        "builds_with_frame": 30000,
+        "units_with_frame": 1860000
+      }
+    },
+    "tabs": {
+      "sha256": "4250af26aba0386d048991e65196fd32f4507542cf548e5261e3959b3c72f96f",
+      "base": {
+        "lines": 30000,
+        "cold_ms": 17.7152,
+        "resize_ms": 17.62,
+        "builds_with_frame": 30000,
+        "units_with_frame": 810000
+      },
+      "current": {
+        "lines": 30000,
+        "cold_ms": 17.8717,
+        "resize_ms": 17.8491,
+        "builds_with_frame": 30000,
+        "units_with_frame": 810000
+      }
+    }
+  }
+}

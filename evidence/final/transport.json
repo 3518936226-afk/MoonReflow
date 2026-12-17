@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "encoding": "uncompressed UTF-8 JSON",
+  "node": "v24.20.0",
+  "modes": {
+    "reset": {
+      "frames": 1,
+      "fullRows": 32,
+      "fullBytes": 4045,
+      "fixedRows": 32,
+      "fixedBytes": 4220,
+      "shiftRows": 32,
+      "shiftBytes": 4220
+    },
+    "scrollUp": {
+      "frames": 200,
+      "fullRows": 6400,
+      "fullBytes": 814533,
+      "fixedRows": 6400,
+      "fixedBytes": 849533,
+      "shiftRows": 200,
+      "shiftBytes": 53283
+    },
+    "held": {
+      "frames": 200,
+      "fullRows": 6400,
+      "fullBytes": 814600,
+      "fixedRows": 0,
+      "fixedBytes": 27800,
+      "shiftRows": 0,
+      "shiftBytes": 27800
+    },
+    "follow": {
+      "frames": 1,
+      "fullRows": 32,
+      "fullBytes": 4047,
+      "fixedRows": 32,
+      "fixedBytes": 4222,
+      "shiftRows": 32,
+      "shiftBytes": 4222
+    },
+    "tail": {
+      "frames": 200,
+      "fullRows": 6400,
+      "fullBytes": 809542,
+      "fixedRows": 6400,
+      "fixedBytes": 844542,
+      "shiftRows": 200,
+      "shiftBytes": 48292
+    },
+    "token": {
+      "frames": 200,
+      "fullRows": 6400,
+      "fullBytes": 896464,
+      "fixedRows": 355,
+      "fixedBytes": 83304,
+      "shiftRows": 200,
+      "shiftBytes": 60957
+    },
+    "resize": {
+      "frames": 200,
+      "fullRows": 6400,
+      "fullBytes": 914855,
+      "fixedRows": 6399,
+      "fixedBytes": 949710,
+      "shiftRows": 4439,
+      "shiftBytes": 698790
+    },
+    "resync": {
+      "frames": 1,
+      "fullRows": 32,
+      "fullBytes": 4966,
+      "fixedRows": 32,
+      "fixedBytes": 5141,
+      "shiftRows": 32,
+      "shiftBytes": 5141
+    }
+  },
+  "sha256": "77441aab63bd159088832845c077d5ccbfb1a2c82bfddc0da503ff6bf41f6ffa"
+}

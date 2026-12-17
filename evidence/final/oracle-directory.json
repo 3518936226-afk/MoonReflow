@@ -1,0 +1,27 @@
+{
+  "profile": "directory",
+  "seed": 130062,
+  "steps": 120,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "versions": [
+    "18.0.0"
+  ],
+  "policyOverrides": [
+    "one cell per lone regional indicator"
+  ],
+  "status": "PASS",
+  "cases": 800,
+  "events": 96000,
+  "distribution": {
+    "append": 19899,
+    "total": 10218,
+    "rank": 18904,
+    "resize": 9346,
+    "edit": 9442,
+    "seek": 18832,
+    "scroll": 9359
+  },
+  "corpusSHA256": "b0b3a2ac25a9f59dfc0519030437c3be60b3e2323d5351484a78c035cf85402e"
+}
