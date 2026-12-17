@@ -48,13 +48,34 @@ def hard(line,text,w,tab):
 
 def reference(trace):
     w,h,tab,keep=(trace[k] for k in ('width','height','tab','keep'))
-    anchor=None;gone=False;raw=""
+    anchor=None;gone=False;lines=[""];pending=False
     out=[]
     for op,*args in trace["events"]:
         ret=None
-        if op=="append":raw+=args[0]
+        if op in ('append','bounded'):
+            chunk=args[0]
+            s=chunk[1:] if pending and chunk.startswith('\n') else chunk
+            tail=NL.split(lines[-1]+s)
+            if op=='bounded':ret=max(map(u16,tail))<=args[1]
+            if ret is not False:
+                lines[-1:]=tail
+                if chunk:pending=chunk.endswith('\r')
         if op=="resize":w,h=args
-        lines=NL.split(raw)
+        if op=="edit":
+            i,x,y,insert=args
+            ret=False
+            if max(0,len(lines)-keep)<=i<len(lines) and x<=y and NL.search(insert) is None:
+                s=lines[i]
+                cuts={0:0,**{u16(s[:m.end()]):m.end() for m in MONO.finditer(s)}}
+                if x in cuts and y in cuts:
+                    ret=True
+                    alt=s[:cuts[x]]+insert+s[cuts[y]:]
+                    if alt!=s:
+                        if i==len(lines)-1:pending=False
+                        if anchor and anchor['line']==i and anchor['offset']>=x:
+                            pos=anchor['offset']
+                            anchor={**anchor,'offset':x if pos<y else pos+u16(insert)-(y-x)}
+                        lines[i]=alt
         last=len(lines)-1;first=max(0,len(lines)-keep)
         flat=[r for i in range(first,last+1) for r in hard(i,lines[i],w,tab)]
         if anchor and anchor['line']<first:
@@ -62,7 +83,10 @@ def reference(trace):
         if op=='pin':
             i,x,y=args
             ret=bool(first<=i<=last and 0<=x<=u16(lines[i]) and y>=0)
-            if ret:anchor=dict(line=i,offset=x,at=y);gone=False
+            if ret:
+                if x>0 and x==u16(lines[i]):
+                    x-=u16(MONO.findall(lines[i])[-1])
+                anchor=dict(line=i,offset=x,at=y);gone=False
         if op=='source':
             i=args[0];ret=lines[i] if first<=i<=last else None
         if op=='follow':anchor=None;gone=False
@@ -78,6 +102,19 @@ def reference(trace):
             elif dest!=top:
                 r=flat[dest];top=dest
                 anchor=dict(line=r['line'],offset=r['start'],at=0);gone=False
+        if op=='hit':
+            y,x=args
+            if 0<=y<h and top+y<len(flat) and x>=0:
+                r=flat[top+y];line=r['line'];left=r['start'];right=r['end']
+                row=lines[line].encode('utf-16-le')[left*2:right*2].decode('utf-16-le')
+                at=0
+                for unit in MONO.findall(row):
+                    n=width(unit)
+                    if unit=='\t':n=min(w-at,tab-at%tab)
+                    elif CONTROL.fullmatch(unit) or n>w:n=1
+                    if at<=x<at+n:
+                        ret=dict(line=line,offset=left,at=y);break
+                    left+=u16(unit);at+=n
         out.append(dict(rows=flat[top:top+h],anchor=anchor,first=first,last=last,evicted=gone,ret=ret))
     return out
 
@@ -87,7 +124,14 @@ def generate(rng,steps):
     es=trace["events"]; raw=''
     while len(es)<steps:
         choice=rng.random()
-        if choice<0.46:
+        if choice<0.06:
+            es.append(['hit',rng.randint(-1,6),rng.randint(-1,13)])
+        elif choice<0.13:
+            i=rng.choice([0,len(NL.split(raw))-1,rng.randrange(len(NL.split(raw)))])
+            x=rng.choice([0,0,1,2,4])
+            es.append(['edit',i,x,x+rng.choice([0,0,1,2]),rng.choice(["xyz","你","⭐️","\r","e\u0301","b",""])])
+        elif choice<0.18:es.append(['bounded',rng.choice(['\r','\n','abc','\r\n你','X\nlong','']),rng.choice([2,4,12,50])])
+        elif choice<0.49:
             text=''.join(rng.choices(ATOMS,k=rng.randint(0,7)))
             cuts=sorted(rng.sample(range(1,len(text)),k=min(max(len(text)-1,0),rng.randrange(4))))
             for a,b in zip([0]+cuts,cuts+[len(text)]):

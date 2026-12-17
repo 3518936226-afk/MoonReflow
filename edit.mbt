@@ -28,6 +28,8 @@ pub fn Viewport::edit(
   }
   let next = src[:start].to_owned() + insert + src[end:].to_owned()
   if line == self.last_line() {
+    // A real edit of the open line interrupts any pending CR/LF pair.
+    self.store.cr = false
     self.store.tail.parts.clear()
     self.store.tail.starts.clear()
     self.store.tail.size = 0

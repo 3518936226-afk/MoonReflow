@@ -26,3 +26,7 @@ With keep_lines=1, cache_lines=512, and a one-cell window, the first line of 8,1
 ## R6 • A pin at end of text followed the next message fragment
 
 Width 3, height 1, append `abc`, then pin line zero at UTF-16 offset 3. Appending `d` showed only the new letter. The old rule saved a one-past-the-end offset. The revised public rule saves the last cluster start on a nonempty line, so the previous text remains visible. [Before](../evidence/bugs/eol-before.log) · [After](../evidence/bugs/eol-after.log). We updated the independent model's placement rule for the new documented semantics. The earlier 54,000-frame result belongs to the previous contract.
+
+## R7 • An edit between CR and LF was swallowed into the next line
+
+After `a\r`, insert `b` on line 1 and append `\nc`. The pending CR flag collapsed two breaks across the real edit. A direct regression and the external model both found the issue. On seed 20261218 with 120 operations, 705 complete traces passed before the failure. An 83-trial deletion pass retained six events ([replay trace](../evidence/bugs/interrupted-cr.json)). It preserves the field that mismatched rather than guaranteeing a globally shortest trace. The three-event unit case is clearer. A changing edit to the active line now clears the flag. Rejected edits and no-ops leave it alone. [Unit failure](../evidence/bugs/cr-before.log) · [Unit recovery](../evidence/bugs/cr-after.log) · [Differential replay](../evidence/bugs/interrupted-cr-fixed.json).

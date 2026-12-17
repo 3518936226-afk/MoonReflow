@@ -1,0 +1,4 @@
+[3518936226-afk/moonreflow] test cr_test.mbt:2 ("inserting text between a pending CR and a later LF interrupts the pair") failed: cr_test.mbt:7:3-7:60@3518936226-afk/moonreflow FAILED: `["a", "bc"] != ["a", "b", "c"]`
+diff:
+["a", -"bc" +"b", +"c"]
+Total tests: 47, passed: 46, failed: 1.

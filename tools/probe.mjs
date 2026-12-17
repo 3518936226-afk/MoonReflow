@@ -8,6 +8,9 @@ function execute(trace) {
   return trace.events.map(([op,...args])=>{
     let ret=null;
     if(op==="append")api.append(v,args[0]);
+    else if(op==="edit")ret=!!api.edit(v,...args);
+    else if(op==="hit")ret=JSON.parse(api.hit(v,...args));
+    else if(op==="bounded")ret=!!api.tryAppend(v,...args);
     else if(op==="pin")ret=!!api.pin(v,...args);
     else if(op==="resize")api.resize(v,...args);
     else if(op==="scroll")api.scroll(v,args[0]);

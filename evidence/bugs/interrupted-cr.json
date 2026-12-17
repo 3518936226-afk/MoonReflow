@@ -1,0 +1,763 @@
+{
+  "seed": 20261218,
+  "steps": 120,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "versions": [
+    "18.0.0"
+  ],
+  "policyOverrides": [
+    "one cell per lone regional indicator"
+  ],
+  "status": "FAIL",
+  "cases": 705,
+  "events": 84600,
+  "case": 705,
+  "original": {
+    "width": 5,
+    "height": 6,
+    "tab": 12,
+    "cache": 32,
+    "keep": 10,
+    "events": [
+      [
+        "append",
+        "b"
+      ],
+      [
+        "follow"
+      ],
+      [
+        "append",
+        "a"
+      ],
+      [
+        "follow"
+      ],
+      [
+        "hit",
+        -1,
+        10
+      ],
+      [
+        "append",
+        "mo"
+      ],
+      [
+        "append",
+        "on.bit\n\n\ud83d\udc4d\ud83c\udffd\ud83d\udc4d\ud83c\udffd\u00df\u061c\u5e73"
+      ],
+      [
+        "append",
+        "\u5047\u540d"
+      ],
+      [
+        "append",
+        "\u00df"
+      ],
+      [
+        "append",
+        "\u597d\u2705\u2764\ufe0f\u009b\ud83c\udfe0"
+      ],
+      [
+        "scroll",
+        2
+      ],
+      [
+        "append",
+        "a\u0301"
+      ],
+      [
+        "append",
+        "\u0327"
+      ],
+      [
+        "append",
+        "-"
+      ],
+      [
+        "follow"
+      ],
+      [
+        "scroll",
+        -8
+      ],
+      [
+        "scroll",
+        2
+      ],
+      [
+        "hit",
+        -1,
+        9
+      ],
+      [
+        "scroll",
+        0
+      ],
+      [
+        "scroll",
+        1
+      ],
+      [
+        "hit",
+        0,
+        5
+      ],
+      [
+        "scroll",
+        -2
+      ],
+      [
+        "pin",
+        1,
+        0,
+        0
+      ],
+      [
+        "hit",
+        -1,
+        -1
+      ],
+      [
+        "source",
+        1
+      ],
+      [
+        "pin",
+        1,
+        0,
+        4
+      ],
+      [
+        "follow"
+      ],
+      [
+        "append",
+        " \u4e2d\uff01\u2708\ufe0f\u2708\ufe0f\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d"
+      ],
+      [
+        "append",
+        "\ud83d\udc66\ud83d\udc69\ud83c\udffd\u200d\ud83d\udcbb\u4e2d\uff01"
+      ],
+      [
+        "resize",
+        1,
+        1
+      ],
+      [
+        "follow"
+      ],
+      [
+        "resize",
+        2,
+        6
+      ],
+      [
+        "edit",
+        0,
+        0,
+        0,
+        "e\u0301"
+      ],
+      [
+        "scroll",
+        2
+      ],
+      [
+        "hit",
+        2,
+        -1
+      ],
+      [
+        "pin",
+        0,
+        9,
+        4
+      ],
+      [
+        "append",
+        "\ud83c\uddef\ud83c\uddf5\u4e2d\uff01"
+      ],
+      [
+        "append",
+        "\r"
+      ],
+      [
+        "append",
+        "\n"
+      ],
+      [
+        "append",
+        "moon"
+      ],
+      [
+        "append",
+        ".bita\u200b"
+      ],
+      [
+        "append",
+        "\t"
+      ],
+      [
+        "append",
+        "\ud83c\udde8\ud83c\uddf3\u200f"
+      ],
+      [
+        "append",
+        "\u597d"
+      ],
+      [
+        "bounded",
+        "abc",
+        50
+      ],
+      [
+        "append",
+        "moon.bi"
+      ],
+      [
+        "append",
+        "t"
+      ],
+      [
+        "resize",
+        19,
+        3
+      ],
+      [
+        "append",
+        "X\tzb"
+      ],
+      [
+        "scroll",
+        -3
+      ],
+      [
+        "edit",
+        1,
+        2,
+        2,
+        "e\u0301"
+      ],
+      [
+        "resize",
+        5,
+        6
+      ],
+      [
+        "append",
+        ""
+      ],
+      [
+        "scroll",
+        -3
+      ],
+      [
+        "append",
+        "\uff21\uff22\u202e"
+      ],
+      [
+        "resize",
+        9,
+        3
+      ],
+      [
+        "append",
+        "\u00ea"
+      ],
+      [
+        "append",
+        "("
+      ],
+      [
+        "append",
+        "\u00e9)"
+      ],
+      [
+        "append",
+        "\u2764\ufe0f"
+      ],
+      [
+        "scroll",
+        2
+      ],
+      [
+        "pin",
+        2,
+        55,
+        0
+      ],
+      [
+        "pin",
+        0,
+        0,
+        2
+      ],
+      [
+        "resize",
+        20,
+        3
+      ],
+      [
+        "append",
+        " \u202e\n"
+      ],
+      [
+        "append",
+        "\u0000\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d"
+      ],
+      [
+        "append",
+        "\ud83d\udc66\ud83c\udde8\ud83c\uddf3"
+      ],
+      [
+        "follow"
+      ],
+      [
+        "resize",
+        17,
+        1
+      ],
+      [
+        "append",
+        "\ud83c\udff3\ufe0f\u200d\ud83c\udf08\u2705a\u0301\u0327"
+      ],
+      [
+        "append",
+        "\u2705\u4f60b"
+      ],
+      [
+        "append",
+        "\u5e73\u5047\u540dmoon"
+      ],
+      [
+        "append",
+        "."
+      ],
+      [
+        "append",
+        "bit"
+      ],
+      [
+        "edit",
+        4,
+        2,
+        2,
+        "e\u0301"
+      ],
+      [
+        "scroll",
+        4
+      ],
+      [
+        "scroll",
+        2
+      ],
+      [
+        "append",
+        ""
+      ],
+      [
+        "hit",
+        1,
+        0
+      ],
+      [
+        "append",
+        "(\u00e9)moon.bit\u0000\u001b[31m\r"
+      ],
+      [
+        "hit",
+        0,
+        6
+      ],
+      [
+        "source",
+        -1
+      ],
+      [
+        "hit",
+        5,
+        8
+      ],
+      [
+        "edit",
+        5,
+        0,
+        0,
+        "\u2b50\ufe0f"
+      ],
+      [
+        "source",
+        2
+      ],
+      [
+        "append",
+        "\n"
+      ],
+      [
+        "append",
+        "(\u00e9)\u2026"
+      ],
+      [
+        "append",
+        "\u061c\u00ea\u5e73\u5047\u540d\u200f"
+      ],
+      [
+        "scroll",
+        -3
+      ],
+      [
+        "scroll",
+        100
+      ],
+      [
+        "edit",
+        0,
+        0,
+        2,
+        "xyz"
+      ],
+      [
+        "bounded",
+        "\n",
+        2
+      ],
+      [
+        "append",
+        "\u2708\ufe0fa"
+      ],
+      [
+        "append",
+        "bc-"
+      ],
+      [
+        "append",
+        "\ud83c\udff3\ufe0f"
+      ],
+      [
+        "append",
+        "\u200d\ud83c\udf08"
+      ],
+      [
+        "edit",
+        1,
+        2,
+        2,
+        "\u2b50\ufe0f"
+      ],
+      [
+        "append",
+        "\ud83c\udf4e\u00df\u5e73"
+      ],
+      [
+        "append",
+        "\u5047\u540d\n"
+      ],
+      [
+        "append",
+        "\u4e2d"
+      ],
+      [
+        "append",
+        "\uff01\ud83c\udde8\ud83c\uddf3"
+      ],
+      [
+        "append",
+        "moon.bit\u200f\ud83c\udde8\ud83c\uddf3"
+      ],
+      [
+        "append",
+        "-\u001b[31"
+      ],
+      [
+        "append",
+        "m"
+      ],
+      [
+        "resize",
+        17,
+        7
+      ],
+      [
+        "append",
+        "a\u0301\u0327"
+      ],
+      [
+        "scroll",
+        -100
+      ],
+      [
+        "resize",
+        12,
+        3
+      ],
+      [
+        "scroll",
+        -3
+      ],
+      [
+        "scroll",
+        -3
+      ],
+      [
+        "pin",
+        4,
+        5,
+        0
+      ],
+      [
+        "resize",
+        12,
+        4
+      ],
+      [
+        "hit",
+        6,
+        7
+      ],
+      [
+        "append",
+        "bX\t"
+      ],
+      [
+        "append",
+        "z"
+      ],
+      [
+        "resize",
+        9,
+        5
+      ],
+      [
+        "pin",
+        5,
+        18,
+        1
+      ],
+      [
+        "pin",
+        2,
+        57,
+        0
+      ],
+      [
+        "append",
+        "\ud83c\udde8\ud83c\uddf3moon"
+      ],
+      [
+        "append",
+        ".bitb"
+      ]
+    ]
+  },
+  "diff": {
+    "step": 85,
+    "category": "rows.line",
+    "expected": {
+      "rows": [
+        {
+          "line": 6,
+          "start": 0,
+          "end": 0,
+          "columns": 0,
+          "text": "",
+          "substituted": false
+        }
+      ],
+      "anchor": null,
+      "first": 0,
+      "last": 6,
+      "evicted": false,
+      "ret": null
+    },
+    "actual": {
+      "rows": [
+        {
+          "line": 5,
+          "start": 0,
+          "end": 2,
+          "text": "\u2b50\ufe0f",
+          "columns": 2,
+          "substituted": false
+        }
+      ],
+      "anchor": null,
+      "first": 0,
+      "last": 5,
+      "evicted": false,
+      "ret": null
+    }
+  },
+  "reduced": {
+    "trace": {
+      "width": 5,
+      "height": 6,
+      "tab": 12,
+      "cache": 32,
+      "keep": 10,
+      "events": [
+        [
+          "append",
+          "on.bit\n\n\ud83d\udc4d\ud83c\udffd\ud83d\udc4d\ud83c\udffd\u00df\u061c\u5e73"
+        ],
+        [
+          "append",
+          "\n"
+        ],
+        [
+          "append",
+          " \u202e\n"
+        ],
+        [
+          "append",
+          "(\u00e9)moon.bit\u0000\u001b[31m\r"
+        ],
+        [
+          "edit",
+          5,
+          0,
+          0,
+          "\u2b50\ufe0f"
+        ],
+        [
+          "append",
+          "\n"
+        ]
+      ]
+    },
+    "calls": 83,
+    "diff": {
+      "step": 5,
+      "category": "rows.line",
+      "expected": {
+        "rows": [
+          {
+            "line": 4,
+            "start": 0,
+            "end": 5,
+            "columns": 5,
+            "text": "(\u00e9)mo",
+            "substituted": false
+          },
+          {
+            "line": 4,
+            "start": 5,
+            "end": 10,
+            "columns": 5,
+            "text": "on.bi",
+            "substituted": false
+          },
+          {
+            "line": 4,
+            "start": 10,
+            "end": 15,
+            "columns": 5,
+            "text": "t??[3",
+            "substituted": true
+          },
+          {
+            "line": 4,
+            "start": 15,
+            "end": 17,
+            "columns": 2,
+            "text": "1m",
+            "substituted": false
+          },
+          {
+            "line": 5,
+            "start": 0,
+            "end": 2,
+            "columns": 2,
+            "text": "\u2b50\ufe0f",
+            "substituted": false
+          },
+          {
+            "line": 6,
+            "start": 0,
+            "end": 0,
+            "columns": 0,
+            "text": "",
+            "substituted": false
+          }
+        ],
+        "anchor": null,
+        "first": 0,
+        "last": 6,
+        "evicted": false,
+        "ret": null
+      },
+      "actual": {
+        "rows": [
+          {
+            "line": 3,
+            "start": 0,
+            "end": 2,
+            "text": " ?",
+            "columns": 2,
+            "substituted": true
+          },
+          {
+            "line": 4,
+            "start": 0,
+            "end": 5,
+            "text": "(\u00e9)mo",
+            "columns": 5,
+            "substituted": false
+          },
+          {
+            "line": 4,
+            "start": 5,
+            "end": 10,
+            "text": "on.bi",
+            "columns": 5,
+            "substituted": false
+          },
+          {
+            "line": 4,
+            "start": 10,
+            "end": 15,
+            "text": "t??[3",
+            "columns": 5,
+            "substituted": true
+          },
+          {
+            "line": 4,
+            "start": 15,
+            "end": 17,
+            "text": "1m",
+            "columns": 2,
+            "substituted": false
+          },
+          {
+            "line": 5,
+            "start": 0,
+            "end": 2,
+            "text": "\u2b50\ufe0f",
+            "columns": 2,
+            "substituted": false
+          }
+        ],
+        "anchor": null,
+        "first": 0,
+        "last": 5,
+        "evicted": false,
+        "ret": null
+      }
+    }
+  },
+  "distribution": {
+    "hit": 3782,
+    "append": 41673,
+    "resize": 10038,
+    "scroll": 8129,
+    "pin": 7334,
+    "source": 2477,
+    "follow": 3844,
+    "edit": 4338,
+    "bounded": 3105
+  },
+  "corpusSHA256": "6d62ab740db70fe90e9c78f0b96d9e1bafa411813b804a5e5b621a4775ad7c7b"
+}
