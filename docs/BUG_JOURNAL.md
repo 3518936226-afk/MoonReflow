@@ -46,3 +46,11 @@ Use two 1,024-unit lines with two-cell glyphs, height 128 and widths 90 through 
 A width change invalidates global coordinates until the caller invokes `measure`. While adding the fit optimization, a one-line viewport falsely satisfied the readiness check because the first invalid line equaled the active line. The partial-index oracle stopped after eight complete traces and reduced the next one in 20 trials to a measurement, resize, and attempted seek. The seek returned true and moved the reader out of live mode.
 
 The directory now has a distinct invalid state. Even a zero-budget measurement can revalidate an empty committed prefix. The prior cache data is only a source of proofs. [Original trace and reduction](../evidence/bugs/partial.json) · [Replay](../evidence/bugs/partial-fixed.json) · [Failing test](../evidence/bugs/partial-before.log) · [Passing test](../evidence/bugs/partial-after.log). The first version of the optimization and its performance limitations remain in the development record.
+
+## R11 · 百万行任务的取消按钮错过点击
+
+整体验收在浏览器阶段失败。页面已显示取消按钮，但在点击投递前工作已经完成。相同的真实指针流程运行 10 次有 6 次错过取消。记录见 [修复前](../evidence/browser/cancel-original.log)。
+
+原实现从 requestAnimationFrame 的回调直接继续下一批工作，下一批可能抢在绘制及输入事件之前。现将批次目标从 18 ms 缩到 8 ms，在绘制回调后另起任务继续，并为后台页保留计时器回退。8 ms 是检查点目标，超长单条记录仍可能超过它。
+
+[修复后 20 次](../evidence/browser/cancel-paint.log) 都在可取消期间收到点击，旧文档保持不变。[浏览器回归](../tools/viewer.py) 先实际点击取消三次，再跑完百万行并核对首尾。这验证了原机上的交互，极快的任务仍可能早于用户完成点击。
