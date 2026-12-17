@@ -108,6 +108,8 @@ fn Wrap::feed(self : Wrap, text : String) -> Unit {
     let n = advance(self.policy, self.kind, self.before, raw)
     self.broke = self.before > 0 && self.before + n > self.policy.width
     if self.broke {
+      // A VS16 or second regional indicator can move a previously fitting cluster.
+      self.widths[self.widths.length() - 1] = self.before
       self.starts.push(self.cluster)
       self.widths.push(n)
     } else {
