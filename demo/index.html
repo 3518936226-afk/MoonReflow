@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>MoonReflow · 重排对照与日志阅读器</title>
+<style>/*styles*/</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none"><defs>
+<symbol id="logo" viewBox="0 0 40 40">
+<path d="M2 20A18 18 0 0 1 36.9 13.8H22.8a9.1 9.1 0 0 0-7.5 4L7 29.8A17.8 17.8 0 0 1 2 20Z" fill="#2e45da"/>
+<path d="M38 20A18 18 0 0 1 9 34.2l9.9-14.1a5 5 0 0 1 4.1-2.2h14.9Z" fill="#667bff"/>
+<path d="m18.6 33 6.8-9.7h10.3A15.8 15.8 0 0 1 18.6 33Z" fill="#192e90"/>
+</symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h9v3M3 19h16l3-8H6Z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.8 2.8 0 1 1 4.5 2.2c-1.1.9-1.9 1.2-1.9 2.8m0 2.9v.1"/></symbol>
+<symbol id="anchor" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></symbol>
+<symbol id="fixed" viewBox="0 0 24 24"><path d="M3 5h17M3 12h17M3 19h17M6 3v18"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.4 7M3 4v6h6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 10 7 7 7-7M5 4l7 7 7-7"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="6.4"/><path d="m15 15 6 6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 1.5"/></symbol>
+</defs></svg>
+<header><div class="top shell">
+<div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>MoonReflow<span>0.1.0</span></div>
+<nav aria-label="工作模式">
+<button id="navCompare" aria-pressed="true">重排对照</button>
+<button id="navRead" aria-pressed="false">日志阅读器</button>
+</nav>
+<div class="actions">
+<button class="quiet" id="guide"><svg class="i"><use href="#help"/></svg><span>使用说明</span></button>
+<button class="primary" id="openFile"><svg class="i"><use href="#open"/></svg>打开文件</button>
+<input type="file" id="file" hidden>
+</div></div></header>
+<main class="shell">
+<noscript>本地工作台需要启用 JavaScript。请在支持 ES2022 的浏览器里打开该文件。</noscript>
+<section id="compare" aria-label="重排对照">
+<div class="intro">
+<div><h1>换行后，刚才读到哪了？</h1>
+<p>拖动列宽，观察同一处标记。点击 MoonReflow 窗口中的文字，换一个阅读位置。</p></div>
+<button id="demoReset" class="ghost"><svg class="i"><use href="#refresh"/></svg>重置对照</button>
+</div>
+<div class="bench">
+<div class="adjust">
+<div class="filetitle"><span class="statusdot"></span>月面观测记录<span class="sample">模拟数据</span></div>
+<div class="slider">
+<label for="columns">窗口列宽</label>
+<input type="range" min="22" max="54" step="1" value="36" id="columns">
+<output id="width" for="columns">36 列</output>
+</div>
+<button id="playTest" class="outline"><svg class="i"><use href="#play"/></svg><span>播放缩放</span></button>
+</div>
+<div class="pair" id="pair">
+<section class="screen reference">
+<div class="cap"><h2><svg class="i"><use href="#fixed"/></svg>固定屏幕行号</h2><span class="delta" id="drift"></span></div>
+<div class="mini" id="leftInfo"></div>
+<div class="display" id="oldRows" aria-label="按原物理行号定位"></div>
+</section>
+<div class="linkzone" aria-hidden="true"><svg id="curve" preserveAspectRatio="none"><defs>
+<linearGradient id="edge"><stop stop-color="#c46b2c"/><stop offset="1" stop-color="#334fe1"/></linearGradient></defs>
+<path id="linepath" fill="none" stroke="url(#edge)" stroke-width="2.4"/>
+<circle id="leftdot" r="4.5" fill="#c46b2c"/><circle id="rightdot" r="4.5" fill="#334fe1"/>
+</svg></div>
+<section class="screen active">
+<div class="cap"><h2><svg class="i"><use href="#anchor"/></svg>MoonReflow</h2><span class="delta" id="stable"></span></div>
+<div class="mini" id="rightInfo"></div>
+<div class="display" id="newRows" aria-label="按原文定位，可点击更改"></div>
+</section>
+</div>
+<div class="benchfoot"><span id="observation" aria-live="polite"></span><button class="link" id="tryReader">在阅读器打开这段记录 <svg class="i"><use href="#right"/></svg></button></div>
+</div>
+<p class="caption">两侧使用同一套 MoonBit 排版算法。左侧记住首个可见行的序号，右侧记住原文位置与期望屏幕行。<button class="link" id="method">查看计算方法</button></p>
+</section>
+<section id="reader" hidden aria-label="日志阅读器">
+<div class="intro">
+<div class="truncate"><h1 id="docTitle">月面观测记录</h1><p id="docSummary"></p></div>
+<div class="actions"><button class="ghost" id="sample">恢复样本</button><button class="outline" id="million">载入百万行</button></div>
+</div>
+<div class="bench">
+<div class="tools">
+<label class="search"><svg class="i"><use href="#search"/></svg><input id="query" placeholder="在原文中查找…" maxlength="512" aria-label="查找原文"><button id="next">下一处</button></label>
+<div class="slider"><label for="readerWidth">列宽</label><input type="range" id="readerWidth" min="8" max="124" value="68"><output for="readerWidth" id="readWidth">68 列</output></div>
+<button id="follow" class="outline"><svg class="i"><use href="#down"/></svg><span>跟随最新</span></button>
+</div>
+<div class="readerLayout">
+<div class="readmain">
+<div class="readtop"><span id="readMode"></span><span id="anchorInfo"></span></div>
+<div id="viewer" tabindex="0" aria-label="日志窗口，按上、下方向键滚动，按 End 返回最新" role="region"><div class="display" id="readRows"></div></div>
+<div class="readnav">
+<div><button class="square ghost" id="up" aria-label="上一屏"><svg class="i"><use href="#left"/></svg></button><button class="square ghost" id="downPage" aria-label="下一屏"><svg class="i"><use href="#right"/></svg></button></div>
+<label for="goto">源行号</label><input id="goto" type="number" min="1" value="1" aria-label="要跳转的原文行号"><button id="jump" class="ghost">跳转</button>
+</div></div>
+<aside>
+<h2>当前更新</h2>
+<dl>
+<div><dt>重排的源行</dt><dd id="builds"></dd></div>
+<div><dt>扫描的 UTF-16 单元</dt><dd id="units"></dd></div>
+<div><dt>需传输的屏幕行</dt><dd id="changed"></dd></div>
+<div><dt>引擎耗时</dt><dd id="time"></dd></div>
+</dl>
+<h2>流式输入</h2>
+<p>依次追加模拟观测记录，写入内存副本。原文件保持不变。</p>
+<div class="fill"><button id="appendOne" class="ghost">追加一行</button><button id="live" class="outline"><svg class="i"><use href="#play"/></svg><span>持续追加</span></button></div>
+<h2>精确滚动目录</h2>
+<p id="indexStatus">按需计算全部物理行。改变列宽后重新建立。</p>
+<button class="ghost" id="index">建立目录</button>
+<div id="seekPanel" hidden><label for="seek">屏幕行 <output id="seekValue"></output></label><input type="range" id="seek" min="1" value="1"></div>
+</aside>
+</div>
+<div class="benchfoot"><span id="feedback" role="status">单击一个字固定位置，滚动或使用方向键翻阅。</span><button id="editLine" class="link">更正选中行</button></div>
+</div>
+<p class="caption">在本机处理 UTF-8 文件。界面行号从 1 开始，UTF-16 偏移从 0 开始。更正只保存在当前文档的内存副本中。</p>
+</section>
+<div id="notice" role="alert" hidden></div>
+<footer><span>MoonBit 原生排版引擎</span><button id="credits" class="quiet">开源许可</button></footer>
+</main>
+<dialog id="modal"><div class="dialoghead"><h2 id="modalTitle">使用说明</h2><button id="close" aria-label="关闭" class="square ghost"><svg class="i"><use href="#x"/></svg></button></div>
+<div id="instructions">
+<h3>怎么比较两种定位方式</h3>
+<p>两侧从 48 列进入当前宽度。固定屏幕行号会从同一个物理行序号开始显示。历史内容重新折行时，该序号对应的原文可能改变。</p>
+<p>MoonReflow 存储源行号、行内 UTF-16 偏移和期望屏幕行。改宽度后，先找到包含该偏移的行，再向前补齐。在文档开头行数不足时，标记会向上移动。</p>
+<p>点击 MoonReflow 窗口中的文字可在当前列宽重新设定两边的起点。位置偏差是标记相对起始屏幕行的实际距离。比较只涉及定位策略。</p>
+<h3>阅读自己的文件</h3>
+<p>选择“打开文件”导入 UTF-8 文本，单个文件限 64 MiB，每行限 1,048,576 个 UTF-16 单元，只保留最近 1,000,000 行。历史淘汰可能导致位置丢失。关闭页面后数据清空。</p>
+<p>滚轮、方向键和 Page Up / Down 用于翻阅。End 跟随最新输出。更正选中行只会修改本地内存。查找区分大小写，支持跨软换行的原文片段。</p>
+<p>当前更新统计一次操作至生成增量数据的时间，包含 JavaScript 与 JSON 开销，绘制和后台建索引另计。扫描量统计传入排版器的源单元。屏幕复用允许一次竖向平移。</p>
+<p>宽度按终端格计算，字体回退可能改变实际字形。本工具展示普通文本，禁用控制指令，未实现 ANSI 样式、词法断行和双向重排。</p>
+</div>
+<div id="editPanel" hidden><label for="inputLine">替换这一整行的原文</label><textarea id="inputLine" rows="5" maxlength="65536" spellcheck="false"></textarea><p id="editMessage" role="alert"></p><button class="primary" id="saveLine">保存到内存</button></div>
+<pre id="licenses" hidden><!--licenses--></pre>
+</dialog>
+<dialog id="busy"><h2 id="busyLabel">正在载入</h2><progress id="progress" max="1" value="0"></progress><div><span id="percent"></span><button id="cancelJob" class="ghost">取消</button></div></dialog>
+<script type="module">/*runtime*/</script>
+</body></html>
