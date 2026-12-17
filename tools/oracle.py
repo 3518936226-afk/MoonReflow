@@ -80,6 +80,18 @@ def reference(trace):
         flat=[r for i in range(first,last+1) for r in hard(i,lines[i],w,tab)]
         if anchor and anchor['line']<first:
             anchor=dict(line=first,offset=0,at=0);gone=True
+        if op=='total':ret=len(flat)
+        if op=='rank':
+            i,x=args
+            ret=-1
+            if first<=i<=last and 0<=x<=u16(lines[i]):
+                ret=max(j for j,r in enumerate(flat) if r['line']==i and r['start']<=x)
+        if op=='seek':
+            j=args[0]
+            ret=0<=j<len(flat)
+            if ret:
+                anchor=dict(line=flat[j]['line'],offset=flat[j]['start'],at=0)
+                gone=False
         if op=='pin':
             i,x,y=args
             ret=bool(first<=i<=last and 0<=x<=u16(lines[i]) and y>=0)
@@ -149,6 +161,54 @@ def generate(rng,steps):
     trace["events"]=es[:steps]
     return trace
 
+
+def projection(rng,steps):
+    # Revisit one mixed line repeatedly. Exclude tabs on the initial scan
+    # so the optional projection is exercised. Subsequent atoms invalidate it.
+    alphabet=["a","xy","1","✔","e\u0301","👩🏽‍💻","家庭","🇨🇳","👨‍👩‍👧‍👦","🤖","文","\u200b","🧪"]
+    body=''.join(rng.choices(alphabet,k=rng.randint(430,740)))
+    prefix=body if rng.random()<0.85 else "x"*rng.randint(1024,6000)
+    text=prefix+rng.choice(["✈","🇨","4","👩"])
+    events=[["append",text],["resize",rng.randint(3,90),7],["resize",rng.randint(3,20),7]]
+    last=text[-1]
+    if last=="✈":events.append(["append","\ufe0f"])
+    elif last=="🇨":events.append(["append","🇳"])
+    elif last=="4":events.append(["append","\ufe0f\u20e3"])
+    else:events.append(["append","🏽‍💻"])
+    while len(events)<steps:
+        events.append(rng.choice([
+            ["append",rng.choice(alphabet+["\t","\x1b"])],
+            ["resize",rng.randint(2,97),rng.randint(1,12)],
+            ["resize",rng.choice([1,2,3,4,7,8,16,41]),6],
+            ["pin",0,rng.randrange(u16(prefix)),rng.randrange(8)],
+            ["seek",rng.randrange(300)],["total"],["rank",0,rng.randrange(u16(prefix))],
+            ["follow"],["scroll",rng.randrange(-60,70)],["hit",rng.randrange(7),rng.randrange(12)]
+        ]))
+    return dict(width=80,height=7,tab=4,keep=8,cache=2,events=events[:steps])
+
+def directory(rng,steps):
+    # Deliberately cross page boundaries and ring seams while updating,
+    # appending and randomly seeking on both sides of the seam.
+    keep=rng.choice([1,7,127,128,129,169,255,256,257,513,1025])
+    atoms=['a','c','ab中','📎','XYZ','e\u0301','\t','中','abcde','👍🏽']
+    def data(n):return ''.join(''.join(rng.choices(atoms,k=rng.randrange(7)))+'\n' for _ in range(n))
+    last=keep+rng.randrange(30)
+    es=[['append',data(last)],['total']]
+    while len(es)<steps:
+        i=rng.randrange(last-keep,last+2)
+        op=rng.randrange(10)
+        if op<2:
+            n=rng.randint(1,min(keep+1,70))
+            es.append(['append',data(n)+rng.choice(atoms)])
+            last+=n
+        elif op==2:es.append(['edit',i,0,rng.choice([0,0,0,1,3]),rng.choice(atoms)])
+        elif op==3:es.append(['resize',rng.randint(1,19),rng.randrange(1,10)])
+        elif op<6:es.append(['seek',rng.randint(-2,keep*2)])
+        elif op<8:es.append(['rank',i,rng.choice([-1,0,0,0,1,2,4,3,9])])
+        elif op==8:es.append(['scroll',rng.choice([-250,-1,3,256])])
+        else:es.append(['total'])
+    return dict(width=rng.randint(1,15),height=5,tab=5,keep=keep,cache=rng.choice([1,8,35,99]),events=es[:steps])
+
 class Engine:
     def __init__(self):
         self.proc=subprocess.Popen(['node',str(ROOT/'tools/probe.mjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf-8')
@@ -190,6 +250,7 @@ def shrink(t,bad,check,budget=200):
 
 def main():
     ap=argparse.ArgumentParser()
+    ap.add_argument('--profile',choices=('history','projection','directory'),default='history')
     ap.add_argument('--seed',type=int,default=20261218)
     ap.add_argument('--cases',type=int,default=500)
     ap.add_argument('--steps',type=int,default=80)
@@ -198,14 +259,16 @@ def main():
     a=ap.parse_args()
     if a.steps<1 or a.cases<1:raise ValueError("positive counts required")
     rng=random.Random(a.seed)
+    generator=dict(history=generate,projection=projection,directory=directory)[a.profile]
     digest=hashlib.sha256()
     engine=Engine()
-    result=dict(seed=a.seed,steps=a.steps,python=platform.python_version(),regex=regex.__version__,wcwidth=wcwidth.__version__,
+    result=dict(profile=a.profile,seed=a.seed,steps=a.steps,python=platform.python_version(),regex=regex.__version__,wcwidth=wcwidth.__version__,
                 versions=wcwidth.list_versions(),policyOverrides=["one cell per lone regional indicator"],status="PASS",cases=0,events=0)
     counts=collections.Counter()
     try:
         for i in range(1 if a.replay else a.cases):
-            t=json.loads(a.replay.read_bytes())['reduced']['trace'] if a.replay else generate(rng,a.steps)
+            if a.profile!='history':hard.cache_clear()
+            t=json.loads(a.replay.read_bytes())['reduced']['trace'] if a.replay else generator(rng,a.steps)
             digest.update(json.dumps(t,sort_keys=True,separators=(',',':')).encode('ascii'))
             counts.update(e[0] for e in t['events'])
             bad=engine.compare(t)

@@ -16,6 +16,15 @@ function execute(trace) {
     else if(op==="scroll")api.scroll(v,args[0]);
     else if(op==="follow")api.follow(v);
     else if(op==="source")ret=JSON.parse(api.source(v,args[0]));
+    else if(["rank","seek","total"].includes(op)) {
+      let guard=0;
+      while(!api.measure(v,61)){
+        if(++guard>100000)throw Error("directory made no progress");
+      }
+      if(op==="rank")ret=api.rank(v,...args);
+      if(op==="seek")ret=!!api.seek(v,args[0]);
+      if(op==="total")ret=api.totalRows(v);
+    }
     else throw Error("Unknown event: "+op);
     const {units,builds,...view}=JSON.parse(api.frame(v));
     return {...view,ret};
