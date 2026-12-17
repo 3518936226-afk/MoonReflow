@@ -24,7 +24,7 @@ def main(out,revision,quick):
             subprocess.run(cmd,check=True,cwd=ROOT)
             raw[key].append(json.loads(path.read_bytes()))
     result={'status':'PASS','profile':'quick' if quick else 'full','base':BASE,'current':revision,'profiles':{}}
-    for i,mode in enumerate(['flat','sparse','wrapped']):
+    for i,mode in enumerate(['flat','sparse','wrapped','churn','tabs']):
         sig={r['profiles'][i]['sha256'] for seq in raw.values() for r in seq}
         if len(sig)!=1:raise AssertionError('Frame mismatch')
         section=result['profiles'][mode]={'sha256':sig.pop()}
