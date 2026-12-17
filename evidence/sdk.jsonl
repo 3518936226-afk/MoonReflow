@@ -1,0 +1,4 @@
+{"name": "linux-core.tar.gz", "bytes": 2971498, "sha256": "34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64", "matches": true, "first": ["./core", "./core/async", "./core/async/fs"]}
+{"name": "windows-sdk.zip", "bytes": 94716577, "sha256": "013bff21cc02fe9e88136a7fdc0411bdbe5955e40f6a0cb093643fd3d3d849ae", "matches": true, "first": ["lib/", "lib/bt-log.o", "lib/runtime/"]}
+{"name": "linux-sdk.tar.gz", "bytes": 103437072, "sha256": "bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca", "matches": true, "first": [".", "./lib", "./lib/bt-log.o"]}
+{"name": "windows-core.zip", "bytes": 4159011, "sha256": "bec6d79ccd6a3c70992c0de346d52f9eb85f068e7ffacc0de62db36bd28fcecf", "matches": true, "first": ["core/", "core/async/", "core/async/fs/"]}

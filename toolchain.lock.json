@@ -1,0 +1,35 @@
+{
+  "moon": {
+    "version": "0.1.20261207",
+    "revision": "454d7df",
+    "compiler": "1.0.0-rc2+ca74ebe6d",
+    "linux": {
+      "sdk": {
+        "url": "https://cli.moonbitlang.com/binaries/1.0.0-rc2%2Bca74ebe6d/moonbit-linux-x86_64.tar.gz",
+        "sha256": "bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca"
+      },
+      "core": {
+        "url": "https://cli.moonbitlang.com/cores/core-1.0.0-rc2%2Bca74ebe6d.tar.gz",
+        "sha256": "34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64"
+      }
+    },
+    "windows": {
+      "sdk": {
+        "url": "https://cli.moonbitlang.com/binaries/1.0.0-rc2%2Bca74ebe6d/moonbit-windows-x86_64.zip",
+        "sha256": "013bff21cc02fe9e88136a7fdc0411bdbe5955e40f6a0cb093643fd3d3d849ae"
+      },
+      "core": {
+        "url": "https://cli.moonbitlang.com/cores/core-1.0.0-rc2%2Bca74ebe6d.zip",
+        "sha256": "bec6d79ccd6a3c70992c0de346d52f9eb85f068e7ffacc0de62db36bd28fcecf"
+      }
+    }
+  },
+  "python": "3.14.4",
+  "node": "24.20.0",
+  "gcc": "15.2.0",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "typescript": "5.9.3",
+  "playwright": "1.66.0",
+  "unicode": "17.0.0"
+}

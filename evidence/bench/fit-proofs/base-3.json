@@ -1,0 +1,173 @@
+{
+  "runtime": "v24.20.0",
+  "cpu": "Intel(R) Core(TM) i7-14650HX",
+  "platform": "10.0.26300",
+  "profiles": [
+    {
+      "mode": "flat",
+      "lines": 1000000,
+      "actions": [
+        {
+          "width": 80,
+          "total": 1000000,
+          "calls": 489,
+          "directory_ms": 679.8476,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31250000
+        },
+        {
+          "width": 64,
+          "total": 1000000,
+          "calls": 489,
+          "directory_ms": 638.5283,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31250000
+        },
+        {
+          "width": 88,
+          "total": 1000000,
+          "calls": 489,
+          "directory_ms": 635.5533,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31250000
+        },
+        {
+          "width": 72,
+          "total": 1000000,
+          "calls": 489,
+          "directory_ms": 635.0969,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31250000
+        },
+        {
+          "width": 60,
+          "total": 1000000,
+          "calls": 489,
+          "directory_ms": 641.4038,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31250000
+        },
+        {
+          "width": 79,
+          "total": 1000000,
+          "calls": 489,
+          "directory_ms": 630.0657,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31250000
+        }
+      ],
+      "sha256": "d26865373024be06fc437ef10a23073d826d7b39feca54d27ceb9483b4e26114"
+    },
+    {
+      "mode": "sparse",
+      "lines": 1000000,
+      "actions": [
+        {
+          "width": 80,
+          "total": 1007784,
+          "calls": 489,
+          "directory_ms": 677.8047,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31525359
+        },
+        {
+          "width": 64,
+          "total": 1007784,
+          "calls": 489,
+          "directory_ms": 658.1058,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31525359
+        },
+        {
+          "width": 88,
+          "total": 1007784,
+          "calls": 489,
+          "directory_ms": 667.5285,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31525359
+        },
+        {
+          "width": 72,
+          "total": 1007784,
+          "calls": 489,
+          "directory_ms": 667.2377,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31525359
+        },
+        {
+          "width": 60,
+          "total": 1011676,
+          "calls": 489,
+          "directory_ms": 669.9018,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31525359
+        },
+        {
+          "width": 79,
+          "total": 1007784,
+          "calls": 489,
+          "directory_ms": 677.9875,
+          "builds_with_frame": 1000000,
+          "units_with_frame": 31525359
+        }
+      ],
+      "sha256": "69184e58c37809fb3224d03f61dfa42f28a9104120a82227cd31d72ca1db2733"
+    },
+    {
+      "mode": "wrapped",
+      "lines": 30000,
+      "actions": [
+        {
+          "width": 80,
+          "total": 60000,
+          "calls": 15,
+          "directory_ms": 38.5008,
+          "builds_with_frame": 30000,
+          "units_with_frame": 1860000
+        },
+        {
+          "width": 64,
+          "total": 60000,
+          "calls": 15,
+          "directory_ms": 39.4611,
+          "builds_with_frame": 30000,
+          "units_with_frame": 1860000
+        },
+        {
+          "width": 88,
+          "total": 60000,
+          "calls": 15,
+          "directory_ms": 37.7412,
+          "builds_with_frame": 30000,
+          "units_with_frame": 1860000
+        },
+        {
+          "width": 72,
+          "total": 60000,
+          "calls": 15,
+          "directory_ms": 38.9221,
+          "builds_with_frame": 30000,
+          "units_with_frame": 1860000
+        },
+        {
+          "width": 60,
+          "total": 60000,
+          "calls": 15,
+          "directory_ms": 39.1724,
+          "builds_with_frame": 30000,
+          "units_with_frame": 1860000
+        },
+        {
+          "width": 79,
+          "total": 60000,
+          "calls": 15,
+          "directory_ms": 39.7604,
+          "builds_with_frame": 30000,
+          "units_with_frame": 1860000
+        }
+      ],
+      "sha256": "ba1fc2ed59afcbc8c83c03fbeff162cb71a5f7b60314166d16cebb5d47510b4c"
+    }
+  ],
+  "maxRSS_KiB": 595204
+}
