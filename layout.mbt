@@ -102,7 +102,7 @@ fn Wrap::feed(self : Wrap, text : String) -> Unit {
     if text.is_empty() {
       return
     }
-    if printable_ascii(text) {
+    if self.size == 0 || printable_ascii(text) {
       ignore(self.scanner.push(text.get_char(text.length() - 1).unwrap()))
       self.size += text.length()
       self.cluster = self.size - 1

@@ -33,7 +33,7 @@ test "a digit at an ASCII wrap boundary can become a keycap in a later fragment"
 }
 
 ///|
-test "cached mixed-width transcriptions should resize without resegmenting" {
+test "a second mixed-width resize uses the tape created on the first" {
   let s = "Hello 中🚀👩🏽‍💻0e\u{301}x\u{200b}".repeat(140) + "✈"
   let v = @moonreflow.Viewport(width=82, height=4000)
   v.append(s)
@@ -42,7 +42,51 @@ test "cached mixed-width transcriptions should resize without resegmenting" {
     v.resize(width=w, height=4000)
     @debug.assert_eq(v.rows(), @moonreflow.wrap(s, width=w))
   }
-  @debug.assert_eq(v.work(), (s.length().to_int64(), 1L))
+  @debug.assert_eq(v.work(), (s.length().to_int64() * 2L, 2L))
   v.append("\u{fe0f}")
   @debug.assert_eq(v.rows(), @moonreflow.wrap(s + "\u{fe0f}", width=6))
+}
+
+///|
+test "a cold mixed line uses no projection and the table is shared by only one hard line" {
+  let a = "中a".repeat(700)
+  let b = "📍b".repeat(650)
+  let v = @moonreflow.Viewport(width=80, height=100)
+  v.append(a + "\n" + b)
+  ignore(v.rows())
+  @debug.assert_eq(v.projected_cells(), 0)
+  v.resize(width=40, height=200)
+  ignore(v.rows())
+  @debug.assert_eq(v.projected_cells(), 1950)
+  v.append("\t")
+  ignore(v.rows())
+  @debug.assert_eq(v.projected_cells(), 0)
+}
+
+///|
+test "multiple index pages preserve the open cluster across reflow and fallback" {
+  let v = @moonreflow.Viewport(width=24, height=30000)
+  let mut s = "a中\u{200b}🪐".repeat(1750) + "✈"
+  v.append(s)
+  ignore(v.rows())
+  for
+    pair in [
+      (7, ""),
+      (9, "\u{fe0f}"),
+      (17, "\u{200b}"),
+      (3, "🇨"),
+      (5, "🇳"),
+      (2, "👩"),
+      (4, "🏽‍💻"),
+      (1, ""),
+      (67, "A\tZ"),
+      (11, "☺"),
+    ] {
+    let (w, suffix) = pair
+    v.resize(width=w, height=30000)
+    @debug.assert_eq(v.rows(), @moonreflow.wrap(s, width=w))
+    s += suffix
+    v.append(suffix)
+    @debug.assert_eq(v.rows(), @moonreflow.wrap(s, width=w))
+  }
 }

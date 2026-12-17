@@ -42,6 +42,7 @@ pub fn Viewport::last_line(Self) -> Int32
 pub fn Viewport::measure(Self, budget~ : Int32) -> Bool
 pub fn Viewport::pin(Self, line~ : Int32, offset? : Int32, at? : Int32) -> Bool
 pub fn Viewport::pin_at(Self, row~ : Int32, column~ : Int32) -> Bool
+pub fn Viewport::projected_cells(Self) -> Int32
 pub fn Viewport::resize(Self, width~ : Int32, height~ : Int32) -> Unit
 pub fn Viewport::row_number(Self, line~ : Int32, offset? : Int32) -> Int64?
 pub fn Viewport::rows(Self) -> Array[Row]

@@ -1,10 +1,25 @@
 ///|
-/// The end offset at every legal cumulative cell count. -1 marks the
-/// interior of a two-cell grapheme. Zero-width units extend the preceding
-/// offset. Only one long mixed line per view can own this extra table.
+/// At each cumulative cell count store the end offset. -1 marks the
+/// interior of a two-cell glyph. Pages avoid reallocating prior entries
+/// while a live line is growing. The last grapheme stays reversible.
 priv struct Projection {
-  ends : Array[Int32]
+  pages : Array[FixedArray[Int32]]
+  mut total : Int32
   mut base : Int32
+}
+
+///|
+fn Projection::offset(self : Projection, col : Int32) -> Int32 {
+  self.pages[col >> 12][col & 4095]
+}
+
+///|
+fn Projection::put(self : Projection, col : Int32, value : Int32) -> Unit {
+  let i = col >> 12
+  if i == self.pages.length() {
+    self.pages.push(FixedArray::make(4096, 0))
+  }
+  self.pages[i][col & 4095] = value
 }
 
 ///|
@@ -16,19 +31,15 @@ fn Projection::record(
   width : Int32,
 ) -> Unit {
   if fresh {
-    self.base = self.ends.length() - 1
+    self.base = self.total
   } else {
-    self.ends.truncate(self.base + 1)
-    self.ends[self.base] = first
+    self.put(self.base, first)
   }
-  if width == 0 {
-    self.ends[self.base] = last
-  } else {
-    if width == 2 {
-      self.ends.push(-1)
-    }
-    self.ends.push(last)
+  if width == 2 {
+    self.put(self.base + 1, -1)
   }
+  self.total = self.base + width
+  self.put(self.total, last)
 }
 
 ///|
@@ -102,13 +113,13 @@ fn Wrap::project(self : Wrap, p : Policy) -> Bool {
   self.policy = p
   self.widths.clear()
   self.starts.truncate(1)
-  let total = tape.ends.length() - 1
+  let total = tape.total
   let mut col = 0
   while total - col > p.width {
     let limit = col + p.width
-    let edge = if tape.ends[limit] < 0 { limit - 1 } else { limit }
+    let edge = if tape.offset(limit) < 0 { limit - 1 } else { limit }
     self.widths.push(edge - col)
-    self.starts.push(tape.ends[edge])
+    self.starts.push(tape.offset(edge))
     col = edge
   }
   self.widths.push(total - col)
@@ -123,8 +134,8 @@ fn Wrap::project(self : Wrap, p : Policy) -> Bool {
 }
 
 ///|
-/// Retain the largest eligible line. The map is bounded by two extra
-/// Int32 entries per UTF-16 unit and drops on a width-dependent unit.
+/// Retain one eligible line on repeat layout. At most 1025 pages of
+/// 4096 Int32 entries. Drop on a width-dependent unit.
 fn Viewport::consider(
   self : Viewport,
   id : Int32,
@@ -145,5 +156,9 @@ fn Viewport::consider(
     }
   }
   self.hot_id = id
-  current.projection = Some({ ends: [0], base: 0, })
+  current.projection = Some({
+    pages: [FixedArray::make(4096, 0)],
+    total: 0,
+    base: 0,
+  })
 }

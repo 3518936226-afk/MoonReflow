@@ -1,5 +1,5 @@
 ///|
-/// Number of physical row entries held across cache slots, including
+/// Number of physical rows covered across cache slots, including
 /// entries for inactive widths. This diagnostic walks the fixed-size cache.
 pub fn Viewport::cached_rows(self : Viewport) -> Int64 {
   let mut total = 0L
@@ -9,4 +9,17 @@ pub fn Viewport::cached_rows(self : Viewport) -> Int64 {
     }
   }
   total
+}
+
+///|
+/// Width in display cells of the optional long-line resize index. Zero
+/// if absent or empty. This excludes padding in the last 4096-cell page.
+pub fn Viewport::projected_cells(self : Viewport) -> Int32 {
+  if self.hot_id >= 0 &&
+    self.cache[self.hot_id % self.cache.length()] is Some(slot) &&
+    slot.id == self.hot_id &&
+    slot.index.projection is Some(p) {
+    return p.total
+  }
+  0
 }
