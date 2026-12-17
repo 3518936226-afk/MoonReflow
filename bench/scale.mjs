@@ -18,7 +18,7 @@ function summary(samples){
 }
 const r={revision,mode,node:process.version,platform:[os.platform(),os.arch(),os.release()],cpu:os.cpus()[0].model,
   sha256:createHash('sha256').update(readFileSync(compiled)).digest('hex')};
-function sample(){global.gc();global.gc();const {rss,heapUsed}=process.memoryUsage();return {rss,heapUsed,maxRSS_KiB:process.resourceUsage().maxRSS}}
+function sample(){global.gc();global.gc();const {rss,heapUsed,external,arrayBuffers}=process.memoryUsage();return {rss,heapUsed,external,arrayBuffers,maxRSS_KiB:process.resourceUsage().maxRSS}}
 function check(b){if(!b)throw Error("invariant failed")}
 const frame=v=>JSON.parse(m.frame(v));
 const line=i=>String(i).padStart(7,'0')+' | '+[
@@ -79,16 +79,20 @@ if(mode==='million'||mode==='small'||mode==='medium'){
     const doc=m.create(80,25,64,16,8,false);
     const t=now();m.append(doc,chunk);const f=frame(doc);
     const first=now()-t;
-    const resizes=[],stream=[];
+    const resizes=[],stream=[],initial=[];
+    const afterFirst=sample();
+    const integrity=createHash('sha256');
     for(let i=0;i<23;i++){
       let t1=now();m.resize(doc,[50,74,113,128][i%4],25);let current=frame(doc);
-      if(i>=3)resizes.push(now()-t1);
+      (i>=3?resizes:initial).push(now()-t1);
+      integrity.update(JSON.stringify(current.rows));
       check(current.rows.at(-1).end===chunk.length+i*2);
       t1=now();m.append(doc,'xy');const after=frame(doc);
       if(i>=3)stream.push(now()-t1);
       check(after.rows.at(-1).end===chunk.length+i*2+2);
+      integrity.update(JSON.stringify(after.rows));
     }
-    result[name]={units:chunk.length,first_ms:round(first),resize:summary(resizes),append:summary(stream),memory:sample()};
+    result[name]={units:chunk.length,first_ms:round(first),first_frame_memory:afterFirst,initial_resizes_ms:initial.map(round),frames_sha256:integrity.digest("hex"),resize:summary(resizes),append:summary(stream),memory:sample()};
   }
   r.line=result;
 }else if(mode==='retention'){
