@@ -1,0 +1,152 @@
+"""One entry point. No downloads, network operations or account access."""
+import argparse,hashlib,json,os,platform,re,shutil,subprocess,sys,tempfile,time
+from pathlib import Path
+from bootstrap import prepare,LOCK,ROOT,WORK
+from contracts import module_hash
+
+def read(path):return json.loads(path.read_bytes())
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def relative(path):return path.relative_to(ROOT).as_posix()
+
+def run(a):
+    WORK.mkdir(parents=True,exist_ok=True)
+    home=a.sdk
+    if not home:
+        if (WORK/'sdk/bin').is_dir():home=WORK/'sdk'
+        elif os.environ.get('MOON_HOME'):home=Path(os.environ['MOON_HOME'])
+        elif shutil.which('moon'):home=Path(shutil.which('moon')).resolve().parents[1]
+        else:raise SystemExit('Cannot find moon. See tools/bootstrap.py --help.')
+    home=home.resolve()
+    os.environ.update(prepare(home))
+    mode=a.native
+    if mode=='auto':
+        mode=('mingw' if sys.platform=='win32' else 'stock') if a.full else 'skip'
+    if mode=='mingw' and sys.platform!='win32':raise SystemExit('Use --native stock on this system.')
+    out=a.out.resolve() if a.out else Path(tempfile.mkdtemp(dir=WORK,prefix='verify-'))
+    if a.out:
+        if not out.is_relative_to(WORK.resolve()):raise ValueError('Choose a new folder under work/')
+        out.mkdir(parents=True)
+    print('Logs:',out,flush=True)
+    report={'status':'RUNNING','module_sha256':module_hash(),'profile':'full' if a.full else 'smoke',
+       'environment':{'os':platform.system(),'arch':platform.machine(),'python':platform.python_version()},
+       'native':mode,'stages':[],'tests':{},'viewer':a.viewer,'typecheck':a.typecheck,
+       'benchmarks':'full' if a.bench else ('quick' if a.full else 'transport')}
+    def save():
+        (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n','utf8',newline='\n')
+    def stage(name,*args,timeout=600):
+        item={'id':name,'status':'RUNNING'}
+        report['stages'].append(item)
+        save()
+        started=time.perf_counter()
+        path=out/(name+'.log')
+        print('  '+name,flush=True)
+        with path.open('wb') as log:
+            p=subprocess.run(list(map(str,args)),cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,timeout=timeout)
+        output=path.read_text('utf-8',errors='replace')
+        item.update(status='PASS' if p.returncode==0 else 'FAIL',exit=p.returncode,
+                    seconds=round(time.perf_counter()-started,3))
+        save()
+        if p.returncode!=0:
+            print(output[:1100],output[-900:] if len(output)>1100 else '')
+            raise RuntimeError(f'{name} failed. See {path}')
+        return output
+    def py(name,path,*args,**kw):return stage(name,sys.executable,'-B',path,*args,**kw)
+    def tests(target):
+        log=stage('test-'+target,'moon','test','--target',target,'--frozen','-d')
+        m=re.search(r'Total tests: (\d+), passed: (\d+), failed: (\d+)',log)
+        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<76:raise ValueError(log[-500:])
+        report['tests'][target]=int(m[1])
+    try:
+        version=stage('version','moon','version','--all')
+        for key in ['compiler','version','revision']:
+            if LOCK['moon'][key] not in version:raise ValueError('Toolchain mismatch: '+key)
+        node=stage('node','node','--version').strip().lstrip('v')
+        report['environment'].update(moon=LOCK['moon']['version'],moonc=LOCK['moon']['compiler'],node=node)
+        if int(node.split('.')[0])<22:raise ValueError('Use Node 22 or newer')
+        if a.exact and (node!=LOCK['node'] or platform.python_version()!=LOCK['python']):
+            raise ValueError('Node or Python version differs from toolchain.lock.json')
+        stage('format','moon','fmt','--check')
+        py('unicode','tools/unicode_data.py','--check')
+        py('contracts','tools/contracts.py')
+        for target in ['js','wasm-gc','wasm']:tests(target)
+        if mode=='stock':tests('native')
+        elif mode=='mingw':
+            report['environment']['gcc']=stage('gcc','gcc','-dumpfullversion').strip()
+            log=py('native-windows','tools/native_windows.py')
+            m=re.search(r'Native \(MinGW synchronous subset\): (\d+)',log)
+            if not m:raise ValueError('No native test summary')
+            report['tests']['native-windows-synchronous']=int(m[1])
+        if len(set(report['tests'].values()))!=1:raise ValueError('Backend test count differs')
+        stage('bridge','moon','build','bridge','--target','js','--release','--frozen','-d')
+        for case in ['emoji','utf8','foreign','certificates']:
+            opts=[out/(case+'.json')] if case in ('utf8','certificates') else []
+            log=stage(case,'node','tools/'+case+'.mjs',*opts)
+            if case=='emoji':report['emoji']=json.loads(log)['checked']
+        report['decoder']=read(out/'utf8.json')['checks']
+        report['ranks']=read(out/'certificates.json')['probes']
+        stage('transport','node','bench/transport.mjs',out/'transport.json')
+        kit=out/'kit'
+        stage('standalone','node','tools/bundle.mjs',kit)
+        for key,script,target in [('js-api','js/index.test.mjs','lib/index.mjs'),('cli','bin/cli.test.mjs','moonreflow.mjs')]:
+            stage(key,'node',script,kit/target)
+        report['assets']={k:{'sha256':sha(kit/k),'bytes':(kit/k).stat().st_size} for k in ['MoonReflow.html','lib/index.mjs','moonreflow.mjs']}
+        if a.typecheck:
+            compiler=WORK/'typetools/node_modules/typescript/bin/tsc'
+            if not compiler.exists():raise ValueError('Prepare work/typetools first. See docs/VERIFICATION.md')
+            if LOCK['typescript'] not in stage('tsc-version','node',compiler,'--version'):raise ValueError('TypeScript version differs')
+            stage('typecheck','node',compiler,'--module','NodeNext','--target','ES2022','--strict','--noEmit','js/types.test.mts')
+        example=out/'consumer'
+        py('packaged-consumer','tools/consumer.py','--out',example, *(['--native'] if mode=='stock' else []))
+        report['consumer']=read(example/'result.json')
+        if a.full:
+            host=out/'openseek'
+            raw=py('openseek','tools/openseek.py','--out',host)
+            if not re.search(r'Total tests: 13, passed: 13, failed: 0',raw):
+                raise ValueError('Review OpenSeek test count')
+            report['openseek']={'passed':13,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
+            for name in ['source-before','interrupted-cr','partial']:
+                py('replay-'+name,'tools/oracle.py','--replay',ROOT/'evidence/bugs'/(name+'.json'),
+                   '--out',out/('replay-'+name+'.json'))
+            report['oracles']=[]
+            for tag,profile,seed,cases,steps in [
+                ('history','history',20261218,2500,120),('scroll','history',38839,1200,160),
+                ('projection','projection',71314,120,42),('directory','directory',130062,800,120),
+                ('partial','partial',88883,400,110),('alternate','partial',64911,330,105)]:
+                dest=out/('oracle-'+tag+'.json')
+                py('oracle-'+tag,'tools/oracle.py','--profile',profile,'--seed',seed,
+                   '--cases',cases,'--steps',steps,'--out',dest,timeout=1200)
+                data=read(dest)
+                for key in ['regex','wcwidth']:
+                    if data[key]!=LOCK[key]:raise ValueError('Oracle dependency differs: '+key)
+                if data['events']!=cases*steps or data['status']!='PASS':raise ValueError(tag)
+                report['oracles'].append(data)
+            report['frames']=sum(r['events'] for r in report['oracles'])
+            py('mutations','tools/mutate.py','--out',out/'mutation.json',timeout=1200)
+            report['killed']=read(out/'mutation.json')['killed']
+        if a.full or a.bench:
+            for script in ('run','fit'):
+                py('bench-'+script,'bench/'+script+'.py','--out',out/('bench-'+script),
+                   '--revision',report['module_sha256'], *([] if a.bench else ['--quick']),timeout=1800)
+            py('bench-host','bench/host.py','--out',out/'host.json','--repeats',3 if a.bench else 1,timeout=1200)
+        if a.viewer:
+            py('viewer','tools/viewer.py',kit/'MoonReflow.html','--out',out/'browser','--stress')
+            report['browser']=read(out/'browser/report.json')
+        if module_hash()!=report['module_sha256']:raise ValueError('Sources changed during verification')
+        report['status']='PASS'
+    except BaseException:
+        report['status']='FAIL'
+        raise
+    finally:save()
+    print('PASS',len(report['stages']),'stages',report['tests'],'report',out/'report.json')
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--sdk',type=Path,help='MoonBit HOME, default work/sdk then MOON_HOME')
+    p.add_argument('--out',type=Path,help='a new folder under work/')
+    p.add_argument('--native',choices=['auto','skip','stock','mingw'],default='auto')
+    p.add_argument('--exact',action='store_true',help='require the original Node and Python patch versions')
+    p.add_argument('--full',action='store_true',help='also run native, integration, external oracles, mutations and quick benchmarks')
+    p.add_argument('--viewer',action='store_true',help='also run local headless Chromium tests')
+    p.add_argument('--typecheck',action='store_true',help='also verify TypeScript contracts')
+    p.add_argument('--bench',action='store_true',help='run all large benchmarks instead of the quick subset')
+    run(p.parse_args())
