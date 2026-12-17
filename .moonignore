@@ -1,11 +1,13 @@
 work/
 out/
 evidence/
-tools/
 scripts/
 bench/
-examples/
+tools/
 integration/
+examples/
+bin/
+js/
 fixtures/
 demo/
 ci/
