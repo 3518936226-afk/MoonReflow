@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn diff(ArrayView[Row], ArrayView[Row], allow_shift? : Bool) -> Patch
+
 pub fn wrap(String, width~ : Int32, tab_stop? : Int32, ambiguous_wide? : Bool) -> Array[Row]
 
 // Errors
@@ -16,6 +18,13 @@ pub struct Anchor {
   line : Int32
   offset : Int32
   at : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Patch {
+  shift : Int32
+  length : Int32
+  updates : Array[(Int32, Row)]
 }
 
 #derive(Eq, @debug.Debug)

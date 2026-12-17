@@ -71,11 +71,8 @@ fn row(r : @flow.Row) -> Json {
 }
 
 ///|
-#export_name("frame")
-pub fn frame(v : @flow.Viewport) -> String {
-  let rows = v.rows()
-  let (units, builds) = v.work()
-  let a : Json = match v.anchor() {
+fn anchor_json(v : @flow.Viewport) -> Json {
+  match v.anchor() {
     None => Json::null()
     Some(anchor) =>
       {
@@ -84,9 +81,16 @@ pub fn frame(v : @flow.Viewport) -> String {
         "at": Json(anchor.at),
       }
   }
+}
+
+///|
+#export_name("frame")
+pub fn frame(v : @flow.Viewport) -> String {
+  let rows = v.rows()
+  let (units, builds) = v.work()
   let value : Json = {
     "rows": Json::array(rows.map(row)),
-    "anchor": a,
+    "anchor": anchor_json(v),
     "first": Json(v.first_line()),
     "last": Json(v.last_line()),
     "evicted": Json(v.was_evicted()),
@@ -246,4 +250,43 @@ pub fn finish(d : @stream.Decoder) -> String {
 #export_name("position")
 pub fn position(d : @stream.Decoder) -> Double {
   d.position().to_double()
+}
+
+///|
+/// Each receiver owns a screen. Pull a patch exactly once per frame.
+/// Recreate the screen to request a complete reset after transport loss.
+struct Screen {
+  mut rows : Array[@flow.Row]
+}
+
+///|
+#export_name("screen")
+pub fn screen() -> Screen {
+  { rows: [], }
+}
+
+///|
+#export_name("update")
+pub fn update(s : Screen, v : @flow.Viewport, shift : Bool) -> String {
+  let rows = v.rows()
+  let p = @flow.diff(s.rows, rows, allow_shift=shift)
+  let (units, builds) = v.work()
+  let changes : Array[Json] = p.updates.map(pair => {
+    let (i, r) = pair
+    Json::array([Json(i), row(r)])
+  })
+  let value : Json = {
+    "length": Json(p.length),
+    "shift": Json(p.shift),
+    "updates": Json::array(changes),
+    "anchor": anchor_json(v),
+    "first": Json(v.first_line()),
+    "last": Json(v.last_line()),
+    "evicted": Json(v.was_evicted()),
+    "units": Json(units.to_double()),
+    "builds": Json(builds.to_double()),
+  }
+  let text = value.stringify()
+  s.rows = rows
+  text
 }
