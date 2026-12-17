@@ -7,13 +7,23 @@ priv struct Directory {
   epoch : Int32
   capacity : Int32
   mut next : Int32
+  mut known : Int32
+  limits : Array[Int32]
   heights : Array[Int32]
   tree : Array[Int64]
 }
 
 ///|
 fn Directory::new(first : Int32, cap : Int32) -> Directory {
-  { epoch: first, capacity: cap, next: first, heights: [], tree: [], }
+  {
+    epoch: first,
+    capacity: cap,
+    next: first,
+    known: first,
+    limits: [],
+    heights: [],
+    tree: [],
+  }
 }
 
 ///|
@@ -33,22 +43,118 @@ fn Directory::pages(self : Directory, count : Int32) -> Int64 {
 }
 
 ///|
-fn Directory::put(self : Directory, line : Int32, height : Int32) -> Unit {
+/// A positive code stores a height that depends on the current width.
+/// A nonpositive code stores the negated intrinsic width of a single
+/// unwrapped line without tabs or substitutions. For any window at
+/// least that wide, its height MUST stay one. Empty lines use zero.
+fn fit_code(index : Wrap) -> Int32 {
+  let rows = index.count()
+  if rows == 1 && !index.special {
+    if index.plain {
+      -index.size
+    } else {
+      -index.widths[0]
+    }
+  } else {
+    rows
+  }
+}
+
+///|
+fn needed(code : Int32) -> Int32 {
+  if code > 0 {
+    1_048_577
+  } else {
+    -code
+  }
+}
+
+///|
+fn Directory::height(self : Directory, i : Int32) -> Int32 {
+  self.heights[i].max(1)
+}
+
+///|
+fn Directory::set_limit(
+  self : Directory,
+  slot : Int32,
+  value : Int32,
+  previous : Int32,
+) -> Unit {
+  let page = slot >> 7
+  let next = needed(value)
+  if page == self.limits.length() {
+    self.limits.push(next)
+  } else if next >= self.limits[page] {
+    self.limits[page] = next
+  } else if previous == self.limits[page] {
+    // On a decrease of the maximum, inspect just this page. Never
+    // discard the maximum of a different line on a partial rebuild.
+    let first = page << 7
+    let mut bound = 0
+    for j in first..<(first + (self.heights.length() - first).min(128)) {
+      bound = bound.max(needed(self.heights[j]))
+      if bound == previous {
+        break
+      }
+    }
+    self.limits[page] = bound
+  }
+}
+
+///|
+fn Directory::reuse(self : Directory, w : Int32, budget : Int32) -> Int32 {
+  if self.next >= self.known {
+    return 0
+  }
+  let i = self.slot(self.next)
+  if self.limits[i >> 7] <= w {
+    // Never skip across the page, ring seam, initialization frontier or
+    // caller's budget, even when every retained line is known to fit.
+    let available = (128 - (i & 127)).min(self.capacity - i)
+    available.min(self.known - self.next).min(budget)
+  } else if needed(self.heights[i]) <= w {
+    1
+  } else {
+    0
+  }
+}
+
+///|
+fn Directory::invalidate(self : Directory, line : Int32) -> Unit {
+  // An edit outside the current valid prefix must not leave a false
+  // proof behind. Keep its previous height until measurement catches up.
+  if line < self.known {
+    let i = self.slot(line)
+    self.heights[i] = self.height(i)
+    self.limits[i >> 7] = 1_048_577
+  }
+}
+
+///|
+fn Directory::put(self : Directory, line : Int32, code : Int32) -> Unit {
   let slot = self.slot(line)
   let page = (slot >> 7) + 1
   if page > self.tree.length() {
     // Include older pages covered by the new Fenwick node.
     self.tree.push(self.pages(page - 1) - self.pages(page & (page - 1)))
   }
+  let mut previous = -1
   let old = if slot == self.heights.length() {
-    self.heights.push(height)
+    self.heights.push(code)
     0
   } else {
     let prior = self.heights[slot]
-    self.heights[slot] = height
-    prior
+    previous = needed(prior)
+    self.heights[slot] = code
+    prior.max(1)
   }
-  let delta = (height - old).to_int64()
+  self.set_limit(slot, code, previous)
+  self.known = self.known.max(line + 1)
+  let delta = (code.max(1) - old).to_int64()
+  if delta == 0L {
+    return
+  }
   let mut i = page
   while i <= self.tree.length() {
     self.tree[i - 1] += delta
@@ -61,7 +167,7 @@ fn Directory::prefix(self : Directory, slots : Int32) -> Int64 {
   let full = slots >> 7
   let mut total = self.pages(full)
   for i in (full << 7)..<slots {
-    total += self.heights[i].to_int64()
+    total += self.height(i).to_int64()
   }
   total
 }
@@ -98,8 +204,8 @@ fn Directory::select_slot(self : Directory, target : Int64) -> (Int32, Int32) {
     step = step >> 1
   }
   let mut i = page << 7
-  while self.heights[i].to_int64() <= left {
-    left -= self.heights[i].to_int64()
+  while self.height(i).to_int64() <= left {
+    left -= self.height(i).to_int64()
     i += 1
   }
   (i, left.to_int())
@@ -122,7 +228,8 @@ fn Directory::select(self : Directory, first : Int32, target : Int64) -> Cursor 
 ///|
 /// Prepare exact scroll coordinates for at most `budget` more committed
 /// lines. Completion is explicit. New committed lines require another call,
-/// a tail-only append does not. A width change discards these measurements.
+/// a tail-only append does not. A width change requires fresh validation.
+/// A certificate can skip guaranteed single rows without segmentation.
 /// The budget counts hard lines, not time or the number of characters.
 pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
   let directory = match self.directory {
@@ -136,10 +243,15 @@ pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
   let mut n = budget
   while n > 0 && directory.next < self.last_line() {
     let line = directory.next
-    let height = self.index(line).count()
-    directory.put(line, height)
-    directory.next += 1
-    n -= 1
+    let skip = directory.reuse(self.policy.width, n)
+    if skip > 0 {
+      directory.next += skip
+      n -= skip
+    } else {
+      directory.put(line, fit_code(self.index(line)))
+      directory.next += 1
+      n -= 1
+    }
   }
   directory.next == self.last_line()
 }

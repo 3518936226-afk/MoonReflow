@@ -15,7 +15,7 @@ pub fn Viewport::edit(
   }
   guard self.source(line) is Some(src) else { return false }
   if end > src.length() ||
-    src.length() - (end - start) > 2147483647 - insert.length() {
+    src.length() - (end - start) > 2147483646 - insert.length() {
     return false
   }
   let breaks = @cells.boundaries(src)
@@ -41,8 +41,12 @@ pub fn Viewport::edit(
   if self.cache[index] is Some(old) && old.id == line {
     self.cache[index] = None
   }
-  if self.directory is Some(d) && line < d.next {
-    d.put(line, self.index(line).count())
+  if self.directory is Some(d) {
+    if line < d.next {
+      d.put(line, fit_code(self.index(line)))
+    } else {
+      d.invalidate(line)
+    }
   }
   if self.focus is Some(a) && a.line == line && a.offset >= start {
     let offset = if a.offset < end {
