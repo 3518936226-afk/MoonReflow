@@ -53,3 +53,16 @@ test "edits during a partial rebuild invalidate old fit proofs" {
   assert_true(v.seek_row(255L))
   @debug.assert_eq(v.rows()[0].line, 387)
 }
+
+///|
+test "even a one-line directory is unavailable after a width change until measured" {
+  let v = @moonreflow.Viewport(width=11, height=5, keep_lines=1)
+  assert_true(v.measure(budget=0))
+  v.resize(width=4, height=3)
+  @debug.assert_eq(v.total_rows(), None)
+  @debug.assert_eq(v.row_number(line=0), None)
+  assert_false(v.seek_row(0L))
+  @debug.assert_eq(v.anchor(), None)
+  assert_true(v.measure(budget=0))
+  assert_true(v.seek_row(0L))
+}

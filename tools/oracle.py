@@ -48,7 +48,7 @@ def hard(line,text,w,tab):
 
 def reference(trace):
     w,h,tab,keep=(trace[k] for k in ('width','height','tab','keep'))
-    anchor=None;gone=False;lines=[""];pending=False
+    anchor=None;gone=False;lines=[""];pending=False;frontier=None;prior=0
     out=[]
     for op,*args in trace["events"]:
         ret=None
@@ -60,7 +60,9 @@ def reference(trace):
             if ret is not False:
                 lines[-1:]=tail
                 if chunk:pending=chunk.endswith('\r')
-        if op=="resize":w,h=args
+        if op=="resize":
+            if w!=args[0]:frontier=None
+            w,h=args
         if op=="edit":
             i,x,y,insert=args
             ret=False
@@ -80,15 +82,27 @@ def reference(trace):
         flat=[r for i in range(first,last+1) for r in hard(i,lines[i],w,tab)]
         if anchor and anchor['line']<first:
             anchor=dict(line=first,offset=0,at=0);gone=True
+        if frontier is not None and first>prior and first>=frontier:frontier=None
+        prior=first
+        if op in ('rank','seek','total'):frontier=last
+        if op=='measure':
+            frontier=min(last,(first if frontier is None else frontier)+max(0,args[0]))
+            ret=[frontier==last,len(flat) if frontier==last else -1]
+        if op=='peek':
+            i,x=args
+            rank=-1
+            if frontier is not None and first<=i<=frontier and 0<=x<=u16(lines[i]):
+                rank=max(j for j,r in enumerate(flat) if r['line']==i and r['start']<=x)
+            ret=[rank,len(flat) if frontier==last else -1]
         if op=='total':ret=len(flat)
         if op=='rank':
             i,x=args
             ret=-1
             if first<=i<=last and 0<=x<=u16(lines[i]):
                 ret=max(j for j,r in enumerate(flat) if r['line']==i and r['start']<=x)
-        if op=='seek':
+        if op in ('seek','try_seek'):
             j=args[0]
-            ret=0<=j<len(flat)
+            ret=frontier==last and 0<=j<len(flat)
             if ret:
                 anchor=dict(line=flat[j]['line'],offset=flat[j]['start'],at=0)
                 gone=False
@@ -209,6 +223,18 @@ def directory(rng,steps):
         else:es.append(['total'])
     return dict(width=rng.randint(1,15),height=5,tab=5,keep=keep,cache=rng.choice([1,8,35,99]),events=es[:steps])
 
+
+def partial(rng,steps):
+    t=directory(rng,steps)
+    es=t['events']
+    for i in range(2,len(es)):
+        op,*args=es[i]
+        if op=='seek':es[i]=['try_seek',*args]
+        elif op=='rank':es[i]=['peek',*args]
+        elif op in ('scroll','total') or (op=='append' and rng.random()<0.55):
+            es[i]=['measure',rng.choice([0,-1,1,2,4,60,127,128,190,400,2048])]
+    return t
+
 class Engine:
     def __init__(self):
         self.proc=subprocess.Popen(['node',str(ROOT/'tools/probe.mjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,encoding='utf-8')
@@ -250,7 +276,7 @@ def shrink(t,bad,check,budget=200):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--profile',choices=('history','projection','directory'),default='history')
+    ap.add_argument('--profile',choices=('history','projection','directory','partial'),default='history')
     ap.add_argument('--seed',type=int,default=20261218)
     ap.add_argument('--cases',type=int,default=500)
     ap.add_argument('--steps',type=int,default=80)
@@ -259,7 +285,7 @@ def main():
     a=ap.parse_args()
     if a.steps<1 or a.cases<1:raise ValueError("positive counts required")
     rng=random.Random(a.seed)
-    generator=dict(history=generate,projection=projection,directory=directory)[a.profile]
+    generator=dict(history=generate,projection=projection,directory=directory,partial=partial)[a.profile]
     digest=hashlib.sha256()
     engine=Engine()
     result=dict(profile=a.profile,seed=a.seed,steps=a.steps,python=platform.python_version(),regex=regex.__version__,wcwidth=wcwidth.__version__,

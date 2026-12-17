@@ -1,0 +1,656 @@
+{
+  "profile": "partial",
+  "seed": 88883,
+  "steps": 110,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "versions": [
+    "18.0.0"
+  ],
+  "policyOverrides": [
+    "one cell per lone regional indicator"
+  ],
+  "status": "FAIL",
+  "cases": 8,
+  "events": 880,
+  "case": 8,
+  "original": {
+    "width": 11,
+    "height": 5,
+    "tab": 5,
+    "keep": 1,
+    "cache": 99,
+    "events": [
+      [
+        "append",
+        "c\n\t\t\t\n\ud83d\udcce\nc\t\taab\u4e2d\ud83d\udc4d\ud83c\udffd\ne\u0301\ud83d\udcce\u4e2dabcdeab\u4e2dXYZ\nXYZ\ud83d\udcce\t\ud83d\udc4d\ud83c\udffdcXYZ\n\u4e2dac\u4e2d\n\ud83d\udccecXYZc\ne\u0301XYZ\ud83d\udc4d\ud83c\udffd\nabcde\n\ud83d\udc4d\ud83c\udffdccXYZ\n\t\tabcde\ud83d\udc4d\ud83c\udffd\ne\u0301\ud83d\udcce\ud83d\udc4d\ud83c\udffd\u4e2d\nc\ne\u0301e\u0301acXYZ\n\te\u0301XYZ\u4e2d\ne\u0301abcdec\naabcdea\te\u0301\ud83d\udc4d\ud83c\udffd\n\n\ud83d\udc4d\ud83c\udffd\n\u4e2d\u4e2dXYZabcde\naabcde\ncXYZaae\u0301XYZ\nca\ud83d\udccea\ud83d\udc4d\ud83c\udffdabcde\nc\nXYZaabcde\n\tXYZe\u0301abcdeabcde\nab\u4e2d\n"
+      ],
+      [
+        "total"
+      ],
+      [
+        "measure",
+        2
+      ],
+      [
+        "try_seek",
+        2
+      ],
+      [
+        "append",
+        "e\u0301\t\n\ud83d\udc4d\ud83c\udffd\n\ud83d\udcce"
+      ],
+      [
+        "try_seek",
+        -1
+      ],
+      [
+        "measure",
+        2
+      ],
+      [
+        "append",
+        "\te\u0301\ud83d\udc4d\ud83c\udffd\ud83d\udcce\n\u4e2d"
+      ],
+      [
+        "peek",
+        33,
+        0
+      ],
+      [
+        "measure",
+        0
+      ],
+      [
+        "measure",
+        127
+      ],
+      [
+        "append",
+        "\ud83d\udc4d\ud83c\udffdXYZab\u4e2d\nabcdecc\t\ud83d\udc4d\ud83c\udffd\nab\u4e2d"
+      ],
+      [
+        "try_seek",
+        2
+      ],
+      [
+        "resize",
+        11,
+        6
+      ],
+      [
+        "peek",
+        37,
+        0
+      ],
+      [
+        "try_seek",
+        1
+      ],
+      [
+        "peek",
+        38,
+        4
+      ],
+      [
+        "edit",
+        36,
+        0,
+        0,
+        "\u4e2d"
+      ],
+      [
+        "measure",
+        4
+      ],
+      [
+        "append",
+        "\n\u4e2d"
+      ],
+      [
+        "peek",
+        39,
+        1
+      ],
+      [
+        "edit",
+        39,
+        0,
+        1,
+        "a"
+      ],
+      [
+        "peek",
+        39,
+        0
+      ],
+      [
+        "append",
+        "ccce\u0301e\u0301\ud83d\udc4d\ud83c\udffd\n\u4e2d"
+      ],
+      [
+        "peek",
+        40,
+        0
+      ],
+      [
+        "peek",
+        38,
+        0
+      ],
+      [
+        "resize",
+        13,
+        3
+      ],
+      [
+        "measure",
+        190
+      ],
+      [
+        "try_seek",
+        1
+      ],
+      [
+        "edit",
+        40,
+        0,
+        0,
+        "ab\u4e2d"
+      ],
+      [
+        "measure",
+        127
+      ],
+      [
+        "peek",
+        39,
+        0
+      ],
+      [
+        "peek",
+        39,
+        0
+      ],
+      [
+        "measure",
+        190
+      ],
+      [
+        "edit",
+        40,
+        0,
+        0,
+        "abcde"
+      ],
+      [
+        "measure",
+        190
+      ],
+      [
+        "peek",
+        42,
+        1
+      ],
+      [
+        "peek",
+        40,
+        0
+      ],
+      [
+        "try_seek",
+        2
+      ],
+      [
+        "append",
+        "ab\u4e2de\u0301e\u0301e\u0301\ne\u0301e\u0301\ud83d\udcceaabcde\nab\u4e2d"
+      ],
+      [
+        "try_seek",
+        0
+      ],
+      [
+        "measure",
+        4
+      ],
+      [
+        "peek",
+        43,
+        0
+      ],
+      [
+        "peek",
+        44,
+        4
+      ],
+      [
+        "edit",
+        43,
+        0,
+        0,
+        "a"
+      ],
+      [
+        "edit",
+        42,
+        0,
+        3,
+        "\t"
+      ],
+      [
+        "edit",
+        44,
+        0,
+        0,
+        "abcde"
+      ],
+      [
+        "peek",
+        43,
+        1
+      ],
+      [
+        "measure",
+        190
+      ],
+      [
+        "edit",
+        45,
+        0,
+        0,
+        "e\u0301"
+      ],
+      [
+        "try_seek",
+        1
+      ],
+      [
+        "peek",
+        45,
+        9
+      ],
+      [
+        "try_seek",
+        -2
+      ],
+      [
+        "measure",
+        127
+      ],
+      [
+        "peek",
+        46,
+        0
+      ],
+      [
+        "measure",
+        2048
+      ],
+      [
+        "measure",
+        127
+      ],
+      [
+        "append",
+        "XYZab\u4e2d\u4e2dce\u0301\n\ud83d\udccea\ud83d\udc4d\ud83c\udffdce\u0301\n\ud83d\udc4d\ud83c\udffd"
+      ],
+      [
+        "measure",
+        -1
+      ],
+      [
+        "try_seek",
+        -1
+      ],
+      [
+        "try_seek",
+        -2
+      ],
+      [
+        "peek",
+        49,
+        3
+      ],
+      [
+        "try_seek",
+        1
+      ],
+      [
+        "resize",
+        4,
+        3
+      ],
+      [
+        "try_seek",
+        1
+      ],
+      [
+        "try_seek",
+        0
+      ],
+      [
+        "measure",
+        -1
+      ],
+      [
+        "resize",
+        10,
+        9
+      ],
+      [
+        "resize",
+        12,
+        8
+      ],
+      [
+        "measure",
+        400
+      ],
+      [
+        "resize",
+        17,
+        9
+      ],
+      [
+        "peek",
+        49,
+        1
+      ],
+      [
+        "try_seek",
+        1
+      ],
+      [
+        "measure",
+        2048
+      ],
+      [
+        "peek",
+        49,
+        0
+      ],
+      [
+        "peek",
+        49,
+        0
+      ],
+      [
+        "measure",
+        190
+      ],
+      [
+        "peek",
+        48,
+        -1
+      ],
+      [
+        "peek",
+        50,
+        0
+      ],
+      [
+        "peek",
+        49,
+        0
+      ],
+      [
+        "measure",
+        -1
+      ],
+      [
+        "edit",
+        48,
+        0,
+        0,
+        "e\u0301"
+      ],
+      [
+        "measure",
+        400
+      ],
+      [
+        "edit",
+        50,
+        0,
+        0,
+        "abcde"
+      ],
+      [
+        "measure",
+        60
+      ],
+      [
+        "peek",
+        51,
+        3
+      ],
+      [
+        "try_seek",
+        -1
+      ],
+      [
+        "peek",
+        51,
+        0
+      ],
+      [
+        "peek",
+        51,
+        9
+      ],
+      [
+        "measure",
+        1
+      ],
+      [
+        "try_seek",
+        1
+      ],
+      [
+        "try_seek",
+        2
+      ],
+      [
+        "measure",
+        400
+      ],
+      [
+        "edit",
+        54,
+        0,
+        0,
+        "e\u0301"
+      ],
+      [
+        "measure",
+        1
+      ],
+      [
+        "resize",
+        6,
+        9
+      ],
+      [
+        "resize",
+        3,
+        2
+      ],
+      [
+        "measure",
+        1
+      ],
+      [
+        "try_seek",
+        2
+      ],
+      [
+        "measure",
+        128
+      ],
+      [
+        "resize",
+        1,
+        1
+      ],
+      [
+        "try_seek",
+        1
+      ],
+      [
+        "try_seek",
+        -1
+      ],
+      [
+        "try_seek",
+        2
+      ],
+      [
+        "peek",
+        54,
+        -1
+      ],
+      [
+        "peek",
+        53,
+        1
+      ],
+      [
+        "measure",
+        2
+      ],
+      [
+        "resize",
+        1,
+        8
+      ],
+      [
+        "measure",
+        127
+      ],
+      [
+        "measure",
+        4
+      ]
+    ]
+  },
+  "diff": {
+    "step": 65,
+    "category": "anchor",
+    "expected": {
+      "rows": [
+        {
+          "line": 39,
+          "start": 0,
+          "end": 4,
+          "columns": 2,
+          "text": "\ud83d\udc4d\ud83c\udffd",
+          "substituted": false
+        }
+      ],
+      "anchor": null,
+      "first": 39,
+      "last": 39,
+      "evicted": false,
+      "ret": false
+    },
+    "actual": {
+      "rows": [
+        {
+          "line": 39,
+          "start": 0,
+          "end": 4,
+          "text": "\ud83d\udc4d\ud83c\udffd",
+          "columns": 2,
+          "substituted": false
+        }
+      ],
+      "anchor": {
+        "line": 39,
+        "offset": 0,
+        "at": 0
+      },
+      "first": 39,
+      "last": 39,
+      "evicted": false,
+      "ret": true
+    }
+  },
+  "reduced": {
+    "trace": {
+      "width": 11,
+      "height": 5,
+      "tab": 5,
+      "keep": 1,
+      "cache": 99,
+      "events": [
+        [
+          "measure",
+          -1
+        ],
+        [
+          "resize",
+          4,
+          3
+        ],
+        [
+          "try_seek",
+          0
+        ]
+      ]
+    },
+    "calls": 20,
+    "diff": {
+      "step": 2,
+      "category": "anchor",
+      "expected": {
+        "rows": [
+          {
+            "line": 0,
+            "start": 0,
+            "end": 0,
+            "columns": 0,
+            "text": "",
+            "substituted": false
+          }
+        ],
+        "anchor": null,
+        "first": 0,
+        "last": 0,
+        "evicted": false,
+        "ret": false
+      },
+      "actual": {
+        "rows": [
+          {
+            "line": 0,
+            "start": 0,
+            "end": 0,
+            "text": "",
+            "columns": 0,
+            "substituted": false
+          }
+        ],
+        "anchor": {
+          "line": 0,
+          "offset": 0,
+          "at": 0
+        },
+        "first": 0,
+        "last": 0,
+        "evicted": false,
+        "ret": true
+      }
+    }
+  },
+  "distribution": {
+    "append": 87,
+    "total": 9,
+    "try_seek": 204,
+    "measure": 290,
+    "resize": 94,
+    "edit": 107,
+    "peek": 199
+  },
+  "corpusSHA256": "105f966fdb4ccf2130f01f622962104768a8b8240952e1d695a29f18ec5b58ee"
+}

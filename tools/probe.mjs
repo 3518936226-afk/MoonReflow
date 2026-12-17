@@ -16,6 +16,9 @@ function execute(trace) {
     else if(op==="scroll")api.scroll(v,args[0]);
     else if(op==="follow")api.follow(v);
     else if(op==="source")ret=JSON.parse(api.source(v,args[0]));
+    else if(op==="measure")ret=[!!api.measure(v,args[0]),api.totalRows(v)];
+    else if(op==="peek")ret=[api.rank(v,...args),api.totalRows(v)];
+    else if(op==="try_seek")ret=!!api.seek(v,args[0]);
     else if(["rank","seek","total"].includes(op)) {
       let guard=0;
       while(!api.measure(v,61)){

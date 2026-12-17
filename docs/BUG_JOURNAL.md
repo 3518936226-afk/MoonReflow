@@ -40,3 +40,9 @@ The bridge now rejects non-scalar strings, invalid byte buffer types, non-intege
 ## R9 • Consecutive resizes displaced the useful projection
 
 Use two 1,024-unit lines with two-cell glyphs, height 128 and widths 90 through 86. The original tie rule let each line evict the other, leading to ten scans. A slightly longer line ending with a tab had the same effect because it could evict the current table before it was known to be ineligible. We now keep the resident on a tie, remember intrinsic ineligibility, and require a previously scanned candidate before displacing a live table. The two tests each need seven scans. [Before](../evidence/bugs/tie-before.log) · [After](../evidence/bugs/tie-after.log). Only one table is kept per viewport.
+
+## R10 • A single-line index incorrectly remained ready after resize
+
+A width change invalidates global coordinates until the caller invokes `measure`. While adding the fit optimization, a one-line viewport falsely satisfied the readiness check because the first invalid line equaled the active line. The partial-index oracle stopped after eight complete traces and reduced the next one in 20 trials to a measurement, resize, and attempted seek. The seek returned true and moved the reader out of live mode.
+
+The directory now has a distinct invalid state. Even a zero-budget measurement can revalidate an empty committed prefix. The prior cache data is only a source of proofs. [Original trace and reduction](../evidence/bugs/partial.json) · [Replay](../evidence/bugs/partial-fixed.json) · [Failing test](../evidence/bugs/partial-before.log) · [Passing test](../evidence/bugs/partial-after.log). The first version of the optimization and its performance limitations remain in the development record.

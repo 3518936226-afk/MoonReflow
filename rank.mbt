@@ -6,6 +6,7 @@
 priv struct Directory {
   epoch : Int32
   capacity : Int32
+  // -1 means a width change invalidated even the empty prefix.
   mut next : Int32
   mut known : Int32
   limits : Array[Int32]
@@ -239,6 +240,9 @@ pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
       self.directory = Some(d)
       d
     }
+  }
+  if directory.next < 0 {
+    directory.next = self.first_line()
   }
   let mut n = budget
   while n > 0 && directory.next < self.last_line() {

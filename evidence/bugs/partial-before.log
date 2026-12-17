@@ -1,0 +1,4 @@
+[3518936226-afk/moonreflow] test fit_test.mbt:58 ("even a one-line directory is unavailable after a width change until measured") failed: fit_test.mbt:62:3-62:40@3518936226-afk/moonreflow FAILED: `Some(1) != None`
+diff:
+-Some(1) +None
+Total tests: 72, passed: 71, failed: 1.
