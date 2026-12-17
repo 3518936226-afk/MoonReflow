@@ -1,0 +1,35 @@
+Locator.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("#cancelJob")
+    - locator resolved to <butto
+0 FAILED [['million', 232, ''], ['progress', 238, '准备中'], ['progress', 254, '57,500 / 1,000,000'], ['progress', 276, '135,000 / 1,000,000'], ['progress', 296, '210,000 / 1,000,000'], ['progress', 315, '287,500 / 1,000,000'], ['progress', 334, '350,000 / 1,000,000'], ['progress', 360, '440,000 / 1,000,000'], ['close', 532, '960,000 / 1,000,000']]
+Locator.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("#cancelJob")
+    - locator resolved to <butto
+1 FAILED [['million', 2932, '960,000 / 1,000,000'], ['progress', 2935, '准备中'], ['progress', 2952, '115,000 / 1,000,000'], ['progress', 2971, '202,500 / 1,000,000'], ['progress', 2991, '247,500 / 1,000,000'], ['progress', 3010, '355,000 / 1,000,000'], ['progress', 3029, '447,500 / 1,000,000'], ['progress', 3050, '480,000 / 1,000,000'], ['close', 3190, '967,500 / 1,000,000']]
+Locator.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("#cancelJob")
+    - locator resolved to <butto
+2 FAILED [['million', 5599, '967,500 / 1,000,000'], ['progress', 5603, '准备中'], ['progress', 5620, '97,500 / 1,000,000'], ['progress', 5639, '175,000 / 1,000,000'], ['progress', 5659, '217,500 / 1,000,000'], ['progress', 5679, '312,500 / 1,000,000'], ['progress', 5698, '397,500 / 1,000,000'], ['progress', 5722, '445,000 / 1,000,000'], ['close', 5921, '992,500 / 1,000,000']]
+Locator.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("#cancelJob")
+    - locator resolved to <butto
+3 FAILED [['million', 8283, '992,500 / 1,000,000'], ['progress', 8286, '准备中'], ['progress', 8303, '112,500 / 1,000,000'], ['progress', 8322, '222,500 / 1,000,000'], ['progress', 8342, '277,500 / 1,000,000'], ['progress', 8361, '392,500 / 1,000,000'], ['progress', 8380, '497,500 / 1,000,000'], ['progress', 8400, '525,000 / 1,000,000'], ['close', 8498, '917,500 / 1,000,000']]
+Locator.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("#cancelJob")
+    - locator resolved to <butto
+4 FAILED [['million', 10982, '917,500 / 1,000,000'], ['progress', 10984, '准备中'], ['progress', 11002, '122,500 / 1,000,000'], ['progress', 11021, '232,500 / 1,000,000'], ['progress', 11041, '302,500 / 1,000,000'], ['progress', 11060, '417,500 / 1,000,000'], ['progress', 11086, '490,000 / 1,000,000'], ['progress', 11105, '602,500 / 1,000,000'], ['close', 11212, '992,500 / 1,000,000']]
+Locator.click: Timeout 2500ms exceeded.
+Call log:
+  - waiting for locator("#cancelJob")
+    - locator resolved to <butto
+5 FAILED [['million', 13664, '992,500 / 1,000,000'], ['progress', 13666, '准备中'], ['progress', 13684, '122,500 / 1,000,000'], ['progress', 13711, '222,500 / 1,000,000'], ['progress', 13730, '320,000 / 1,000,000'], ['progress', 13749, '425,000 / 1,000,000'], ['progress', 13771, '477,500 / 1,000,000'], ['progress', 13790, '580,000 / 1,000,000'], ['close', 13897, '987,500 / 1,000,000']]
+6 OK [['million', 16366, '987,500 / 1,000,000'], ['progress', 16369, '准备中'], ['progress', 16386, '87,500 / 1,000,000'], ['progress', 16406, '160,000 / 1,000,000'], ['progress', 16433, '210,000 / 1,000,000'], ['progress', 16452, '290,000 / 1,000,000'], ['progress', 16471, '377,500 / 1,000,000'], ['progress', 16491, '457,500 / 1,000,000'], ['cancelJob', 16687, '910,000 / 1,000,000'], ['close', 16698, '910,000 / 1,000,000']]
+7 OK [['million', 16753, '910,000 / 1,000,000'], ['progress', 16758, '准备中'], ['progress', 16776, '55,000 / 1,000,000'], ['progress', 16797, '112,500 / 1,000,000'], ['progress', 16821, '162,500 / 1,000,000'], ['progress', 16844, '200,000 / 1,000,000'], ['progress', 16865, '260,000 / 1,000,000'], ['progress', 16885, '312,500 / 1,000,000'], ['cancelJob', 17024, '607,500 / 1,000,000'], ['close', 17030, '607,500 / 1,000,000']]
+8 OK [['million', 17083, '607,500 / 1,000,000'], ['progress', 17087, '准备中'], ['progress', 17106, '67,500 / 1,000,000'], ['progress', 17133, '75,000 / 1,000,000'], ['progress', 17156, '140,000 / 1,000,000'], ['progress', 17176, '200,000 / 1,000,000'], ['progress', 17197, '252,500 / 1,000,000'], ['progress', 17219, '295,000 / 1,000,000'], ['cancelJob', 17387, '647,500 / 1,000,000'], ['close', 17397, '647,500 / 1,000,000']]
+9 OK [['million', 17451, '647,500 / 1,000,000'], ['progress', 17456, '准备中'], ['progress', 17473, '55,000 / 1,000,000'], ['progress', 17494, '110,000 / 1,000,000'], ['progress', 17529, '162,500 / 1,000,000'], ['progress', 17550, '225,000 / 1,000,000'], ['progress', 17571, '295,000 / 1,000,000'], ['progress', 17592, '352,500 / 1,000,000'], ['cancelJob', 17753, '665,000 / 1,000,000'], ['close', 17762, '665,000 / 1,000,000']]
+failures 6 [] []

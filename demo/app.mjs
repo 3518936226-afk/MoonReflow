@@ -26,7 +26,15 @@ const sourceText=notes.join('\n');
 const byId=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US');
 const setText=(id,s)=>{byId(id).textContent=s};
-const frameTick=()=>new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+// Resume after the paint task. Resuming inside rAF can start the next batch
+// before a pending pointer event is dispatched. Background tabs can suspend rAF.
+const frameTick=()=>new Promise(resolve=>{
+  if(document.hidden){setTimeout(resolve,0);return}
+  let settled=false;
+  const resume=()=>{if(!settled){settled=true;clearTimeout(fallback);resolve()}};
+  const fallback=setTimeout(resume,100);
+  requestAnimationFrame(()=>setTimeout(resume,0));
+});
 const small=matchMedia('(max-width:740px)');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 function slider(id,out) {
@@ -414,7 +422,7 @@ async function job(label,task) {
   try{
     const result=await task(async(p,msg)=>{
       token.check();
-      if(performance.now()-last>18){
+      if(performance.now()-last>=8){
         report(p,msg);await frameTick();token.check();last=performance.now();
       }
     });

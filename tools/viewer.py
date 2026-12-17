@@ -129,9 +129,11 @@ def run(file,out,stress):
             t.once('dialog',lambda dialog:dialog.accept())
             click('sample')
             if stress:
-                click('million');click('cancelJob')
-                expect(loc('notice')).to_contain_text('取消',timeout=30000)
-                expect(loc('docTitle')).to_have_text('月面观测记录')
+                for _ in range(3):
+                    click('million');click('cancelJob')
+                    expect(loc('busy')).not_to_be_visible(timeout=30000)
+                    expect(loc('notice')).to_contain_text('取消')
+                    expect(loc('docTitle')).to_have_text('月面观测记录')
                 click('million')
                 expect(loc('docTitle')).to_have_text('百万行观测记录',timeout=90000)
                 expect(loc('docSummary')).to_contain_text('1,000,000')
