@@ -155,3 +155,36 @@ pub fn cached(v : @flow.Viewport) -> Double {
 pub fn try_append(v : @flow.Viewport, text : String, cap : Int32) -> Bool {
   v.try_append(text, max_line_units=cap)
 }
+
+///|
+#export_name("measure")
+pub fn measure(v : @flow.Viewport, budget : Int32) -> Bool {
+  v.measure(budget~)
+}
+
+///|
+#export_name("totalRows")
+pub fn total_rows(v : @flow.Viewport) -> Double {
+  match v.total_rows() {
+    Some(n) => n.to_double()
+    None => -1.0
+  }
+}
+
+///|
+#export_name("seek")
+pub fn seek(v : @flow.Viewport, pos : Double) -> Bool {
+  pos >= 0.0 &&
+  pos <= 9007199254740991.0 &&
+  pos.to_int64().to_double() == pos &&
+  v.seek_row(pos.to_int64())
+}
+
+///|
+#export_name("rank")
+pub fn rank(v : @flow.Viewport, line : Int32, offset : Int32) -> Double {
+  match v.row_number(line~, offset~) {
+    Some(n) => n.to_double()
+    None => -1.0
+  }
+}

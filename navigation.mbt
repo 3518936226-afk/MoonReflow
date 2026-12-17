@@ -76,7 +76,11 @@ pub fn Viewport::resize(
   width~ : Int32,
   height~ : Int32,
 ) -> Unit {
-  self.policy = policy(width, self.policy.tab, self.policy.wide)
+  let p = policy(width, self.policy.tab, self.policy.wide)
+  if self.policy.width != p.width {
+    self.directory = None
+  }
+  self.policy = p
   self.height = height.clamp(min=1, max=1_048_576)
 }
 

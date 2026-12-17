@@ -41,6 +41,9 @@ pub fn Viewport::edit(
   if self.cache[index] is Some(old) && old.id == line {
     self.cache[index] = None
   }
+  if self.directory is Some(d) && line < d.next {
+    d.put(line, self.index(line).starts.length())
+  }
   if self.focus is Some(a) && a.line == line && a.offset >= start {
     let offset = if a.offset < end {
       start

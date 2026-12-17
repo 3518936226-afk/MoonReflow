@@ -12,6 +12,7 @@ struct Viewport {
   mut policy : Policy
   mut height : Int32
   cache : FixedArray[Slot?]
+  mut directory : Directory?
   mut focus : Anchor?
   mut evicted : Bool
   mut scanned : Int64
@@ -34,6 +35,7 @@ pub fn Viewport::Viewport(
     policy: policy(width, tab_stop, ambiguous_wide),
     height: height.clamp(min=1, max=1_048_576),
     cache: FixedArray::make(cache_lines.clamp(min=1, max=65536), None),
+    directory: None,
     focus: None,
     evicted: false,
     scanned: 0L,
@@ -68,6 +70,9 @@ pub fn Viewport::try_append(
   let old = self.first_line()
   self.store.append(text)
   let first = self.first_line()
+  if self.directory is Some(d) && first > old && first >= d.next {
+    self.directory = None
+  }
   let removed = first - old
   if removed >= self.cache.length() {
     for i in 0..<self.cache.length() {
