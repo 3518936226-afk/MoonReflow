@@ -335,3 +335,29 @@ pub fn locate(v : @flow.Viewport, line : Int32, offset : Int32) -> String {
     None => "null"
   }
 }
+
+///|
+#export_name("find")
+pub fn find(
+  v : @flow.Viewport,
+  query : String,
+  line : Int32,
+  offset : Int32,
+  limit : Int32,
+) -> String {
+  guard scalar_text(query) && int32(line) && int32(offset) && int32(limit) else {
+    return "null"
+  }
+  let origin = if line == -1 { v.first_line() } else { line }
+  match v.find(query, line=origin, offset~, max_lines=limit) {
+    None => "null"
+    Some(m) => {
+      let out : Json = {
+        "line": Json(m.line),
+        "start": Json(m.start),
+        "end": Json(m.end),
+      }
+      out.stringify()
+    }
+  }
+}

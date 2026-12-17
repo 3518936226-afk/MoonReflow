@@ -32,6 +32,13 @@ pub struct CellBox {
 }
 
 #derive(Eq, @debug.Debug)
+pub struct Match {
+  line : Int32
+  start : Int32
+  end : Int32
+}
+
+#derive(Eq, @debug.Debug)
 pub struct Patch {
   shift : Int32
   length : Int32
@@ -54,6 +61,7 @@ pub fn Viewport::anchor(Self) -> Anchor?
 pub fn Viewport::append(Self, String) -> Unit
 pub fn Viewport::cached_rows(Self) -> Int64
 pub fn Viewport::edit(Self, line~ : Int32, start~ : Int32, end~ : Int32, insert~ : String) -> Bool
+pub fn Viewport::find(Self, String, line? : Int32, offset? : Int32, max_lines? : Int32) -> Match?
 pub fn Viewport::first_line(Self) -> Int32
 pub fn Viewport::follow(Self) -> Unit
 pub fn Viewport::hit(Self, row~ : Int32, column~ : Int32) -> Anchor?
