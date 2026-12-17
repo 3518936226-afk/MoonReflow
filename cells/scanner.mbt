@@ -75,11 +75,16 @@ pub fn Scanner::push(self : Scanner, ch : Char) -> Bool {
   let code = ch.to_int()
   if code == 0xfe0f && self.variant {
     self.cells = 2
+  } else if code >= 0x1f3fb && code <= 0x1f3ff {
+    self.cells = 2
+  } else if code == 0xff9e || code == 0xff9f {
+    self.cells += 1
   } else if g == 6 {
     self.cells = if self.ri_odd { 2 } else { 1 }
   } else if (prop & 128) == 0 &&
     g != 4 &&
     g != 5 &&
+    g != 8 &&
     !(code >= 0x1160 && code <= 0x11ff) {
     let double = (prop & 256) != 0 || (self.ambiguous_wide && (prop & 512) != 0)
     self.cells = self.cells.max(if double { 2 } else { 1 })

@@ -1,0 +1,90 @@
+{
+  "fixture": "Emoji 17 / fully-qualified",
+  "policy": "one cluster per sequence, two columns (local policy)",
+  "sha256": "1d8a944f88d7952f7ef7c5167fef3c67995bcae24543949710231b03a201acda",
+  "checked": 3944,
+  "segmentFailures": 0,
+  "widthFailures": 45,
+  "examples": [
+    {
+      "codes": "1F590 1F3FB",
+      "width": 1,
+      "seg": [
+        0,
+        4
+      ]
+    },
+    {
+      "codes": "1F590 1F3FC",
+      "width": 1,
+      "seg": [
+        0,
+        4
+      ]
+    },
+    {
+      "codes": "1F590 1F3FD",
+      "width": 1,
+      "seg": [
+        0,
+        4
+      ]
+    },
+    {
+      "codes": "1F590 1F3FE",
+      "width": 1,
+      "seg": [
+        0,
+        4
+      ]
+    },
+    {
+      "codes": "1F590 1F3FF",
+      "width": 1,
+      "seg": [
+        0,
+        4
+      ]
+    },
+    {
+      "codes": "270C 1F3FB",
+      "width": 1,
+      "seg": [
+        0,
+        3
+      ]
+    },
+    {
+      "codes": "270C 1F3FC",
+      "width": 1,
+      "seg": [
+        0,
+        3
+      ]
+    },
+    {
+      "codes": "270C 1F3FD",
+      "width": 1,
+      "seg": [
+        0,
+        3
+      ]
+    },
+    {
+      "codes": "270C 1F3FE",
+      "width": 1,
+      "seg": [
+        0,
+        3
+      ]
+    },
+    {
+      "codes": "270C 1F3FF",
+      "width": 1,
+      "seg": [
+        0,
+        3
+      ]
+    }
+  ]
+}

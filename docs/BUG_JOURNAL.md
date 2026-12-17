@@ -6,3 +6,11 @@
 * At width 2 append `a✈`, read, then append U+FE0F and read again. The visible rows were correct. The widths were [2, 2], expected [1, 2]. A flag produced [3, 2] for `ab🇨🇳` at width 3. Both single-pass and incremental layout used the same accumulator, so comparing those two paths alone could not expose this.
 * When a cluster moves across a break, restore the previous row's width before pushing the provisional last row. Check exact row text **and** measured columns in `regression_test.mbt`.
 * [Before](../evidence/bugs/vs16-before.log) and [after](../evidence/bugs/vs16-after.log). These are real development failures, separate from the mutation campaign.
+
+## R2 • Modifiers on narrow emoji bases
+
+The official [Emoji 17](https://www.unicode.org/Public/17.0.0/emoji/emoji-test.txt) list supplies fully-qualified sequences. We chose a two-cell terminal policy. Unicode itself does not prescribe that width. All 3,944 sequences formed one cluster on the first run, but 45 occupied one cell under our original rule. A modifier such as U+1F3FD can request emoji on a normally narrow hand. Account for the modifier before suppressing other Extend values. Preserve the halfwidth voiced marks U+FF9E and U+FF9F as cells as well. See the [original run](../evidence/bugs/emoji-before.json) and [confirmed result](../evidence/bugs/emoji-after.json).
+
+## R3 • Direction marks and spacing after substitution
+
+A direct test found that three out of twelve Bidi_Control values reached the displayed row. Expand the visible replacement rule to U+061C, U+200E and U+200F. A separate test with ESC and U+093E measured two columns although rendering the substituted row measured one. Standalone GCB SpacingMark no longer adds a cell in this profile. The original source stays accessible to callers, who must treat it as untrusted. The [before](../evidence/bugs/bidi-before.log) and [after](../evidence/bugs/bidi-after.log) logs cover these regressions. In the before log invisible direction controls are escaped for inspection.

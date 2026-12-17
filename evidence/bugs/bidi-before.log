@@ -1,0 +1,10 @@
+[3518936226-afk/moonreflow] test safety_test.mbt:2 ("all twelve Unicode Bidi_Control scalars are visible but inert") failed: safety_test.mbt:7:3-7:81@3518936226-afk/moonreflow FAILED: `("a\u061C\u200E\u200F?????????z", 11, true) != ("a????????????z", 14, true)`
+diff:
+(-"a\u061C\u200E\u200F?????????z" +"a????????????z", -11 +14, true)
+[3518936226-afk/moonreflow] test safety_test.mbt:12 ("a spacing mark after a replaced control cannot add a phantom column") failed: safety_test.mbt:14:3-14:57@3518936226-afk/moonreflow FAILED: `("?ा", 2) != ("?ा", 1)`
+diff:
+("?ा", -2 +1)
+[3518936226-afk/moonreflow] test safety_test.mbt:18 ("emoji modifiers and halfwidth voiced marks participate in the width policy") failed: safety_test.mbt:19:3-19:68@3518936226-afk/moonreflow FAILED: `3 != 6`
+diff:
+-3 +6
+Total tests: 40, passed: 37, failed: 3.

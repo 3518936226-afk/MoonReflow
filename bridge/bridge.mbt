@@ -1,0 +1,114 @@
+///|
+/// Export functions only. The host owns the opaque viewport and lifetime.
+#export_name("create")
+pub fn create(
+  width : Int32,
+  height : Int32,
+  keep : Int32,
+  cache : Int32,
+  tab : Int32,
+  wide : Bool,
+) -> @flow.Viewport {
+  @flow.Viewport(
+    width~,
+    height~,
+    keep_lines=keep,
+    cache_lines=cache,
+    tab_stop=tab,
+    ambiguous_wide=wide,
+  )
+}
+
+///|
+#export_name("append")
+pub fn append(v : @flow.Viewport, s : String) -> Unit {
+  v.append(s)
+}
+
+///|
+#export_name("resize")
+pub fn resize(v : @flow.Viewport, w : Int32, h : Int32) -> Unit {
+  v.resize(width=w, height=h)
+}
+
+///|
+#export_name("pin")
+pub fn pin(v : @flow.Viewport, n : Int32, x : Int32, y : Int32) -> Bool {
+  v.pin(line=n, offset=x, at=y)
+}
+
+///|
+#export_name("follow")
+pub fn follow(v : @flow.Viewport) -> Unit {
+  v.follow()
+}
+
+///|
+#export_name("scroll")
+pub fn scroll(v : @flow.Viewport, delta : Int32) -> Unit {
+  v.scroll(delta)
+}
+
+///|
+#export_name("source")
+pub fn source(v : @flow.Viewport, line : Int32) -> String {
+  Json(v.source(line)).stringify()
+}
+
+///|
+fn row(r : @flow.Row) -> Json {
+  {
+    "line": Json(r.line),
+    "start": Json(r.start),
+    "end": Json(r.end),
+    "text": Json(r.text),
+    "columns": Json(r.columns),
+    "substituted": Json(r.substituted),
+  }
+}
+
+///|
+#export_name("frame")
+pub fn frame(v : @flow.Viewport) -> String {
+  let rows = v.rows()
+  let (units, builds) = v.work()
+  let a : Json = match v.anchor() {
+    None => Json::null()
+    Some(anchor) =>
+      {
+        "line": Json(anchor.line),
+        "offset": Json(anchor.offset),
+        "at": Json(anchor.at),
+      }
+  }
+  let value : Json = {
+    "rows": Json::array(rows.map(row)),
+    "anchor": a,
+    "first": Json(v.first_line()),
+    "last": Json(v.last_line()),
+    "evicted": Json(v.was_evicted()),
+    "units": Json(units.to_double()),
+    "builds": Json(builds.to_double()),
+  }
+  value.stringify()
+}
+
+///|
+#export_name("wrap")
+pub fn wrap(text : String, w : Int32, tab : Int32, wide : Bool) -> String {
+  Json::array(
+    @flow.wrap(text, width=w, tab_stop=tab, ambiguous_wide=wide).map(row),
+  ).stringify()
+}
+
+///|
+#export_name("segments")
+pub fn segments(text : String) -> String {
+  Json(@cells.boundaries(text)).stringify()
+}
+
+///|
+#export_name("columns")
+pub fn columns(text : String, wide : Bool) -> Int32 {
+  @cells.columns(text, ambiguous_wide=wide)
+}

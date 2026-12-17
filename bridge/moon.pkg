@@ -1,0 +1,12 @@
+import {
+  "3518936226-afk/moonreflow" @flow,
+  "3518936226-afk/moonreflow/cells",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+supported_targets = "js"
