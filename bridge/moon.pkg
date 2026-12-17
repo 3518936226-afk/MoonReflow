@@ -1,6 +1,7 @@
 import {
   "3518936226-afk/moonreflow" @flow,
   "3518936226-afk/moonreflow/cells",
+  "3518936226-afk/moonreflow/stream",
 }
 
 pkgtype(kind: "foreign_library")

@@ -188,3 +188,62 @@ pub fn rank(v : @flow.Viewport, line : Int32, offset : Int32) -> Double {
     None => -1.0
   }
 }
+
+///|
+#export_name("decoder")
+pub fn decoder() -> @stream.Decoder {
+  @stream.Decoder()
+}
+
+///|
+fn failure(e : @stream.Failure) -> String {
+  let out : Json = match e {
+    Invalid(at) => { "error": "invalid", "offset": Json(at.to_double()) }
+    Incomplete(at, left) =>
+      {
+        "error": "truncated",
+        "offset": Json(at.to_double()),
+        "need": Json(left),
+      }
+    Rejected(at) => { "error": "limit", "offset": Json(at.to_double()) }
+  }
+  out.stringify()
+}
+
+///|
+#export_name("decode")
+pub fn decode(d : @stream.Decoder, buf : Bytes) -> String {
+  match d.push(buf) {
+    Ok(s) => Json(s).stringify()
+    Err(e) => failure(e)
+  }
+}
+
+///|
+#export_name("ingest")
+pub fn ingest(
+  d : @stream.Decoder,
+  v : @flow.Viewport,
+  buf : Bytes,
+  cap : Int32,
+) -> String {
+  match d.append_to(v, buf, max_line_units=cap) {
+    Ok(_) => "null"
+    Err(e) => failure(e)
+  }
+}
+
+///|
+#export_name("finish")
+pub fn finish(d : @stream.Decoder) -> String {
+  match d.finish() {
+    Ok(_) => "null"
+    Err(e) => failure(e)
+  }
+}
+
+///|
+#export_name("position")
+pub fn position(d : @stream.Decoder) -> Double {
+  d.position().to_double()
+}

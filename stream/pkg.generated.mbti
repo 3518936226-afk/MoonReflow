@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "3518936226-afk/moonreflow/stream"
+
+import {
+  "3518936226-afk/moonreflow",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type Decoder
+pub fn Decoder::Decoder() -> Self
+pub fn Decoder::append_to(Self, @moonreflow.Viewport, BytesView, max_line_units? : Int32) -> Result[Unit, Failure]
+pub fn Decoder::finish(Self) -> Result[Unit, Failure]
+pub fn Decoder::position(Self) -> Int64
+pub fn Decoder::push(Self, BytesView) -> Result[String, Failure]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Failure {
+  Invalid(Int64)
+  Incomplete(Int64, Int32)
+  Rejected(Int64)
+}
+
+// Type aliases
+
+// Traits
