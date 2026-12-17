@@ -18,3 +18,7 @@ A direct test found that three out of twelve Bidi_Control values reached the dis
 ## R4 • A foreign interface must specify absence
 
 On seed 20261218, the first cross-language trace disagreed. Four deletion trials reduced it to asking for source line zero on an empty document. MoonBit's `Json(Option[String])` yielded an array containing an empty string. The JS contract needs a string for an empty but available line and null for a missing line. An explicit match now serializes that distinction. [Original and reduced traces](../evidence/bugs/source-before.json) · [Replay](../evidence/bugs/source-after.json). Run `python -B tools/oracle.py --replay evidence/bugs/source-before.json --out work/replay.json` after building the JS bridge.
+
+## R5 • Stale wrapped rows outlived retention
+
+With keep_lines=1, cache_lines=512, and a one-cell window, the first line of 8,192 CJK characters occupied 8,192 row slots. After a newline the source was inaccessible but the index stayed alive. A new diagnostic counts cached rows and made this measurable. On retention changes, evict old IDs from the affected slots, visiting at most the smaller of the evicted range and the slot count. Check the ID before clearing so a modulo collision cannot remove a newer entry. [Failing observation](../evidence/bugs/eviction-before.log) · [Restored bound](../evidence/bugs/eviction-after.log). This measures logical entries, not immediate reclamation by the host GC.

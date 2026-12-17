@@ -32,6 +32,7 @@ type Viewport
 pub fn Viewport::Viewport(width~ : Int32, height~ : Int32, tab_stop? : Int32, ambiguous_wide? : Bool, keep_lines? : Int32, cache_lines? : Int32) -> Self
 pub fn Viewport::anchor(Self) -> Anchor?
 pub fn Viewport::append(Self, String) -> Unit
+pub fn Viewport::cached_rows(Self) -> Int64
 pub fn Viewport::first_line(Self) -> Int32
 pub fn Viewport::follow(Self) -> Unit
 pub fn Viewport::is_following(Self) -> Bool

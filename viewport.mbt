@@ -45,7 +45,24 @@ pub fn Viewport::Viewport(
 /// Append decoded Unicode. CRLF is one break even across calls. Empty
 /// appends have no effect. No layout is computed until it is requested.
 pub fn Viewport::append(self : Viewport, text : String) -> Unit {
+  let old = self.first_line()
   self.store.append(text)
+  let first = self.first_line()
+  let removed = first - old
+  if removed >= self.cache.length() {
+    for i in 0..<self.cache.length() {
+      if self.cache[i] is Some(entry) && entry.id < first {
+        self.cache[i] = None
+      }
+    }
+  } else if removed > 0 {
+    for id in old..<first {
+      let i = id % self.cache.length()
+      if self.cache[i] is Some(entry) && entry.id < first {
+        self.cache[i] = None
+      }
+    }
+  }
   if self.focus is Some(a) && a.line < self.first_line() {
     self.focus = Some({ line: self.first_line(), offset: 0, at: 0, })
     self.evicted = true

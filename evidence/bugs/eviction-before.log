@@ -1,0 +1,4 @@
+[3518936226-afk/moonreflow] test memory_test.mbt:2 ("a removed long line must not retain its layout in an unrelated slot") failed: memory_test.mbt:9:3-9:40@3518936226-afk/moonreflow FAILED: `8192 != 0`
+diff:
+-8192 +0
+Total tests: 41, passed: 40, failed: 1.
