@@ -12,6 +12,13 @@ pub fn wrap(String, width~ : Int32, tab_stop? : Int32, ambiguous_wide? : Bool) -
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub struct Anchor {
+  line : Int32
+  offset : Int32
+  at : Int32
+}
+
+#derive(Eq, @debug.Debug)
 pub struct Row {
   line : Int32
   start : Int32
@@ -23,11 +30,18 @@ pub struct Row {
 
 type Viewport
 pub fn Viewport::Viewport(width~ : Int32, height~ : Int32, tab_stop? : Int32, ambiguous_wide? : Bool, keep_lines? : Int32, cache_lines? : Int32) -> Self
+pub fn Viewport::anchor(Self) -> Anchor?
 pub fn Viewport::append(Self, String) -> Unit
 pub fn Viewport::first_line(Self) -> Int32
+pub fn Viewport::follow(Self) -> Unit
+pub fn Viewport::is_following(Self) -> Bool
 pub fn Viewport::last_line(Self) -> Int32
+pub fn Viewport::pin(Self, line~ : Int32, offset? : Int32, at? : Int32) -> Bool
+pub fn Viewport::resize(Self, width~ : Int32, height~ : Int32) -> Unit
 pub fn Viewport::rows(Self) -> Array[Row]
+pub fn Viewport::scroll(Self, Int32) -> Unit
 pub fn Viewport::source(Self, Int32) -> String?
+pub fn Viewport::was_evicted(Self) -> Bool
 pub fn Viewport::work(Self) -> (Int64, Int64)
 
 // Type aliases

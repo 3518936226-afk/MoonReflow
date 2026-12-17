@@ -9,9 +9,11 @@ priv struct Slot {
 /// retained as source lines. Wrapping is demand-driven and cache-bounded.
 struct Viewport {
   store : Store
-  policy : Policy
-  height : Int32
+  mut policy : Policy
+  mut height : Int32
   cache : FixedArray[Slot?]
+  mut focus : Anchor?
+  mut evicted : Bool
   mut scanned : Int64
   mut builds : Int64
 }
@@ -32,6 +34,8 @@ pub fn Viewport::Viewport(
     policy: policy(width, tab_stop, ambiguous_wide),
     height: height.clamp(min=1, max=1_048_576),
     cache: FixedArray::make(cache_lines.clamp(min=1, max=65536), None),
+    focus: None,
+    evicted: false,
     scanned: 0L,
     builds: 0L,
   }
@@ -42,6 +46,10 @@ pub fn Viewport::Viewport(
 /// appends have no effect. No layout is computed until it is requested.
 pub fn Viewport::append(self : Viewport, text : String) -> Unit {
   self.store.append(text)
+  if self.focus is Some(a) && a.line < self.first_line() {
+    self.focus = Some({ line: self.first_line(), offset: 0, at: 0, })
+    self.evicted = true
+  }
 }
 
 ///|
@@ -110,6 +118,10 @@ fn Viewport::row(self : Viewport, line : Int32, index : Wrap, i : Int32) -> Row 
 ///|
 /// Resolve only the lines needed for the visible frame, oldest first.
 pub fn Viewport::rows(self : Viewport) -> Array[Row] {
+  if self.focus is Some(a) {
+    let top = self.top_for(a)
+    return self.from_top(top)
+  }
   let out = []
   let mut line = self.last_line()
   while line >= self.first_line() && out.length() < self.height {
