@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "3518936226-afk/moonreflow/cells"
+
+// Values
+pub fn boundaries(String) -> Array[Int32]
+
+pub fn columns(String, ambiguous_wide? : Bool) -> Int32
+
+// Errors
+
+// Types and methods
+type Scanner
+pub fn Scanner::Scanner(ambiguous_wide? : Bool) -> Self
+pub fn Scanner::push(Self, Char) -> Bool
+pub fn Scanner::width(Self) -> Int32
+
+// Type aliases
+
+// Traits
