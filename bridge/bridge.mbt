@@ -290,3 +290,23 @@ pub fn update(s : Screen, v : @flow.Viewport, shift : Bool) -> String {
   s.rows = rows
   text
 }
+
+///|
+#export_name("locate")
+pub fn locate(v : @flow.Viewport, line : Int32, offset : Int32) -> String {
+  match v.locate(line~, offset~) {
+    Some(b) => {
+      let out : Json = {
+        "row": Json(b.row),
+        "column": Json(b.column),
+        "columns": Json(b.columns),
+        "start": Json(b.start),
+        "end": Json(b.end),
+        "textStart": Json(b.text_start),
+        "textEnd": Json(b.text_end),
+      }
+      out.stringify()
+    }
+    None => "null"
+  }
+}

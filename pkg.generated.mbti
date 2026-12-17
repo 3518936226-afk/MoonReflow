@@ -21,6 +21,17 @@ pub struct Anchor {
 }
 
 #derive(Eq, @debug.Debug)
+pub struct CellBox {
+  row : Int32
+  column : Int32
+  columns : Int32
+  start : Int32
+  end : Int32
+  text_start : Int32
+  text_end : Int32
+}
+
+#derive(Eq, @debug.Debug)
 pub struct Patch {
   shift : Int32
   length : Int32
@@ -48,6 +59,7 @@ pub fn Viewport::follow(Self) -> Unit
 pub fn Viewport::hit(Self, row~ : Int32, column~ : Int32) -> Anchor?
 pub fn Viewport::is_following(Self) -> Bool
 pub fn Viewport::last_line(Self) -> Int32
+pub fn Viewport::locate(Self, line~ : Int32, offset~ : Int32) -> CellBox?
 pub fn Viewport::measure(Self, budget~ : Int32) -> Bool
 pub fn Viewport::pin(Self, line~ : Int32, offset? : Int32, at? : Int32) -> Bool
 pub fn Viewport::pin_at(Self, row~ : Int32, column~ : Int32) -> Bool

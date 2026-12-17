@@ -159,28 +159,57 @@ fn Wrap::end(self : Wrap, i : Int32) -> Int32 {
 }
 
 ///|
+/// Walk one physical row of original text without constructing a boundary
+/// array. The visitor sees [start,end), column, cell count and render mode
+/// (0 literal, 1 spaces, 2 replacement). A false return stops the walk.
+fn each_cell(
+  raw : String,
+  p : Policy,
+  visit : (Int32, Int32, Int32, Int32, Int32) -> Bool,
+) -> Unit {
+  let scan = @cells.Scanner(ambiguous_wide=p.wide)
+  let mut start = 0
+  let mut end = 0
+  let mut k = 0
+  let mut col = 0
+  fn emit(w : Int32) -> Bool {
+    let n = advance(p, k, col, w)
+    let mode = if w > p.width { 2 } else { k }
+    let keep = visit(start, end, col, n, mode)
+    col += n
+    keep
+  }
+  for ch in raw {
+    let prior = scan.width()
+    if scan.push(ch) {
+      if end > 0 && !emit(prior) {
+        return
+      }
+      start = end
+      k = kind(ch)
+    }
+    end += ch.utf16_len()
+  }
+  if end > 0 {
+    ignore(emit(scan.width()))
+  }
+}
+
+///|
 fn paint(raw : String, p : Policy) -> (String, Bool) {
   let out = StringBuilder()
-  let mut col = 0
   let mut changed = false
-  let ends = @cells.boundaries(raw)
-  for i in 1..<ends.length() {
-    let start = ends[i - 1]
-    let unit = raw[start:ends[i]]
-    let first = raw.get_char(start).unwrap()
-    let k = kind(first)
-    let w = @cells.columns(unit.to_owned(), ambiguous_wide=p.wide)
-    let n = advance(p, k, col, w)
-    if k == 1 {
+  each_cell(raw, p, (a, b, _, n, mode) => {
+    if mode == 1 {
       out.write_string(String::make(n, ' '))
-    } else if k == 2 || w > p.width {
+    } else if mode == 2 {
       out.write_char('?')
       changed = true
     } else {
-      out.write_view(unit)
+      out.write_view(raw[a:b])
     }
-    col += n
-  }
+    true
+  })
   (out.to_string(), changed)
 }
 
