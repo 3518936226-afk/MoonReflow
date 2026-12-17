@@ -45,6 +45,26 @@ pub fn Viewport::Viewport(
 /// Append decoded Unicode. CRLF is one break even across calls. Empty
 /// appends have no effect. No layout is computed until it is requested.
 pub fn Viewport::append(self : Viewport, text : String) -> Unit {
+  // The infallible convenience call requires representable source IDs.
+  // Hosts processing an unbounded feed should use try_append.
+  guard self.try_append(text) else {
+    abort("MoonReflow: input exceeds Int32 coordinates")
+  }
+}
+
+///|
+/// Preflight and atomically append untrusted decoded input. A rejected
+/// chunk changes neither history, CR state, cache nor reading position.
+/// The limit is measured on the current line and any lines extended or
+/// opened by this call, including incomplete final graphemes.
+pub fn Viewport::try_append(
+  self : Viewport,
+  text : String,
+  max_line_units~ : Int32 = 2147483646,
+) -> Bool {
+  if !self.store.fits(text, max_line_units.min(2147483646)) {
+    return false
+  }
   let old = self.first_line()
   self.store.append(text)
   let first = self.first_line()
@@ -67,6 +87,7 @@ pub fn Viewport::append(self : Viewport, text : String) -> Unit {
     self.focus = Some({ line: self.first_line(), offset: 0, at: 0, })
     self.evicted = true
   }
+  true
 }
 
 ///|

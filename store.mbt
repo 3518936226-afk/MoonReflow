@@ -158,3 +158,37 @@ fn Store::append(self : Store, text : String) -> Unit {
     self.tail.add(text[start:pos].to_owned())
   }
 }
+
+///|
+fn Store::fits(self : Store, chunk : String, cap : Int32) -> Bool {
+  let mut n = self.tail.size
+  if cap < n {
+    return false
+  }
+  // Most calls are decided in O(1). Subtraction keeps the preflight
+  // itself in range, even at the end of the coordinate space.
+  if chunk.length() <= cap - n && chunk.length() <= 2147483646 - self.last {
+    return true
+  }
+  let mut lines = self.last
+  let mut cr = self.cr
+  for i in 0..<chunk.length() {
+    let u = chunk[i].to_int()
+    if u == 10 || u == 13 {
+      if !(u == 10 && cr) {
+        if lines == 2147483646 {
+          return false
+        }
+        lines += 1
+      }
+      n = 0
+    } else {
+      if n == cap {
+        return false
+      }
+      n += 1
+    }
+    cr = u == 13
+  }
+  true
+}

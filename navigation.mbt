@@ -16,7 +16,7 @@ priv struct Cursor {
 
 ///|
 /// Keep the row containing this UTF-16 offset at the requested screen row
-/// if there is enough preceding text. End of line selects its last row.
+/// if there is enough preceding text. End of line pins the last grapheme of nonempty text.
 /// Invalid coordinates return false without changing the current view.
 pub fn Viewport::pin(
   self : Viewport,
@@ -31,7 +31,12 @@ pub fn Viewport::pin(
     at < 0 {
     return false
   }
-  self.focus = Some({ line, offset, at, })
+  let saved = if offset > 0 && offset == self.store.length(line) {
+    self.index(line).cluster
+  } else {
+    offset
+  }
+  self.focus = Some({ line, offset: saved, at, })
   self.evicted = false
   true
 }

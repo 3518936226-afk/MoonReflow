@@ -45,6 +45,7 @@ pub fn Viewport::resize(Self, width~ : Int32, height~ : Int32) -> Unit
 pub fn Viewport::rows(Self) -> Array[Row]
 pub fn Viewport::scroll(Self, Int32) -> Unit
 pub fn Viewport::source(Self, Int32) -> String?
+pub fn Viewport::try_append(Self, String, max_line_units? : Int32) -> Bool
 pub fn Viewport::was_evicted(Self) -> Bool
 pub fn Viewport::work(Self) -> (Int64, Int64)
 

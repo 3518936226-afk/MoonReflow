@@ -1,0 +1,4 @@
+[3518936226-afk/moonreflow] test bound_test.mbt:18 ("end-of-line pin remains with the last character as text continues") failed: bound_test.mbt:23:3-23:43@3518936226-afk/moonreflow FAILED: `"d" != "abc"`
+diff:
+-"d" +"abc"
+Total tests: 46, passed: 45, failed: 1.

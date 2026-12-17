@@ -149,3 +149,9 @@ pub fn hit(v : @flow.Viewport, y : Int32, x : Int32) -> String {
 pub fn cached(v : @flow.Viewport) -> Double {
   v.cached_rows().to_double()
 }
+
+///|
+#export_name("tryAppend")
+pub fn try_append(v : @flow.Viewport, text : String, cap : Int32) -> Bool {
+  v.try_append(text, max_line_units=cap)
+}

@@ -22,3 +22,7 @@ On seed 20261218, the first cross-language trace disagreed. Four deletion trials
 ## R5 • Stale wrapped rows outlived retention
 
 With keep_lines=1, cache_lines=512, and a one-cell window, the first line of 8,192 CJK characters occupied 8,192 row slots. After a newline the source was inaccessible but the index stayed alive. A new diagnostic counts cached rows and made this measurable. On retention changes, evict old IDs from the affected slots, visiting at most the smaller of the evicted range and the slot count. Check the ID before clearing so a modulo collision cannot remove a newer entry. [Failing observation](../evidence/bugs/eviction-before.log) · [Restored bound](../evidence/bugs/eviction-after.log). This measures logical entries, not immediate reclamation by the host GC.
+
+## R6 • A pin at end of text followed the next message fragment
+
+Width 3, height 1, append `abc`, then pin line zero at UTF-16 offset 3. Appending `d` showed only the new letter. The old rule saved a one-past-the-end offset. The revised public rule saves the last cluster start on a nonempty line, so the previous text remains visible. [Before](../evidence/bugs/eol-before.log) · [After](../evidence/bugs/eol-after.log). We updated the independent model's placement rule for the new documented semantics. The earlier 54,000-frame result belongs to the previous contract.
