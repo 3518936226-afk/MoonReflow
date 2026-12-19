@@ -19,14 +19,14 @@ Open the HTML file or examine `work/widget/xterm.json`. The [driver](demo/main.m
 | Plain RichLog and plain ReflowLog | Write `abcdefghijkl` at width 12, then resize to 4. RichLog with `min_width=1` and `wrap=true` shows `abcd` with two empty rows. ReflowLog also shows `efgh` and `ijkl`. Each narrow frame used 56 bytes. |
 | Colored ReflowLog | Split an SGR sequence between packets. Pin the g, append two more lines, widen, recolor, edit, follow the end, page up, and finally evict the pin. The pinned append emits zero bytes. Changing just the color emits 44. |
 
-These observations apply to this sequence and configuration. They establish a difference in resize behavior and say nothing about which implementation is faster. See the [captured grids](../../evidence/0.3.0/moonetui/xterm.json).
+These observations apply to this sequence and configuration. They establish a difference in resize behavior and say nothing about which implementation is faster. See the [captured grids](../../evidence/0.3.1/moonetui/xterm.json).
 
 ## Use the widget
 
 1. Include this adapter, MoonReflow and MoonetUI in a workspace. Use [moon.mod](moon.mod) and [moon.pkg](moon.pkg) for package names. The generated `work/widget/moon.work` is a complete local example.
 2. Choose `keep_lines` for your history. Create one `@ansi.Reader()` per input stream if it contains SGR. Call `push_to` with a source-line limit, handle rejection before accepting another packet, and call `finish_to` at EOF.
 3. Construct `@adapter.ReflowLog::new(view)` and mount it with `@app.leaf`. Call `ui.repaint(id)` after host writes. The widget uses the allocated size and viewport revision. If a palette callback changes independently, call `log.invalidate()` before requesting a repaint.
-4. A focused widget accepts arrow keys, PageUp, PageDown, Home and End. Wheel events move three rows. Ctrl and Alt combinations pass through. Host code can also use `view.find`, `view.pin` and `view.follow`.
-5. Inspect `fallback_spans()` if symbols differ across terminals. When a segment would change the host's measured width the widget may replace characters for display. The original text remains in the viewport.
+4. A focused widget accepts Up, Down, PageUp, PageDown, Home and End. Wheel events move three rows. Ctrl and Alt combinations pass through. An ignored key, a non-wheel mouse event, or a size with either dimension outside 1 to 1,048,576 cannot resize the viewport or request a repaint. Host code can also use `view.find`, `view.pin` and `view.follow`.
+5. Inspect `fallback_spans()` if symbols differ across terminals. When a segment would change the host's measured width the widget may replace characters for display. Each span has a separate probe budget. If even the question marks fail the width check, the widget blanks that row and counts the rejection. The original text remains in the viewport.
 
 To back out, replace the widget leaf and retain your input stream. A viewport may already have evicted history, so keep original logs separately if you need lossless replay. The tests exercise an application with a headless driver. No upstream adoption or physical terminal session is implied.

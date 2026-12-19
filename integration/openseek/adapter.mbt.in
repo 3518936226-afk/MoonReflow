@@ -1,11 +1,21 @@
 ///|
 /// The pinned displaytext release measures printable ASCII at one cell
 /// per character. Host substitution never changes the retained source.
-fn prepare(view : @flow.Viewport, s : String, columns : Int) -> @flow.HostText[@displaytext.DisplayText] {
+fn prepare(view : @flow.Viewport, s : String, columns : Int) -> @flow.HostText[@displaytext.DisplayText]? {
   view.fit_paint(s, columns~, render=text => {
     let d = @displaytext.DisplayText(text)
     (d,d.width())
-  }).unwrap()
+  })
+}
+
+///|
+/// A blank line is preferable to shifting later cells when even the
+/// placeholder has an unknown host width. Retain the original source.
+fn plain_spans(view : @flow.Viewport, row : @flow.Row, style : @style.Style) -> Array[@surface.Span] {
+  match prepare(view,row.text,row.columns) {
+    Some(host) => [@surface.Span(host.value,style~)]
+    None => []
+  }
 }
 
 ///|
@@ -20,8 +30,7 @@ pub fn render(
 ) -> @surface.Surface {
   view.resize(width~, height~)
   let rows = view.rows().map(r => {
-    let span = @surface.Span(prepare(view,r.text,r.columns).value, style=style_for(r.line))
-    @surface.Line([span])
+    @surface.Line(plain_spans(view,r,style_for(r.line)))
   })
   @surface.Surface(width~, rows~, cursor~)
 }

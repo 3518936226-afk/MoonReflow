@@ -60,7 +60,7 @@ pub fn ReflowLog::invalidate(self : ReflowLog) -> Unit {
 
 ///|
 /// Number of spans in the current cached frame that had to be degraded
-/// (cluster `?` replacement or whole-span fallback) to preserve grid width.
+/// (cluster replacement, whole span, or a rejected row) to preserve width.
 pub fn ReflowLog::fallback_spans(self : ReflowLog) -> Int32 {
   self.fallbacks
 }
@@ -76,12 +76,16 @@ fn ReflowLog::build_row(
     let part = text[span.text_start:span.text_end].to_owned()
     let style = (self.palette)(span.style)
     // MoonetUI 0.6.1 assigns one cell to each ASCII question mark.
-    let fit = self.view
-      .fit_paint(part, columns=span.columns, render=text => {
+    guard self.view.fit_paint(part, columns=span.columns, render=text => {
         let value = @strip.Seg::new(text, style)
         (value, value.cells)
       })
-      .unwrap()
+      is Some(fit) else {
+      // A terminal unable to measure even '?' cannot place the next
+      // segment reliably. Pad this one row without losing its source.
+      self.fallbacks += 1
+      return []
+    }
     if fit.substituted {
       self.fallbacks += 1
     }
@@ -94,8 +98,17 @@ fn ReflowLog::build_row(
 }
 
 ///|
+/// Keep render, resize, and input handling on the same drawable size bounds.
+fn valid_size(size : @geom.Size) -> Bool {
+  size.width > 0 &&
+  size.height > 0 &&
+  size.width <= 1_048_576 &&
+  size.height <= 1_048_576
+}
+
+///|
 fn ReflowLog::sync_size(self : ReflowLog, size : @geom.Size) -> Unit {
-  if size.width <= 0 || size.height <= 0 {
+  if !valid_size(size) {
     return
   }
   if size.width != self.width ||
@@ -126,10 +139,7 @@ pub impl @widget.Widget for ReflowLog with fn render_line(
   row : Int32,
   size : @geom.Size,
 ) -> @strip.Strip {
-  if size.width <= 0 ||
-    size.height <= 0 ||
-    size.width > 1_048_576 ||
-    size.height > 1_048_576 {
+  if !valid_size(size) {
     self.invalidate()
     return @strip.Strip::empty()
   }
@@ -162,8 +172,13 @@ pub impl @widget.Widget for ReflowLog with fn handle(
 ) -> Bool {
   match msg {
     Key(key) => {
-      if !ctx.focused || key.mods.ctrl || key.mods.alt {
+      if !ctx.focused || key.mods.ctrl || key.mods.alt || !valid_size(ctx.size) {
         return false
+      }
+      // Reject ignored keys before syncing ctx.size into the viewport.
+      match key.code {
+        Up | Down | PageUp | PageDown | Home | End => ()
+        _ => return false
       }
       self.sync_size(ctx.size)
       let page = (self.height - 1).max(1)
@@ -183,8 +198,13 @@ pub impl @widget.Widget for ReflowLog with fn handle(
       true
     }
     Mouse(mouse) => {
-      if mouse.mods.ctrl || mouse.mods.alt {
+      if mouse.mods.ctrl || mouse.mods.alt || !valid_size(ctx.size) {
         return false
+      }
+      // Reject non-scroll mouse events before syncing ctx.size into the viewport.
+      match mouse.kind {
+        ScrollUp | ScrollDown => ()
+        _ => return false
       }
       self.sync_size(ctx.size)
       match mouse.kind {

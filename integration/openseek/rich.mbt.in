@@ -48,13 +48,18 @@ pub fn RichRenderer::frame(self : RichRenderer, view : @flow.Viewport,
     } else {
       self.changed += 1
       let row = rows[i]
-      let spans = Array::makei(row.spans.length(),k => {
+      let spans : Array[@surface.Span] = []
+      for k in 0..<row.spans.length() {
         let s = row.spans[k]
         let text = row.row.text[s.text_start:s.text_end].to_owned()
-        let host = prepare(view,text,s.columns)
+        guard prepare(view,text,s.columns) is Some(host) else {
+          repaired[i] += 1
+          spans.clear()
+          break
+        }
         if host.substituted { repaired[i] += 1 }
-        @surface.Span(host.value,style=colors[i][k])
-      })
+        spans.push(@surface.Span(host.value,style=colors[i][k]))
+      }
       spans
     }
   })

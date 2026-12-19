@@ -120,3 +120,71 @@ test "keys and wheel move the viewport and leave modified shortcuts to the app" 
   @debug.assert_eq(w.render_line(0, size).text(), "e    ")
   assert_false(ctx.asked().is_empty())
 }
+
+///|
+test "invalid sizes and ignored inputs preserve viewport state until a valid action arrives" {
+  let v = @flow.Viewport(width=5, height=2)
+  v.append("a\nb\nc\nd\ne\nf")
+  let mut calls = 0
+  let w : &@widget.Widget = @adapter.ReflowLog::new(v, palette=_ => {
+    calls += 1
+    @style.default
+  })
+  let size = @geom.Size::new(5, 2)
+  @debug.assert_eq(w.render_line(0, size).text(), "e    ")
+  @debug.assert_eq(w.render_line(1, size).text(), "f    ")
+  assert_true(v.is_following())
+  let rev = v.revision()
+  let rendered_calls = calls
+  let tall = @widget.Ctx::new(8, @geom.Size::new(10, 2_000_000), focused=true)
+  assert_false(w.handle(tall, Key(@event.Key::of(PageUp))))
+  assert_true(tall.asked().is_empty())
+  @debug.assert_eq(v.revision(), rev)
+  assert_true(v.is_following())
+  let wide = @widget.Ctx::new(9, @geom.Size::new(1_048_577, 2), focused=true)
+  assert_false(
+    w.handle(
+      wide,
+      Mouse({ kind: ScrollUp, button: 0, x: 0, y: 0, mods: @event.none, }),
+    ),
+  )
+  assert_true(wide.asked().is_empty())
+  @debug.assert_eq(v.revision(), rev)
+  assert_true(v.is_following())
+  let zero = @widget.Ctx::new(10, @geom.Size::new(0, 0), focused=true)
+  assert_false(w.handle(zero, Key(@event.Key::of(PageUp))))
+  assert_false(
+    w.handle(
+      zero,
+      Mouse({ kind: ScrollUp, button: 0, x: 0, y: 0, mods: @event.none, }),
+    ),
+  )
+  assert_true(zero.asked().is_empty())
+  @debug.assert_eq(v.revision(), rev)
+  assert_true(v.is_following())
+  let next = @geom.Size::new(4, 3)
+  let next_ctx = @widget.Ctx::new(11, next, focused=true)
+  // Ignored inputs must not sync a new valid size onto the viewport.
+  assert_false(w.handle(next_ctx, Key(@event.Key::of(Char('x')))))
+  assert_false(
+    w.handle(
+      next_ctx,
+      Mouse({ kind: Move, button: 0, x: 0, y: 0, mods: @event.none, }),
+    ),
+  )
+  assert_true(next_ctx.asked().is_empty())
+  @debug.assert_eq(v.revision(), rev)
+  assert_true(v.is_following())
+  @debug.assert_eq(w.render_line(0, size).text(), "e    ")
+  @debug.assert_eq(w.render_line(1, size).text(), "f    ")
+  @debug.assert_eq(calls, rendered_calls)
+  // A valid action syncs the new size (page = 2 at height 3), moves, and repaints.
+  assert_true(w.handle(next_ctx, Key(@event.Key::of(PageUp))))
+  assert_false(next_ctx.asked().is_empty())
+  assert_true(v.revision() != rev)
+  assert_false(v.is_following())
+  @debug.assert_eq(w.render_line(0, next).text(), "b   ")
+  @debug.assert_eq(w.render_line(1, next).text(), "c   ")
+  @debug.assert_eq(w.render_line(2, next).text(), "d   ")
+  assert_true(calls > rendered_calls)
+}

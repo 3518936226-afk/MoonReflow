@@ -43,8 +43,7 @@ pub fn Renderer::frame(
       self.lines[j]
     } else {
       self.changed += 1
-      let span = @surface.Span(prepare(view,source[i].text,source[i].columns).value, style=styles[i])
-      [span]
+      plain_spans(view,source[i],styles[i])
     }
   })
   self.source = source

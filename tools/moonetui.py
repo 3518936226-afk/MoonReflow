@@ -130,7 +130,7 @@ def build(cache, out, archive):
                 raise ValueError('unexpected generator in selected build')
         stdout, stderr = invoke(adapter, [*tests, '-d'])
         summary = re.search(r'Total tests: (\d+), passed: (\d+), failed: 0\b', stdout + stderr)
-        if not summary or int(summary[1]) < 6 or summary[1] != summary[2]:
+        if not summary or int(summary[1]) < 7 or summary[1] != summary[2]:
             raise AssertionError(stdout + stderr)
         stream, messages = invoke(adapter, [*demo, '-d'])
         diagnostics.update(s for s in (stderr + messages).splitlines() if s.startswith('Warning:'))
