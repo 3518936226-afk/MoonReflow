@@ -1,0 +1,22 @@
+[3518936226-afk/moonreflow] test ansi/parser_test.mbt:229 ("cross-packet newlines, controls, and Unicode match single-shot parsing") failed: ansi/parser_test.mbt:247:3-247:41@3518936226-afk/moonreflow FAILED: `[
+  ("中文\r\n", -1, false),
+  ("é✈️\t\u{1b}[?1049h\n", 45, true),
+  ("尾\r", -1, false),
+  ("OK", 10, false),
+  ("!", -1, false),
+] != [
+  ("中文\r\n", -1, false),
+  ("📎é✈️\t\u{1b}[?1049h\n", 45, true),
+  ("尾\r", -1, false),
+  ("OK", 10, false),
+  ("!", -1, false),
+]`
+diff:
+[
+  ("中文\r\n", -1, false),
+  (-"é✈️\t\u{1b}[?1049h\n" +"📎é✈️\t\u{1b}[?1049h\n", 45, true),
+  ("尾\r", -1, false),
+  ("OK", 10, false),
+  ("!", -1, false),
+]
+Total tests: 99, passed: 98, failed: 1.

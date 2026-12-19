@@ -8,7 +8,7 @@ def normalized(file):
     return file.read_bytes().replace(b'\r\n',b'\n')
 
 def module_files():
-    for folder in [ROOT,ROOT/'bridge',ROOT/'cells',ROOT/'stream']:
+    for folder in [ROOT,ROOT/'bridge',ROOT/'cells',ROOT/'stream',ROOT/'ansi']:
         for f in sorted(folder.iterdir()):
             if f.is_file() and (f.suffix in ('.mbt','.mbti') or f.name in ('moon.pkg','moon.mod')):
                 yield f.relative_to(ROOT)

@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "3518936226-afk/moonreflow/ansi"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn default_style() -> Style
+
+pub fn style_of(Int32) -> Style?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Fragment {
+  text : String
+  style : Style
+}
+
+type Parser
+pub fn Parser::Parser() -> Self
+pub fn Parser::feed(Self, String) -> Array[Fragment]
+pub fn Parser::finish(Self) -> Array[Fragment]
+
+#derive(Eq, @debug.Debug)
+pub struct Style {
+  fg : Int32
+  bold : Bool
+}
+pub fn Style::id(Self) -> Int32
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,4 @@
+import {
+  "moonbitlang/core/debug",
+  "3518936226-afk/moonreflow/stream",
+} for "test"

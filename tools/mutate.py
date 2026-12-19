@@ -48,7 +48,7 @@ def campaign(dest):
     tmp=Path(tempfile.mkdtemp(prefix='mutations-',dir=work))
     base=tmp/'module'
     digest=hashlib.sha256()
-    for folder in (ROOT,ROOT/'cells',ROOT/'stream',ROOT/'bridge'):
+    for folder in (ROOT,ROOT/'cells',ROOT/'stream',ROOT/'bridge',ROOT/'ansi'):
         for f in sorted(folder.iterdir()):
             if f.suffix!='.mbt' and f.name not in ('moon.mod','moon.pkg'):continue
             rel=f.relative_to(ROOT)
