@@ -193,9 +193,6 @@ pub impl @widget.Widget for ReflowLog with fn handle(
         End => self.view.follow()
         _ => return false
       }
-      self.invalidate()
-      ctx.repaint()
-      true
     }
     Mouse(mouse) => {
       if mouse.mods.ctrl || mouse.mods.alt || !valid_size(ctx.size) {
@@ -212,12 +209,15 @@ pub impl @widget.Widget for ReflowLog with fn handle(
         ScrollDown => self.view.scroll(3)
         _ => return false
       }
-      self.invalidate()
-      ctx.repaint()
-      true
     }
-    _ => false
+    _ => return false
   }
+  // A resize or a palette invalidation has already cleared the saved revision.
+  if self.revision != Some(self.view.revision()) {
+    self.invalidate()
+    ctx.repaint()
+  }
+  true
 }
 
 ///|

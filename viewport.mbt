@@ -127,7 +127,8 @@ pub fn Viewport::try_append_runs(
 
 ///|
 /// Compare this token for equality only on the same viewport. A changed
-/// value means visible rows or their styles may need to be read again.
+/// value means visible rows, styles or navigation state may have changed.
+/// Pinning the same anchor again only advances it to acknowledge eviction.
 /// Layout work and indexing alone do not advance the token. Host theme
 /// changes and work counters are outside this contract.
 pub fn Viewport::revision(self : Viewport) -> Int64 {

@@ -188,3 +188,44 @@ test "invalid sizes and ignored inputs preserve viewport state until a valid act
   @debug.assert_eq(w.render_line(2, next).text(), "d   ")
   assert_true(calls > rendered_calls)
 }
+
+///|
+test "navigation consumes a boundary key without repainting a current frame" {
+  let v = @flow.Viewport(width=5, height=2)
+  v.append("a\nb\nc")
+  let mut calls = 0
+  let log = @adapter.ReflowLog::new(v, palette=_ => {
+    calls += 1
+    @style.default
+  })
+  let w : &@widget.Widget = log
+  let mut size = @geom.Size::new(5, 2)
+  fn handle(msg : @widget.Msg, repaint : Bool) -> Unit raise {
+    let ctx = @widget.Ctx::new(1, size, focused=true)
+    assert_true(w.handle(ctx, msg))
+    @debug.assert_eq(!ctx.asked().is_empty(), repaint)
+  }
+  @debug.assert_eq(w.render_line(0, size).text(), "b    ")
+  let cached = calls
+  handle(Key(@event.Key::of(Down)), false)
+  handle(Key(@event.Key::of(PageDown)), false)
+  handle(Key(@event.Key::of(End)), false)
+  handle(
+    Mouse({ kind: ScrollDown, button: 0, x: 0, y: 0, mods: @event.none, }),
+    false,
+  )
+  ignore(w.render_line(0, size))
+  @debug.assert_eq(calls, cached)
+  handle(Key(@event.Key::of(Home)), true)
+  @debug.assert_eq(w.render_line(0, size).text(), "a    ")
+  handle(Key(@event.Key::of(Home)), false)
+  handle(Key(@event.Key::of(Up)), false)
+  log.invalidate()
+  handle(Key(@event.Key::of(Up)), true)
+  ignore(w.render_line(0, size))
+  v.append("\nd")
+  handle(Key(@event.Key::of(Up)), true)
+  ignore(w.render_line(0, size))
+  size = @geom.Size::new(6, 2)
+  handle(Key(@event.Key::of(Up)), true)
+}

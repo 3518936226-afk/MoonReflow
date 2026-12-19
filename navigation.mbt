@@ -36,9 +36,12 @@ pub fn Viewport::pin(
   } else {
     offset
   }
-  self.generation += 1L
-  self.focus = Some({ line, offset: saved, at, })
-  self.evicted = false
+  let next : Anchor? = Some({ line, offset: saved, at, })
+  if self.evicted || self.focus != next {
+    self.generation += 1L
+    self.focus = next
+    self.evicted = false
+  }
   true
 }
 

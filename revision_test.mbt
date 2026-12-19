@@ -42,3 +42,19 @@ test "a cached host can detect every source, style, navigation and size change" 
   changed()
   @debug.assert_eq(v.rows().length(), 3)
 }
+
+///|
+test "repeat pin keeps a frame unless it acknowledges eviction" {
+  let v = @moonreflow.Viewport(width=6, height=1, keep_lines=2)
+  v.append("a\nb")
+  assert_true(v.pin(line=0))
+  let first = v.revision()
+  assert_true(v.pin(line=0))
+  @debug.assert_eq(v.revision(), first)
+  v.append("\nc")
+  assert_true(v.was_evicted())
+  let moved = v.revision()
+  assert_true(v.pin(line=1))
+  assert_false(v.was_evicted())
+  assert_true(v.revision() != moved)
+}
