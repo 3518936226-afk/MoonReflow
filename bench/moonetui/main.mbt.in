@@ -1,0 +1,134 @@
+///|
+extern "js" fn read_stdin() -> String =
+  #| () => require("fs").readFileSync(0, "utf8")
+
+///|
+extern "js" fn now_ms() -> Double =
+  #| () => performance.now()
+
+///|
+extern "js" fn probes() -> Int32 =
+  #| () => globalThis.moonReflowProbes ?? 0
+
+///|
+fn count(s : String, code : Int32) -> Int32 {
+  let mut n = 0
+  for c in s {
+    if c.to_int() == code {
+      n += 1
+    }
+  }
+  n
+}
+
+///|
+fn load_ansi(view : @flow.Viewport, text : String) -> Unit {
+  let reader = @ansi.Reader()
+  guard reader.append_to(view, text) is Ok(_) && reader.finish_to(view) is Ok(_) else {
+    abort("failed to load input")
+  }
+}
+
+///|
+fn measure(
+  workload : String,
+  text : String,
+  width : Int32,
+  height : Int32,
+  ambiguous_wide : Bool,
+) -> Unit {
+  let view = @flow.Viewport(width~, height~, ambiguous_wide~)
+  load_ansi(view, text)
+  let log = @adapter.ReflowLog::new(view)
+  let w : &@widget.Widget = log
+  let size = @geom.Size::new(width, height)
+  let before = probes()
+  let rows = view.styled_rows()
+  let mut question_delta = 0
+  let mut bad_rows = 0
+  let mut spans = 0
+  let mut columns = 0
+  for r in 0..<height {
+    let line = w.render_line(r, size).text()
+    if r < rows.length() {
+      let row = rows[r].row
+      columns += row.columns
+      spans += rows[r].spans.length()
+      question_delta += count(line, '?') - count(row.text, '?')
+      // Compare against the intended local substitution, including zero cells.
+      let expected = if workload == "soft-hyphen" {
+        "id-ok"
+      } else if ambiguous_wide {
+        row.text.replace_all(old="·", new="??")
+      } else {
+        row.text
+      }
+      if line != expected + " ".repeat(width - row.columns) {
+        bad_rows += 1
+      }
+    }
+  }
+  let calls = probes() - before
+  let fallbacks = log.fallback_spans()
+  let times : Array[Double] = []
+  if calls == 0 {
+    for step in 0..<12 {
+      log.invalidate()
+      let t0 = now_ms()
+      for r in 0..<height {
+        ignore(w.render_line(r, size))
+      }
+      if step >= 3 {
+        times.push(now_ms() - t0)
+      }
+    }
+  }
+  let record : Json = {
+    "workload": Json(workload),
+    "width": Json(width),
+    "height": Json(height),
+    "ambiguous_wide": Json(ambiguous_wide),
+    "spans": Json(spans),
+    "fallback_spans": Json(fallbacks),
+    "columns": Json(columns),
+    "extraQuestions": Json(question_delta),
+    "calls": Json(calls),
+    "rowsBeyondExpectedRepair": Json(bad_rows),
+    "samples_ms": Json::array(times.map(t => Json(t))),
+  }
+  println(record.stringify())
+}
+
+///|
+fn main {
+  let build_log = read_stdin()
+  for w in [36, 80, 132] {
+    measure("build-log", build_log, w, 12, false)
+  }
+  measure("soft-hyphen", "id\u{ad}-ok", 36, 1, false)
+  let run_buf = StringBuilder()
+  for i in 0..<384 {
+    run_buf.write_string("id-\{i}·")
+    if i == 307 || i == 308 {
+      let part = run_buf.to_string()
+      measure("boundary-\{i + 1}", part, part.length() + i + 1, 1, true)
+    }
+  }
+  let run_text = run_buf.to_string()
+  for w in [36, 80, 132, 2962] {
+    measure("ambiguous-run", run_text, w, 12, true)
+  }
+  let single = "\u{1b}[31m" + "·".repeat(512)
+  measure("dots-single", single, 1024, 1, true)
+  let alt_buf = StringBuilder()
+  for i in 0..<512 {
+    alt_buf.write_string(
+      if i % 2 == 0 {
+        "\u{1b}[31m·"
+      } else {
+        "\u{1b}[32m·"
+      },
+    )
+  }
+  measure("dots-alternating", alt_buf.to_string(), 1024, 1, true)
+}
