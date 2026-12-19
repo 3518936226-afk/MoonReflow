@@ -1,6 +1,6 @@
 # 复现验收
 
-本地完整运行通过 **37 个阶段**。[原始总报告](../evidence/final/report.json) 含运行环境、每阶段退出码与耗时、源码摘要、消费者输出、种子及每种操作的分布。最终补齐说明文件后的发行包另做消费者复检，ZIP 摘要以交付目录的 SHA256SUMS 为准。总报告内的本地打包摘要对应该轮运行时的文档快照。
+本地完整运行通过 **40 个阶段**。[原始总报告](../evidence/0.2.0/report.json) 含运行环境、每阶段退出码与耗时、源码摘要、消费者输出、种子及每种操作的分布。最终补齐说明文件后的发行包另做消费者复检，ZIP 摘要以交付目录的 SHA256SUMS 为准。总报告内的本地打包摘要对应该轮运行时的文档快照。
 
 ## 最短路径
 
@@ -40,14 +40,21 @@ python -B tools/verify.py --sdk work/sdk --full --exact --viewer --typecheck --b
 | 检查 | 本次结果 | 可以排除的问题与边界 |
 |---|---|---|
 | 格式、公开接口、Unicode 表 | 通过 | 独立目录重新生成接口、官方字形向量，核对 1,114,112 个码点属性 |
-| 4 种本地运行路径 | 每种 76 / 76 | 同一套断言在不同后端运行，不能相加成 304 个独立用例 |
-| [Unicode 17 边界](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) 与 [Emoji](../evidence/final/emoji.log) | 766 个断点样例，3,944 个完全限定序列 | 断点依据官方向量。两格是产品策略，Unicode 未承诺所有终端一致 |
-| [严格 UTF-8](../evidence/final/utf8.json) | 143,615 次检查 | 与 Node TextDecoder 的 fatal、ignoreBOM 模式对拍，覆盖全部标量值的分批输入、65,536 对字节的两种分片和 12,000 次随机输入 |
-| [行高及定位](../evidence/final/certificates.json) | 17,521 种宽度串，420,504 次秩查询，3,072 次跳转 | 有界穷举，另有数学证明，不能替代真实字形和历史序列测试 |
-| 分离消费者 | JS、Wasm-GC、Wasm 输出一致 | 输入拆开中文及 CRLF，固定后追加得到 0 个更新，改宽后仍选中「中-Z」，最后 rank=3、total=10 |
-| [OpenSeek](../integration/openseek/README.md) | 13 / 13，内含 697 组对照 | 仅比较双方约定相同的纯文本与宽度范围 |
-| [JS](../evidence/final/js-api.log) / [CLI](../evidence/final/cli.log) / TypeScript | 5 + 5 通过，类型检查通过 | 使用打包后的入口，另检查 [低层 ABI](../evidence/final/foreign.log) |
-| [浏览器](../evidence/final/browser/report.json) | 8 组旅程，6 种视口尺寸，0 个页面错误，0 次外部请求 | 包括导入失败保持旧文档、取消百万行生成、首尾定位，属于离线 Chromium 验证 |
+| 4 种本地运行路径 | 每种 106 / 106 | 同一套断言在不同后端运行，不能相加成 424 个独立用例 |
+| [Unicode 17 边界](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) 与 [Emoji](../evidence/0.2.0/emoji.log) | 766 个断点样例，3,944 个完全限定序列 | 断点依据官方向量。两格是产品策略，Unicode 未承诺所有终端一致 |
+| [严格 UTF-8](../evidence/0.2.0/utf8.json) | 143,615 次检查 | 与 Node TextDecoder 的 fatal、ignoreBOM 模式对拍，覆盖全部标量值的分批输入、65,536 对字节的两种分片和 12,000 次随机输入 |
+| [行高及定位](../evidence/0.2.0/certificates.json) | 17,521 种宽度串，420,504 次秩查询，3,072 次跳转 | 有界穷举，另有数学证明，不能替代真实字形和历史序列测试 |
+| 分离消费者 | JS、Wasm-GC、Wasm 输出一致 | 输入拆开中文及 CRLF，固定后追加得到 0 个更新，改宽后仍选中「中-Z」，同时验证 rank=3、total=10 和跨行颜色 |
+| [OpenSeek](../integration/openseek/README.md) | 15 / 15，内含 697 组对照 | 仅比较双方约定相同的纯文本与宽度范围 |
+| [JS](../evidence/0.2.0/js-api.log) / [CLI](../evidence/0.2.0/cli.log) / TypeScript | 6 + 5 通过，类型检查通过 | 使用打包后的入口，另检查 [低层 ABI](../evidence/0.2.0/foreign.log) |
+| [浏览器](../evidence/0.2.0/browser/report.json) | 8 组旅程，6 种视口尺寸，0 个页面错误，0 次外部请求 | 包括导入失败保持旧文档、取消百万行生成、首尾定位，属于离线 Chromium 验证 |
+
+## 新增交互检查
+
+- [paint](../evidence/0.2.0/paint.json) 对 12,000 个含随机标量的输入做显示宽度、分段边界、反查和命中往返。种子 731209。这是变形测试，与外部分词器验证分开。
+- [slices](../evidence/0.2.0/slices.json) 使用种子 61219，比较分片与按行目录。24,534 次调用、4,765 次就绪后跳转。两条路径共享基础排版器。
+- [样式对照](../style_oracle_test.mbt) 用逐字符稠密模型执行 240 次确定性单行 ASCII 随机操作，重放补丁并检查旧帧不变。多行和复杂字素另有固定用例。
+- [彩色示例](../evidence/0.2.0/palette/report.json) 在两个视口核对跨行颜色、逐标量与整段等价、点击坐标及不识别指令的处理。可单独运行 `python -B tools/colors.py out/local/ColorLogs.html --check work/palette/report.json`。
 
 ## 找反例的方式
 
@@ -70,4 +77,4 @@ python -B tools/oracle.py --profile partial --seed 88883 --cases 400 --steps 110
 python -B tools/mutate.py --out work/check-mutation.json
 ```
 
-[变异初次结果](../evidence/mutation-initial.json) 有 1 个存活。补充锚点高度收缩测试后，[最终 20 个变异](../evidence/final/mutation.json) 全被检出，恢复后的控制组通过。变异是人工设定，实际开发缺陷另见 [BUG_JOURNAL](BUG_JOURNAL.md)。
+[变异初次结果](../evidence/mutation-initial.json) 有 1 个存活。补充锚点高度收缩测试后，[本版 27 个变异](../evidence/0.2.0/mutation.json) 全被检出，恢复后的控制组通过。变异是人工设定，实际开发缺陷另见 [BUG_JOURNAL](BUG_JOURNAL.md)。

@@ -4,9 +4,13 @@
 
 MoonReflow 是面向终端应用、日志阅读器和 AI 对话记录的 MoonBit 增量排版库。宿主控制阅读区域，库记住源行和字符位置。用户读历史时，新内容继续写入。切回跟随模式才回到底部。支持中文、组合字符、Emoji、任意分片的 UTF-8 和按需构建的精确滚动目录。
 
-**0.1.0 本地候选版** · Apache-2.0 · 纯 MoonBit 核心 · 无第三方运行依赖 · 还未发布到 Mooncakes。仅处理等宽纯文本，不接管操作系统终端历史。
+**0.2.0 本地候选版** · Apache-2.0 · 纯 MoonBit 核心 · 无第三方运行依赖 · 还未发布到 Mooncakes。支持等宽文本、行内样式和可选的 SGR 前景色，不接管操作系统终端历史。
 
 ## 先看效果
+
+离线包里打开 **ColorLogs.html**，拖动列宽，点选橙色路径，查看同一个样式区间在两行中如何映射回原文。切换逐字符分包，对照整段送入的结果。打开 **MoonReflow.html** 体验阅读锚点、原文命中、可中断建表和百万行历史。两个页面都可断网使用。
+
+从源码构建彩色示例可运行 `python -B tools/colors.py out/local/ColorLogs.html`。它会先打包再用独立模块编译。原始输入留在本机。
 
 拿到离线体验包后双击 `MoonReflow.html`。默认把 48 列改成 36 列，观察同一个 🌘 在普通排版中下移 3 行、在右侧保持原位。也可以自己点选字形，改变列宽，再去阅读器载入本机 UTF-8 文本。数据在本地处理。
 
@@ -50,6 +54,7 @@ fn main {
 | 任务 | 入口 | 宿主负责 |
 |---|---|---|
 | 对话、日志、检索结果 | [Viewport](pkg.generated.mbti) | 提供列宽、行数和保留策略 |
+| 彩色构建日志 | [ANSI 子包](ansi/pkg.generated.mbti) · [可运行示例](examples/color/main.mbt) | 选择调色板，使用 styled_rows 和 diff_styled |
 | 网络或文件分片 | [Decoder](stream/pkg.generated.mbti) | 提交字节，结束时调用 finish |
 | 测量字形、自己绘制 | [cells](cells/pkg.generated.mbti) | 按声明的列宽策略绘制 |
 | 只重绘发生变化的行 | [OpenSeek 局部接入](integration/openseek/README.md) | 持有上一帧，处理样式 |

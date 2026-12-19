@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "strings": 17521,
+  "probes": 420504,
+  "seeks": 3072,
+  "node": "v24.20.0",
+  "corpus": "all lengths 0..8 over {0,1,2}, 0..12 over {1,2}, deduplicated",
+  "sha256": "87cf83be952b385223c435697e8eba93688ef30ec3c48e4d79143dcbfadfe08c",
+  "stats": [
+    {
+      "width": 16,
+      "rows": 22033,
+      "builds": 17521,
+      "steps": 131
+    },
+    {
+      "width": 11,
+      "rows": 25647,
+      "builds": 3650,
+      "steps": 131
+    },
+    {
+      "width": 9,
+      "rows": 29508,
+      "builds": 4697,
+      "steps": 131
+    },
+    {
+      "width": 14,
+      "rows": 24131,
+      "builds": 5377,
+      "steps": 131
+    },
+    {
+      "width": 6,
+      "rows": 42204,
+      "builds": 14170,
+      "steps": 131
+    },
+    {
+      "width": 7,
+      "rows": 37254,
+      "builds": 5393,
+      "steps": 131
+    },
+    {
+      "width": 5,
+      "rows": 49612,
+      "builds": 12600,
+      "steps": 131
+    },
+    {
+      "width": 4,
+      "rows": 60115,
+      "builds": 13161,
+      "steps": 131
+    },
+    {
+      "width": 3,
+      "rows": 82597,
+      "builds": 16096,
+      "steps": 131
+    },
+    {
+      "width": 2,
+      "rows": 115069,
+      "builds": 17356,
+      "steps": 131
+    },
+    {
+      "width": 1,
+      "rows": 135745,
+      "builds": 17476,
+      "steps": 131
+    },
+    {
+      "width": 2,
+      "rows": 115069,
+      "builds": 17476,
+      "steps": 131
+    },
+    {
+      "width": 5,
+      "rows": 49612,
+      "builds": 17356,
+      "steps": 131
+    },
+    {
+      "width": 7,
+      "rows": 37254,
+      "builds": 11587,
+      "steps": 131
+    },
+    {
+      "width": 9,
+      "rows": 29508,
+      "builds": 8211,
+      "steps": 131
+    },
+    {
+      "width": 6,
+      "rows": 42204,
+      "builds": 12559,
+      "steps": 131
+    },
+    {
+      "width": 10,
+      "rows": 26773,
+      "builds": 13236,
+      "steps": 131
+    },
+    {
+      "width": 12,
+      "rows": 25167,
+      "builds": 1606,
+      "steps": 131
+    },
+    {
+      "width": 16,
+      "rows": 22033,
+      "builds": 3135,
+      "steps": 131
+    },
+    {
+      "width": 17,
+      "rows": 20650,
+      "builds": 1384,
+      "steps": 131
+    },
+    {
+      "width": 21,
+      "rows": 17601,
+      "builds": 3050,
+      "steps": 131
+    },
+    {
+      "width": 24,
+      "rows": 17521,
+      "builds": 80,
+      "steps": 131
+    },
+    {
+      "width": 25,
+      "rows": 17521,
+      "builds": 0,
+      "steps": 131
+    },
+    {
+      "width": 32,
+      "rows": 17521,
+      "builds": 0,
+      "steps": 131
+    }
+  ]
+}
