@@ -19,7 +19,7 @@ small{color:#536489}button:hover{background:#e8efff}label{cursor:pointer}code{co
 @media(max-width:520px){main{padding:20px 14px}#view{padding:14px}#view div{font-size:15px}h1{margin-top:20px}}
 </style>
 <main>
-<header><b>◒ &nbsp; MoonReflow &nbsp; / &nbsp; 0.2.0</b><span>MoonBit  ·  本地运行</span></header>
+<header><b>◒ &nbsp; MoonReflow &nbsp; / &nbsp; 0.3.0</b><span>MoonBit  ·  本地运行</span></header>
 <h1>让颜色跟着文字换行</h1>
 <p>拖动列宽，观察换行处的文字颜色。点选色块，查看它在原文和屏幕上的位置。</p>
 <div class="toolbar"><label>列宽 &nbsp;<input type="range" min="8" max="68" value="36" id="width"> <b id="cols"></b></label><label><input type="checkbox" checked id="split"> 逐个 Unicode 字符分包</label></div>

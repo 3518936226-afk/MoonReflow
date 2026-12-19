@@ -25,7 +25,7 @@ const source=read('js/index.mjs');
 const adapter=source.replace(/import \* as engine from [^\n]+/,'');
 if(source===adapter || /(^|\n)import /.test(adapter))throw Error('Unexpected JS adapter imports');
 const notices=['LICENSE','LICENSE-UNICODE','NOTICE-MOONBIT'].map(f=>f+'\n\n'+read(f)).join('\n\n');
-const license='/*! MoonReflow 0.2.0\n'+notices.replaceAll('*/','* /')+'\n*/\n';
+const license='/*! MoonReflow 0.3.0\n'+notices.replaceAll('*/','* /')+'\n*/\n';
 const api=core+adapter;
 write('lib/index.mjs',license+api);
 write('lib/index.d.mts',read('js/index.d.mts'));
