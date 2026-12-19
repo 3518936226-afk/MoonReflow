@@ -20,6 +20,7 @@ function text(s) {
 }
 const extent=(n,key)=>integer(n,key,1,1048576);
 const tab=n=>integer(n,'tabStop',1,256);
+const style=n=>integer(n,'style',-2147483648);
 const parsed=JSON.parse;
 const optional=n=>n<0?null:integer(n,'physical row',0,Number.MAX_SAFE_INTEGER);
 
@@ -55,40 +56,60 @@ export function applyPatch(previous,{shift,length,updates}) {
   return rows;
 }
 
+export function palette(id) {
+  return parsed(engine.palette(style(id)));
+}
+export function styleId(fg=-1,bold=false) {
+  return engine.styleId(integer(fg,'fg',-1,255),bool(bold,'bold'));
+}
+
 export class Transcript {
   #v;
-  #d=engine.decoder();
+  #d;
+  #ansi;
   #max;
   constructor({width=80,height=24,keepLines=MAX,cacheLines=512,tabStop=8,
-               ambiguousWide=false,maxLineUnits=MAX-1}={}) {
+               ambiguousWide=false,maxLineUnits=MAX-1,ansi=false}={}) {
+    this.#ansi=bool(ansi,'ansi');
+    this.#d=ansi?engine.ansiReader():engine.decoder();
     this.#v=engine.create(extent(width,'width'),extent(height,'height'),
       integer(keepLines,'keepLines',1),integer(cacheLines,'cacheLines',1,65536),
       tab(tabStop),bool(ambiguousWide,'ambiguousWide'));
     this.#max=integer(maxLineUnits,'maxLineUnits',0,MAX-1);
   }
   get bytePosition() {
-    return integer(engine.position(this.#d),'bytePosition',0,Number.MAX_SAFE_INTEGER);
+    return integer(this.#ansi?engine.ansiPosition(this.#d):engine.position(this.#d),'bytePosition',0,Number.MAX_SAFE_INTEGER);
   }
   push(bytes) {
     if (!(bytes instanceof Uint8Array)) throw new TypeError('Expected Uint8Array');
     if(!Number.isSafeInteger(this.bytePosition+bytes.length))throw new RangeError('Byte offset overflow');
-    checked(engine.ingest(this.#d,this.#v,bytes,this.#max));
+    checked((this.#ansi?engine.ansiIngest:engine.ingest)(this.#d,this.#v,bytes,this.#max));
   }
-  finish() { checked(engine.finish(this.#d)); }
-  append(value) {
-    this.finish();
-    if(!engine.tryAppend(this.#v,text(value),this.#max)) throw new RangeError('Source limit exceeded');
+  finish() {
+    checked(this.#ansi?engine.ansiFinish(this.#d,this.#v,this.#max):engine.finish(this.#d));
+  }
+  append(value,id) {
+    if(this.#ansi) {
+      if(id!==undefined) throw new TypeError('Explicit styles require plain input mode');
+      checked(engine.ansiAppend(this.#d,this.#v,text(value),this.#max));
+    } else {
+      this.finish();
+      if(!engine.appendStyled(this.#v,text(value),style(id===undefined?0:id),this.#max)) throw new RangeError('Source limit exceeded');
+    }
   }
   resize(width,height) { engine.resize(this.#v,extent(width,'width'),extent(height,'height')); }
   frame() { return parsed(engine.frame(this.#v)); }
-  reader({allowShift=true}={}) {
+  styledFrame() { return parsed(engine.styledFrame(this.#v)); }
+  #reader(screen,update,{allowShift=true}={}) {
     bool(allowShift,'allowShift');
-    let handle=engine.screen();
+    let handle=screen();
     return Object.freeze({
-      read:()=>parsed(engine.update(handle,this.#v,allowShift)),
-      reset:()=>{handle=engine.screen()}
+      read:()=>parsed(update(handle,this.#v,allowShift)),
+      reset:()=>{handle=screen()}
     });
   }
+  reader(options) { return this.#reader(engine.screen,engine.update,options); }
+  styledReader(options) { return this.#reader(engine.styledScreen,engine.styledUpdate,options); }
   source(line) { return parsed(engine.source(this.#v,integer(line,'line'))); }
   find(needle,{line,offset=0,maxLines=MAX}={}) {
     return parsed(engine.find(this.#v,text(needle),line===undefined?-1:integer(line,'line'),
@@ -105,12 +126,16 @@ export class Transcript {
   }
   follow() { engine.follow(this.#v); }
   scroll(delta) { engine.scroll(this.#v,integer(delta,'delta',-2147483648)); }
-  edit(line,start,end,insert) {
-    this.finish();
+  restyle(line,start,end,id) {
+    return engine.restyle(this.#v,integer(line,'line'),integer(start,'start'),integer(end,'end'),style(id));
+  }
+  edit(line,start,end,insert,id=0) {
+    checked(this.#ansi?engine.ansiCheck(this.#d):engine.finish(this.#d));
+    style(id);
     integer(start,'start');integer(end,'end');text(insert);
     const source=this.source(line);
     if(source===null || end<start || end>source.length || source.length-(end-start)+insert.length>this.#max) return false;
-    return engine.edit(this.#v,line,start,end,insert);
+    return engine.editStyled(this.#v,line,start,end,insert,id);
   }
   measure(budget=256) { return engine.measure(this.#v,integer(budget,'budget')); }
   measureSlice(budget=65536) { return engine.measureSlice(this.#v,integer(budget,'budget')); }

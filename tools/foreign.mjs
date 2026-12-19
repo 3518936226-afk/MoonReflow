@@ -50,5 +50,25 @@ run('well-formed strings and bytes only',()=>{
   assert.equal(m.position(d),0);assert.equal(m.tryAppend(v,'😀',8),true);
   assert.equal(JSON.parse(m.source(v,0)),'😀');
 });
+run('styled calls validate scalar text, signed IDs and transaction parameters',()=>{
+  const v=make(),r=m.ansiReader();
+  m.append(v,'abc');
+  const initial=m.styledFrame(v);
+  for(const x of [NaN,-2147483649,2147483648,'0',.5,null]){
+    assert.equal(m.restyle(v,0,0,1,x),false);
+    assert.equal(m.appendStyled(v,'a',x,20),false);
+    assert.equal(m.editStyled(v,0,0,1,'y',x),false);
+    assert.throws(()=>m.palette(x));
+    assert.throws(()=>m.ansiIngest(r,v,Uint8Array.of(65),x));
+  }
+  assert.equal(m.styleId(511,false),-1);
+  assert.throws(()=>m.styleId(1,1));
+  assert.throws(()=>m.ansiIngest(r,v,[],12));
+  assert.throws(()=>m.ansiAppend(r,v,'\ud800',12));
+  assert.equal(m.editStyled(v,0,0,1,'\ud800',0),false);
+  assert.throws(()=>m.styledUpdate(m.styledScreen(),v,1));
+  assert.equal(m.ansiPosition(r),0);
+  assert.equal(m.styledFrame(v),initial);
+});
 for(const test of tests)console.log(JSON.stringify(test));
 if(tests.some(([,ok])=>!ok))process.exitCode=1;

@@ -18,7 +18,9 @@ Default: read stdin or a file and print the last visible rows.
       --at N          preferred screen row for --line or --find (0)
       --find TEXT     first literal match in retained lines
       --row N         seek a physical row from the oldest retained line
-      --json          complete final frame with original source intervals
+      --ansi          interpret supported SGR, emit style spans in JSON/patches
+                      positions count decoded text, stdout never replays controls
+      --json          complete final frame with source intervals
       --patches       stream ordered NDJSON updates until EOF, then an end record
       --help          this page
       --version       version
@@ -40,7 +42,7 @@ function missing() {
 }
 async function main() {
   const {values:o,positionals}=parseArgs({allowPositionals:true,options:{
-    width:{...str,short:'w'}, height:{...str,short:'h'}, keep:str, 'max-line':str, tab:str, wide:flag,
+    width:{...str,short:'w'}, height:{...str,short:'h'}, keep:str, 'max-line':str, tab:str, wide:flag, ansi:flag,
     line:str, offset:str, at:str, find:str, row:str, json:flag, patches:flag, help:flag, version:flag
   }});
   if(o.help){await output(HELP);return}
@@ -54,10 +56,10 @@ async function main() {
   if(o.find==='')throw new Error('empty --find');
   const n=(key,fallback)=>number(o[key],key,fallback);
   const view=new Transcript({width:n('width',80),height:n('height',24),keepLines:n('keep',1000000),
-    maxLineUnits:n('max-line',1048576),tabStop:n('tab',8),ambiguousWide:!!o.wide});
+    maxLineUnits:n('max-line',1048576),tabStop:n('tab',8),ambiguousWide:!!o.wide,ansi:!!o.ansi});
   const offset=n('offset',0),at=n('at',0),line=n('line'),target=n('row');
   for(const q of [at,offset,line])if(q>2147483647)throw new Error('source coordinate is out of range');
-  const reader=o.patches?view.reader():null;
+  const reader=o.patches?(o.ansi?view.styledReader():view.reader()):null;
   const file=positionals[0]??'-';
   if(file==='-'&&process.stdin.isTTY&&!positionals.length){await output(HELP);return}
   const input=file==='-'?process.stdin:createReadStream(file,{highWaterMark:65536});
@@ -69,7 +71,8 @@ async function main() {
   }
   view.finish();
   if(reader){
-    if(!seq)await send();
+    // ANSI EOF may flush an incomplete escape into the visible source.
+    if(!seq||o.ansi)await send();
     await output(JSON.stringify({type:'end',sequence:seq,bytes:view.bytePosition})+'\n');
     return;
   }
@@ -82,7 +85,7 @@ async function main() {
     while(!view.measure(4096)){}
     if(!view.seek(target))return missing();
   }
-  const frame=view.frame();
+  const frame=o.ansi&&o.json?view.styledFrame():view.frame();
   await output((o.json?JSON.stringify(frame):frame.rows.map(row=>row.text).join('\n'))+'\n');
 }
 function fail(e){

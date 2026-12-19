@@ -56,3 +56,32 @@ test('self description and a real file input',()=>{
   const version=readFileSync(new URL('../moon.mod',import.meta.url),'utf8').match(/^version\s*=\s*"([^"]+)"/m)[1];
   assert.equal(run(['--version']).stdout.trim(),version);
 });
+
+test('ANSI output uses decoded coordinates, no terminal controls and explicit spans',()=>{
+  const raw='\x1b[31m红\x1b[1m色\x1b[0m X\x1b[2J';
+  const p=run(['--ansi','--json','--find','红色'],raw);
+  assert.equal(p.status,0,p.stderr);
+  const v=JSON.parse(p.stdout);
+  assert.deepEqual(v.anchor,{line:0,offset:0,at:0});
+  assert.equal(v.rows[0].text,'红色 X?[2J');
+  assert.deepEqual(v.rows[0].spans.map(s=>s.style),[2,514,0]);
+  assert.equal(run(['--ansi'],raw).stdout,'红色 X?[2J\n');
+  assert.equal(run(['--ansi','--max-line','1'],'\x1b[31m红').stdout,'红\n');
+  const end=run(['--ansi','--max-line','1'],'x\x1b[');
+  assert.equal(end.status,2);assert.equal(end.stdout,'');
+});
+
+test('ANSI patches include the final flush even when input ends in an escape',()=>{
+  const raw='\x1b[38;5;216mA📎B\n'.repeat(5000)+'\x1b[31';
+  const p=run(['--patches','--ansi','--keep','3'],raw);
+  assert.equal(p.status,0,p.stderr);
+  const records=p.stdout.trim().split('\n').map(x=>JSON.parse(x));
+  const end=records.pop();
+  assert.deepEqual(end,{type:'end',sequence:records.length,bytes:Buffer.byteLength(raw)});
+  const rows=records.reduce((r,msg,i)=>{
+    assert.equal(msg.sequence,i);return applyPatch(r,msg);
+  },[]);
+  assert.equal(rows.at(-1).text,'?[31');
+  assert.equal(rows.at(-1).spans[0].style,217);
+  assert.deepEqual(rows,JSON.parse(run(['--ansi','--json','--keep','3'],raw).stdout).rows);
+});

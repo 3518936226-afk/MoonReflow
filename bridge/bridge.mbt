@@ -73,6 +73,11 @@ pub fn source(v : @flow.Viewport, line : Int32) -> String {
 
 ///|
 fn row(r : @flow.Row) -> Json {
+  Json::object(row_fields(r))
+}
+
+///|
+fn row_fields(r : @flow.Row) -> Map[String, Json] {
   {
     "line": Json(r.line),
     "start": Json(r.start),
@@ -99,10 +104,14 @@ fn anchor_json(v : @flow.Viewport) -> Json {
 ///|
 #export_name("frame")
 pub fn frame(v : @flow.Viewport) -> String {
-  let rows = v.rows()
+  render_frame(v, v.rows().map(row))
+}
+
+///|
+fn render_frame(v : @flow.Viewport, rows : Array[Json]) -> String {
   let (units, builds) = v.work()
   let value : Json = {
-    "rows": Json::array(rows.map(row)),
+    "rows": Json::array(rows),
     "anchor": anchor_json(v),
     "first": Json(v.first_line()),
     "last": Json(v.last_line()),
@@ -294,14 +303,26 @@ pub fn update(s : Screen, v : @flow.Viewport, shift : Bool) -> String {
   require_value(flag(shift))
   let rows = v.rows()
   let p = @flow.diff(s.rows, rows, allow_shift=shift)
-  let (units, builds) = v.work()
   let changes : Array[Json] = p.updates.map(pair => {
     let (i, r) = pair
     Json::array([Json(i), row(r)])
   })
+  let text = render_patch(v, p.length, p.shift, changes)
+  s.rows = rows
+  text
+}
+
+///|
+fn render_patch(
+  v : @flow.Viewport,
+  length : Int32,
+  shift : Int32,
+  changes : Array[Json],
+) -> String {
+  let (units, builds) = v.work()
   let value : Json = {
-    "length": Json(p.length),
-    "shift": Json(p.shift),
+    "length": Json(length),
+    "shift": Json(shift),
     "updates": Json::array(changes),
     "anchor": anchor_json(v),
     "first": Json(v.first_line()),
@@ -310,9 +331,7 @@ pub fn update(s : Screen, v : @flow.Viewport, shift : Bool) -> String {
     "units": Json(units.to_double()),
     "builds": Json(builds.to_double()),
   }
-  let text = value.stringify()
-  s.rows = rows
-  text
+  value.stringify()
 }
 
 ///|

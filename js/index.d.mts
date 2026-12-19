@@ -8,9 +8,24 @@ export interface Options extends Layout {
   keepLines?: number;
   cacheLines?: number;
   maxLineUnits?: number;
+  /** Strip supported SGR and retain its palette IDs. Defaults to false. */
+  ansi?: boolean;
 }
 export interface Span { line: number; start: number; end: number }
 export interface Row extends Span { text: string; columns: number; substituted: boolean }
+export interface StyleSpan {
+  style: number;
+  start: number;
+  end: number;
+  textStart: number;
+  textEnd: number;
+  column: number;
+  columns: number;
+}
+export interface StyledRow extends Row { spans: StyleSpan[] }
+export interface PaletteEntry { fg: number; bold: boolean }
+export function palette(id: number): PaletteEntry | null;
+export function styleId(fg?: number, bold?: boolean): number;
 export interface Anchor { line: number; offset: number; at: number }
 export interface CellBox {
   row: number;
@@ -29,13 +44,13 @@ export interface Status {
   units: number;
   builds: number;
 }
-export interface Frame extends Status { rows: Row[] }
-export interface Patch extends Status {
+export interface Frame<R extends Row = Row> extends Status { rows: R[] }
+export interface Patch<R extends Row = Row> extends Status {
   shift: number;
   length: number;
-  updates: [number,Row][];
+  updates: [number,R][];
 }
-export interface Reader { read(): Patch; reset(): void }
+export interface Reader<R extends Row = Row> { read(): Patch<R>; reset(): void }
 export interface Search { line?: number; offset?: number; maxLines?: number }
 export interface Failure { error: 'invalid'|'truncated'|'limit'; offset: number; need?: number }
 export class StreamError extends Error {
@@ -47,7 +62,7 @@ export class StreamError extends Error {
 export function wrap(value: string, options?: Layout): Row[];
 export function columns(value: string, ambiguousWide?: boolean): number;
 export function boundaries(value: string): number[];
-export function applyPatch(previous: readonly Row[], patch: Patch): Row[];
+export function applyPatch<R extends Row>(previous: readonly R[], patch: Patch<R>): R[];
 export class Transcript {
   constructor(options?: Options);
   /** Accepted bytes, excluding strings passed directly to append. */
@@ -56,9 +71,12 @@ export class Transcript {
   readonly totalRows: number | null;
   push(bytes: Uint8Array): void;
   finish(): void;
-  append(value: string): void;
+  /** Supply a style ID only in plain input mode. ANSI mode carries styles across calls. */
+  append(value: string, style?: number): void;
   resize(width: number, height: number): void;
   frame(): Frame;
+  styledFrame(): Frame<StyledRow>;
+  styledReader(options?: {allowShift?: boolean}): Reader<StyledRow>;
   reader(options?: {allowShift?: boolean}): Reader;
   source(line: number): string | null;
   find(needle: string, options?: Search): Span | null;
@@ -67,7 +85,9 @@ export class Transcript {
   locate(line: number, offset: number): CellBox | null;
   follow(): void;
   scroll(delta: number): void;
-  edit(line: number, start: number, end: number, insert: string): boolean;
+  /** Insert literal source, including when ANSI input mode is enabled. */
+  edit(line: number, start: number, end: number, insert: string, style?: number): boolean;
+  restyle(line: number, start: number, end: number, style: number): boolean;
   measure(budget?: number): boolean;
   /** UTF-16 scan budget including the live line. One unit may admit a pair. */
   measureSlice(budget?: number): boolean;

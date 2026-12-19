@@ -2,7 +2,7 @@ import {strict as assert} from 'node:assert';
 import {test} from 'node:test';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-const {Transcript,StreamError,wrap,columns,boundaries,applyPatch} = await import(
+const {Transcript,StreamError,wrap,columns,boundaries,applyPatch,palette,styleId} = await import(
   process.argv[2] ? pathToFileURL(resolve(process.argv[2])) : new URL('./index.mjs',import.meta.url));
 const bytes = s => new TextEncoder().encode(s);
 
@@ -92,3 +92,89 @@ while(!v.measureSlice(511))assert(++i<100)
 assert(i>80)
 assert.equal(v.totalRows,wrap('abc\n'+'🧩abc'.repeat(9000),{width:6}).length)
 })
+
+test('SGR is opt-in and changes only the styled frame contract',()=>{
+  const raw='\x1b[31mA你\x1b[m!\n📎';
+  const p=new Transcript();
+  p.append(raw);
+  assert.equal(p.source(0),raw.split('\n')[0]);
+  assert.equal(p.frame().rows[0].text,'?[31mA你?[m!');
+  const v=new Transcript({width:3,height:4,ansi:true});
+  const read=v.styledReader(),plain=v.reader();
+  let rows=[];
+  for(const b of bytes(raw)){
+    v.push(Uint8Array.of(b));
+    rows=applyPatch(rows,read.read());
+    assert.deepEqual(rows,v.styledFrame().rows);
+  }
+  v.finish();
+  assert.equal(v.bytePosition,bytes(raw).length);
+  assert.equal(v.source(0),'A你!');
+  assert.deepEqual(v.find('你!'),{line:0,start:1,end:3});
+  assert.deepEqual(rows.map(r=>r.text),['A你','!','📎']);
+  assert.deepEqual(rows[0].spans,[{style:2,start:0,end:2,textStart:0,textEnd:2,column:0,columns:3}]);
+  assert.deepEqual(rows.map(({spans,...r})=>r),v.frame().rows);
+  plain.read();
+  assert.equal(v.restyle(0,0,2,styleId(2,true)),true);
+  assert.equal(plain.read().updates.length,0);
+  const patch=read.read();
+  assert.deepEqual(patch.updates.map(([y])=>y),[0]);
+  rows=applyPatch(rows,patch);
+  assert.deepEqual(palette(rows[0].spans[0].style),{fg:2,bold:true});
+  assert(v.edit(0,0,1,'e\u0301',-1));
+  assert.equal(v.restyle(0,0,1,42),false);
+  assert.equal(v.styledFrame().rows[0].spans[0].style,-1);
+  assert.deepEqual(applyPatch(rows,read.read()),v.styledFrame().rows);
+  read.reset();
+  assert.deepEqual(applyPatch([],read.read()),v.styledFrame().rows);
+});
+
+test('mixed string and byte ingestion preserve parser state, rollback and finish',()=>{
+  const v=new Transcript({ansi:true,maxLineUnits:3,height:4,keepLines:2});
+  v.append('a\r\x1b[');
+  v.push(bytes('3'));
+  const check=v.styledFrame();
+  assert.throws(()=>v.push(bytes('1m\nx\n\x1b[mxxxx')),e=>e instanceof StreamError&&e.code==='limit'&&e.offset===1);
+  assert.deepEqual(v.styledFrame(),check);
+  v.append('2m\n');
+  v.push(Uint8Array.of(0xf0));
+  for (const f of [()=>v.finish(),()=>v.append('x'),()=>v.edit(1,0,0,'x')]){
+    assert.throws(f,e=>e.code==='truncated'&&e.offset===1&&e.need===3);
+  }
+  v.push(bytes('📎').subarray(1));
+  v.append('\x1b[');
+  assert.throws(()=>v.finish(),e=>e.code==='limit'&&e.offset===5);
+  assert(v.edit(0,0,1,'b'));
+  v.append('1mz');
+  v.finish();
+  v.append('\nc');
+  assert.deepEqual(v.styledFrame().rows.map(r=>r.spans.map(s=>s.style)),[[3,515],[0]]);
+  assert.equal(v.bytePosition,5);
+  assert.equal(v.source(1),'📎z');
+});
+
+test('palette, custom IDs and invalid arguments are explicit',()=>{
+  for(let n=-1;n<=255;n++)for(const strong of [true,false]){
+    const id=styleId(n,strong);
+    assert.equal(id,n+1+(strong?512:0));
+    assert.deepEqual(palette(id),{fg:n,bold:strong});
+  }
+  for(const id of [-1,257,511,769,2147483647])assert.equal(palette(id),null);
+  for(const fg of [-2,256,511,Infinity])assert.throws(()=>styleId(fg),RangeError);
+  assert.throws(()=>styleId(0,1),TypeError);
+  assert.throws(()=>new Transcript({ansi:'yes'}),TypeError);
+  const v=new Transcript();
+  v.append('hi',-2147483648);
+  const before=v.styledFrame();
+  assert.equal(before.rows[0].spans[0].style,-2147483648);
+  assert.throws(()=>v.restyle(0,0,1,0.1),RangeError);
+  assert.throws(()=>v.edit(0,0,1,'x',2147483648),RangeError);
+  assert.throws(()=>v.append('x',true),RangeError);
+  assert.throws(()=>v.styledReader({allowShift:2}),TypeError);
+  assert.deepEqual(v.styledFrame(),before);
+  const a=new Transcript({ansi:true});
+  assert.throws(()=>a.append('a',1),TypeError);
+  a.append('\x1b');
+  a.finish();
+  assert.equal(a.source(0),'\x1b');
+});

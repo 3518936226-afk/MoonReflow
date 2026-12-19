@@ -1,4 +1,4 @@
-import { Transcript, applyPatch, wrap, type Row, type Anchor } from './index.mjs';
+import { Transcript, applyPatch, wrap, type Row, type Anchor, type StyledRow, palette, styleId } from './index.mjs';
 
 const view = new Transcript({ width: 32, height: 5 });
 view.push(new Uint8Array([65]));
@@ -19,3 +19,13 @@ view.push('中文');
 const stale: string = view.source(123);
 
 if (!view.measureSlice(4096)) console.log(view.measuredLines);
+
+const color = new Transcript({ ansi: true });
+color.append('abc');
+color.restyle(0, 1, 2, styleId(255, true));
+const styled: StyledRow[] = applyPatch([], color.styledReader().read());
+console.log(palette(styled[0].spans[0].style)?.fg, color.styledFrame().rows[0].spans);
+// @ts-expect-error a plain row carries no style spans
+view.frame().rows[0].spans;
+// @ts-expect-error an ID must be an integer
+color.restyle(0,0,1,'red');
