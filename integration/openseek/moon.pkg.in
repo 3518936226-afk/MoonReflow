@@ -9,6 +9,8 @@ import {
   "3518936226-afk/moonreflow" @flow,
   "moonbitlang/openseek_tui/tui/doc",
   "3518936226-afk/moonreflow/ansi",
+  "moonbit-community/displaytext",
+  "moonbitlang/openseek_tui/tui/internal/surface",
   "moonbitlang/openseek_tui/tui/style",
 } for "test"
 

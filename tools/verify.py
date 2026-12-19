@@ -110,9 +110,9 @@ def run(a):
         if a.full:
             host=out/'openseek'
             raw=py('openseek','tools/openseek.py','--out',host)
-            if not re.search(r'Total tests: 15, passed: 15, failed: 0',raw):
+            if not re.search(r'Total tests: 18, passed: 18, failed: 0',raw):
                 raise ValueError('Review OpenSeek test count')
-            report['openseek']={'passed':15,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
+            report['openseek']={'passed':18,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
             py('styled-oracle','tools/style_oracle.py','--kit',kit/'lib/index.mjs',
                '--cases',1000,'--steps',105,'--seed',20261219,'--out',out/'styled.json',timeout=1200)
             styled=read(out/'styled.json')

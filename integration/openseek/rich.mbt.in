@@ -4,28 +4,38 @@
 struct RichRenderer {
   mut prior : Array[@flow.StyledRow]
   mut colors : Array[Array[@style.Style]]
-  mut lines : Array[@surface.Line]
+  mut lines : Array[Array[@surface.Span]]
+  mut repaired : Array[Int]
   mut changed : Int
 }
 
 ///|
 pub fn RichRenderer::RichRenderer() -> RichRenderer {
-  { prior:[], colors:[], lines:[], changed:0 }
+  { prior:[], colors:[], lines:[], repaired:[], changed:0 }
 }
 
 ///|
+/// Number of rows needing fresh display values, excluding shallow result copies.
 pub fn RichRenderer::rebuilt(self : RichRenderer) -> Int {
   self.changed
 }
 
 ///|
+/// Count host substitutions on the current screen, including cached rows.
+pub fn RichRenderer::fallback_spans(self : RichRenderer) -> Int {
+  self.repaired.fold(init=0,(n,k) => n+k)
+}
+
+///|
 pub fn RichRenderer::frame(self : RichRenderer, view : @flow.Viewport,
                            width~ : Int, height~ : Int,
+                           cursor~ : @surface.Cursor = @surface.Cursor(row=0,col=0),
                            palette~ : (Int) -> @style.Style) -> @surface.Surface {
   view.resize(width~,height~)
   let rows = view.styled_rows()
   let patch = @flow.diff_styled(self.prior,rows)
   let colors = rows.map(r => r.spans.map(s => palette(s.style)))
+  let repaired = Array::make(rows.length(),0)
   let mut next = 0
   self.changed = 0
   let lines = Array::makei(rows.length(),i => {
@@ -33,6 +43,7 @@ pub fn RichRenderer::frame(self : RichRenderer, view : @flow.Viewport,
     let dirty = next < patch.updates.length() && patch.updates[next].0 == i
     if dirty { next += 1 }
     if !dirty && colors[i] == self.colors[j] {
+      repaired[i] = self.repaired[j]
       self.lines[j]
     } else {
       self.changed += 1
@@ -40,13 +51,16 @@ pub fn RichRenderer::frame(self : RichRenderer, view : @flow.Viewport,
       let spans = Array::makei(row.spans.length(),k => {
         let s = row.spans[k]
         let text = row.row.text[s.text_start:s.text_end].to_owned()
-        @surface.Span(@displaytext.DisplayText(text),style=colors[i][k])
+        let host = prepare(view,text,s.columns)
+        if host.substituted { repaired[i] += 1 }
+        @surface.Span(host.value,style=colors[i][k])
       })
-      @surface.Line(spans)
+      spans
     }
   })
+  self.repaired = repaired
   self.prior = rows
   self.colors = colors
   self.lines = lines
-  @surface.Surface(width~,rows=lines,cursor=@surface.Cursor(row=0,col=0))
+  reveal(width,lines,cursor)
 }

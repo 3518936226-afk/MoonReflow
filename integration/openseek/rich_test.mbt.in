@@ -49,3 +49,64 @@ test "style spans on tabs, replacements and resized CJK retain painted offsets" 
   assert_eq(b.line_at(0).text(),"a   ?")
   assert_eq(b.line_at(1).text(),"你")
 }
+
+///|
+test "displaytext reports the width actually delivered across synthetic guards" {
+  for (left,right) in [("\u{1b}","\u{1f3fb}"),("\t","\u{093e}"),("\u{1b}","\u{301}"),("\u{600}","\u{1b}"),("\t","\u{1f3fb}")] {
+    let v = @flow.Viewport(width=8,height=2,tab_stop=4)
+    assert_true(v.try_append(left,style=2))
+    v.append(right)
+    let painted = v.styled_rows()[0]
+    assert_true(painted.row.text.contains("\u{200b}"))
+    let rich = @reflow.RichRenderer()
+    let frame = rich.frame(v,width=8,height=2,palette=id => if id==2 { @style.error } else { @style.default })
+    let line = frame.line_at(0)
+    let spans = line.spans()
+    assert_eq(spans.length(),2)
+    for i in 0..<spans.length() {
+      assert_eq(@displaytext.DisplayText(spans[i].text()).width(),painted.spans[i].columns)
+    }
+    assert_eq(@displaytext.DisplayText(line.text()).width(),painted.row.columns)
+    if left == "\u{600}" {
+      assert_eq(@displaytext.DisplayText(painted.row.text).width(),2)
+      assert_eq(painted.row.columns,1)
+      assert_eq(rich.fallback_spans(),1)
+      ignore(rich.frame(v,width=8,height=2,palette=id => if id==2 { @style.error } else { @style.default }))
+      assert_eq(rich.rebuilt(),0)
+      assert_eq(rich.fallback_spans(),1)
+    } else {
+      assert_eq(line.text(),painted.row.text)
+    }
+    assert_true(v.source(0) == Some(left+right))
+  }
+}
+
+///|
+test "host cursor movement does not require rebuilding the colored lines" {
+  let v = @flow.Viewport(width=5,height=2)
+  v.append("abc\nXYZ")
+  let r = @reflow.RichRenderer()
+  let old = r.frame(v,width=5,height=2,palette=_ => @style.default)
+  let a = r.frame(v,width=5,height=2,cursor=@surface.Cursor(row=1,col=2),palette=_ => @style.default)
+  assert_eq(a.cursor().row(),1)
+  assert_eq(a.cursor().col(),2)
+  assert_eq(r.rebuilt(),0)
+  assert_eq(old.cursor().row(),0)
+}
+
+///|
+test "a consumer decorating a surface cannot poison the next cached frame" {
+  let v = @flow.Viewport(width=10,height=2)
+  assert_true(v.try_append("abcd",style=2))
+  let r = @reflow.RichRenderer()
+  let a = r.frame(v,width=10,height=2,palette=_ => @style.error)
+  a.line_at(0).spans().clear()
+  let b = r.frame(v,width=10,height=2,palette=_ => @style.error)
+  assert_eq(b.line_at(0).text(),"abcd")
+  assert_true(b.line_at(0).spans()[0].style()==@style.error)
+  let plain = @reflow.Renderer()
+  let c = plain.frame(v,width=10,height=2)
+  c.line_at(0).spans().clear()
+  let d = plain.frame(v,width=10,height=2)
+  assert_eq(d.line_at(0).text(),"abcd")
+}

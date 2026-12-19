@@ -66,80 +66,6 @@ pub fn ReflowLog::fallback_spans(self : ReflowLog) -> Int32 {
 }
 
 ///|
-fn write_q(buf : StringBuilder, count : Int32) -> Unit {
-  for _ in 0..<count {
-    buf.write_char('?')
-  }
-}
-
-///|
-/// Rebuild `slice` along MoonReflow grapheme boundaries, replacing only the
-/// clusters whose MoonetUI width disagrees with `@cells.columns`.
-fn repair_with_mode(
-  slice : String,
-  style : @style.Style,
-  target : Int32,
-  bounds : Array[Int32],
-  ambiguous_wide : Bool,
-) -> @strip.Seg? {
-  let buf = StringBuilder(capacity=slice.length())
-  let mut sum : Int32 = 0
-  let count = bounds.length() - 1
-  for i in 0..<count {
-    let start = bounds[i]
-    let end = bounds[i + 1]
-    if end <= start {
-      continue
-    }
-    let view = slice[start:end]
-    let cluster = view.to_owned()
-    let expected = @cells.columns(cluster, ambiguous_wide~)
-    sum += expected
-    let measured = @strip.Seg::new(cluster, style)
-    if measured.cells == expected {
-      buf.write_view(view)
-    } else {
-      write_q(buf, expected)
-    }
-  }
-  if sum != target {
-    return None
-  }
-  let seg = @strip.Seg::new(buf.to_string(), style)
-  if seg.cells == target {
-    Some(seg)
-  } else {
-    None
-  }
-}
-
-///|
-/// Measure `slice` with MoonetUI honestly; degrade to `?` if its cell width
-/// disagrees with MoonReflow's `target`. Returns `(seg, degraded)`.
-fn fit_span(
-  slice : String,
-  style : @style.Style,
-  target : Int32,
-) -> (@strip.Seg, Bool) {
-  let seg = @strip.Seg::new(slice, style)
-  if seg.cells == target {
-    return (seg, false)
-  }
-  let bounds = @cells.boundaries(slice)
-  if bounds.length() >= 2 {
-    match repair_with_mode(slice, style, target, bounds, false) {
-      Some(repaired) => return (repaired, true)
-      None =>
-        match repair_with_mode(slice, style, target, bounds, true) {
-          Some(repaired) => return (repaired, true)
-          None => ()
-        }
-    }
-  }
-  (@strip.Seg::new("?".repeat(target), style), true)
-}
-
-///|
 fn ReflowLog::build_row(
   self : ReflowLog,
   styled : @flow.StyledRow,
@@ -148,14 +74,18 @@ fn ReflowLog::build_row(
   let segs : Array[@strip.Seg] = []
   for span in styled.spans {
     let part = text[span.text_start:span.text_end].to_owned()
-    let (seg, degraded) = fit_span(
-      part,
-      (self.palette)(span.style),
-      span.columns,
-    )
-    if degraded {
+    let style = (self.palette)(span.style)
+    // MoonetUI 0.6.1 assigns one cell to each ASCII question mark.
+    let fit = self.view
+      .fit_paint(part, columns=span.columns, render=text => {
+        let value = @strip.Seg::new(text, style)
+        (value, value.cells)
+      })
+      .unwrap()
+    if fit.substituted {
       self.fallbacks += 1
     }
+    let seg = fit.value
     if !seg.text.is_empty() {
       segs.push(seg)
     }

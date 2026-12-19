@@ -32,7 +32,7 @@ def assemble(out,bundle,source):
     flow=out/'reflow'
     for path in [source,*[source/p for p in ('cells','stream','ansi') if (source/p).is_dir()]]:
         for file in path.iterdir():
-            if file.name in ('moon.mod','moon.pkg') or (file.suffix=='.mbt' and not file.name.endswith('_test.mbt')):
+            if file.name in ('moon.mod','moon.pkg') or (file.suffix=='.mbt' and not file.name.endswith(('_test.mbt','_wbtest.mbt'))):
                 write(flow/file.relative_to(source),file.read_bytes())
     with zipfile.ZipFile(bundle) as z:
         for path,expected in pin['files'].items():

@@ -1,7 +1,6 @@
 import {
   "3518936226-afk/moonreflow" @flow,
   "3518936226-afk/moonreflow/ansi",
-  "3518936226-afk/moonreflow/cells",
   "moonbitstack/moonetui/geom",
   "moonbitstack/moonetui/strip",
   "moonbitstack/moonetui/style",

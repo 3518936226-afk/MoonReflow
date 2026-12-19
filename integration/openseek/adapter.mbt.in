@@ -1,16 +1,39 @@
 ///|
+/// The pinned displaytext release measures printable ASCII at one cell
+/// per character. Host substitution never changes the retained source.
+fn prepare(view : @flow.Viewport, s : String, columns : Int) -> @flow.HostText[@displaytext.DisplayText] {
+  view.fit_paint(s, columns~, render=text => {
+    let d = @displaytext.DisplayText(text)
+    (d,d.width())
+  }).unwrap()
+}
+
+///|
 /// Render a reflow viewport through OpenSeek's own styled Surface.
 /// Callers can style individual source lines, independent of soft breaks.
 pub fn render(
   view : @flow.Viewport,
   width~ : Int32,
   height~ : Int32,
+  cursor~ : @surface.Cursor = @surface.Cursor(row=0,col=0),
   style_for~ : (Int32) -> @style.Style = _ => @style.default,
 ) -> @surface.Surface {
   view.resize(width~, height~)
   let rows = view.rows().map(r => {
-    let span = @surface.Span(@displaytext.DisplayText(r.text), style=style_for(r.line))
+    let span = @surface.Span(prepare(view,r.text,r.columns).value, style=style_for(r.line))
     @surface.Line([span])
   })
-  @surface.Surface(width~, rows~, cursor=@surface.Cursor(row=0, col=0))
+  @surface.Surface(width~, rows~, cursor~)
+}
+
+///|
+/// OpenSeek returns its mutable span arrays by reference. Do not give a
+/// consumer the arrays used by the retained display cache.
+fn reveal(
+  width : Int,
+  lines : Array[Array[@surface.Span]],
+  cursor : @surface.Cursor,
+) -> @surface.Surface {
+  let rows = lines.map(spans => @surface.Line(spans.copy()))
+  @surface.Surface(width~,rows~,cursor~)
 }

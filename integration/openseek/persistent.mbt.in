@@ -5,7 +5,7 @@
 struct Renderer {
   mut source : Array[@flow.Row]
   mut styles : Array[@style.Style]
-  mut lines : Array[@surface.Line]
+  mut lines : Array[Array[@surface.Span]]
   mut changed : Int
 }
 
@@ -15,7 +15,7 @@ pub fn Renderer::Renderer() -> Renderer {
 }
 
 ///|
-/// Number of OpenSeek Line objects constructed by the last frame call.
+/// Number of rows needing fresh display values, excluding shallow result copies.
 pub fn Renderer::rebuilt(self : Renderer) -> Int {
   self.changed
 }
@@ -26,6 +26,7 @@ pub fn Renderer::frame(
   view : @flow.Viewport,
   width~ : Int,
   height~ : Int,
+  cursor~ : @surface.Cursor = @surface.Cursor(row=0,col=0),
   style_for~ : (Int) -> @style.Style = _ => @style.default,
 ) -> @surface.Surface {
   view.resize(width~,height~)
@@ -42,12 +43,12 @@ pub fn Renderer::frame(
       self.lines[j]
     } else {
       self.changed += 1
-      let span = @surface.Span(@displaytext.DisplayText(source[i].text), style=styles[i])
-      @surface.Line([span])
+      let span = @surface.Span(prepare(view,source[i].text,source[i].columns).value, style=styles[i])
+      [span]
     }
   })
   self.source = source
   self.styles = styles
   self.lines = lines
-  @surface.Surface(width~,rows=lines,cursor=@surface.Cursor(row=0,col=0))
+  reveal(width,lines,cursor)
 }

@@ -33,6 +33,11 @@ pub struct CellBox {
   text_end : Int32
 }
 
+pub struct HostText[T] {
+  value : T
+  substituted : Bool
+}
+
 #derive(Eq, @debug.Debug)
 pub struct Match {
   line : Int32
@@ -94,6 +99,7 @@ pub fn Viewport::cached_rows(Self) -> Int64
 pub fn Viewport::edit(Self, line~ : Int32, start~ : Int32, end~ : Int32, insert~ : String, style? : Int32) -> Bool
 pub fn Viewport::find(Self, String, line? : Int32, offset? : Int32, max_lines? : Int32) -> Match?
 pub fn Viewport::first_line(Self) -> Int32
+pub fn[T] Viewport::fit_paint(Self, String, columns~ : Int32, render~ : (String) -> (T, Int32)) -> HostText[T]?
 pub fn Viewport::follow(Self) -> Unit
 pub fn Viewport::hit(Self, row~ : Int32, column~ : Int32) -> Anchor?
 pub fn Viewport::is_following(Self) -> Bool
