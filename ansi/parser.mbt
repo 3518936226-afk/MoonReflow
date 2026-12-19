@@ -318,3 +318,13 @@ pub fn style_of(id : Int32) -> Style? {
   }
   Some({ fg: (id & 511) - 1, bold: id >= 512, })
 }
+
+///|
+/// Create a palette entry from checked values. Use -1 for default.
+pub fn palette(fg~ : Int32, bold~ : Bool = false) -> Style? {
+  if fg < -1 || fg > 255 {
+    None
+  } else {
+    Some({ fg, bold, })
+  }
+}

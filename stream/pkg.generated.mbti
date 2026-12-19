@@ -14,6 +14,7 @@ import {
 type Decoder
 pub fn Decoder::Decoder() -> Self
 pub fn Decoder::append_to(Self, @moonreflow.Viewport, BytesView, max_line_units? : Int32) -> Result[Unit, Failure]
+pub fn Decoder::copy(Self) -> Self
 pub fn Decoder::finish(Self) -> Result[Unit, Failure]
 pub fn Decoder::position(Self) -> Int64
 pub fn Decoder::push(Self, BytesView) -> Result[String, Failure]

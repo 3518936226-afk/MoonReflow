@@ -2,11 +2,15 @@
 package "3518936226-afk/moonreflow/ansi"
 
 import {
+  "3518936226-afk/moonreflow",
+  "3518936226-afk/moonreflow/stream",
   "moonbitlang/core/debug",
 }
 
 // Values
 pub fn default_style() -> Style
+
+pub fn palette(fg~ : Int32, bold? : Bool) -> Style?
 
 pub fn style_of(Int32) -> Style?
 
@@ -23,6 +27,14 @@ type Parser
 pub fn Parser::Parser() -> Self
 pub fn Parser::feed(Self, String) -> Array[Fragment]
 pub fn Parser::finish(Self) -> Array[Fragment]
+
+type Reader
+pub fn Reader::Reader() -> Self
+pub fn Reader::append_to(Self, @moonreflow.Viewport, String, max_line_units? : Int32) -> Result[Unit, @stream.Failure]
+pub fn Reader::check_utf8(Self) -> Result[Unit, @stream.Failure]
+pub fn Reader::finish_to(Self, @moonreflow.Viewport, max_line_units? : Int32) -> Result[Unit, @stream.Failure]
+pub fn Reader::position(Self) -> Int64
+pub fn Reader::push_to(Self, @moonreflow.Viewport, BytesView, max_line_units? : Int32) -> Result[Unit, @stream.Failure]
 
 #derive(Eq, @debug.Debug)
 pub struct Style {

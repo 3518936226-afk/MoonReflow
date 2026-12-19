@@ -141,3 +141,17 @@ pub fn Decoder::append_to(
     Err(e) => Err(e)
   }
 }
+
+///|
+/// Fork the scalar decoder with the same offset and partial scalar.
+/// The copy shares no mutable state or input buffers with the original.
+pub fn Decoder::copy(self : Decoder) -> Decoder {
+  {
+    offset: self.offset,
+    start: self.start,
+    code: self.code,
+    left: self.left,
+    lo: self.lo,
+    hi: self.hi,
+  }
+}
