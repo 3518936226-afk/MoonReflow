@@ -1,0 +1,13 @@
+✔ show the last rows, expanding tabs and neutralizing control characters (81.7191ms)
+✔ source line is zero-based, seek and match use separate coordinate systems (392.9613ms)
+✔ invalid options, malformed input and truncated streams never produce a final frame (548.8015ms)
+✔ multiple binary writes produce replayable JSON-lines and an explicit EOF (108.976ms)
+✔ self description and a real file input (241.6684ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1378.0176

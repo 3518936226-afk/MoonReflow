@@ -1,0 +1,14 @@
+✔ pin, resize, locate, search and exact seek preserve source identity (5.399ms)
+✔ bytes and text may mix only between scalars, with rollback on a line limit (0.7897ms)
+✔ JS host never approximates a coordinate or accepts broken UTF-16 (0.2185ms)
+✔ two live readers replay independently, including a lost-frame reset (6.091ms)
+✔ policy helpers include wide ambiguous characters and no terminal actions (0.6142ms)
+✔ cooperative indexing includes the tail and withholds partial ranks (37.5513ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.101
