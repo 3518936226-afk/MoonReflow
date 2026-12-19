@@ -102,6 +102,11 @@ def run(a):
         example=out/'consumer'
         py('packaged-consumer','tools/consumer.py','--out',example, *(['--native'] if mode=='stock' else []))
         report['consumer']=read(example/'result.json')
+        if a.moonetui:
+            py('moonetui','tools/moonetui.py','--out',out/'moonetui','--cache',a.moonetui)
+            report['moonetui']=read(out/'moonetui'/'result.json')
+            if report['moonetui']['moduleSHA256']!=report['consumer']['moduleSHA256']:
+                raise ValueError('MoonetUI and standalone consumers used different packages')
         if a.full:
             host=out/'openseek'
             raw=py('openseek','tools/openseek.py','--out',host)
@@ -150,6 +155,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--sdk',type=Path,help='MoonBit HOME, default work/sdk then MOON_HOME')
     p.add_argument('--out',type=Path,help='a new folder under work/')
+    p.add_argument('--moonetui',type=Path,help='optional directory with MoonetUI pins, see tools/moonetui.py --fetch')
     p.add_argument('--native',choices=['auto','skip','stock','mingw'],default='auto')
     p.add_argument('--exact',action='store_true',help='require the original Node and Python patch versions')
     p.add_argument('--full',action='store_true',help='also run native, integration, external oracles, mutations and quick benchmarks')

@@ -1,0 +1,13 @@
+import {
+  "3518936226-afk/moonreflow_moonetui" @adapter,
+  "3518936226-afk/moonreflow" @flow,
+  "3518936226-afk/moonreflow/ansi",
+  "moonbitstack/moonetui/app",
+  "moonbitstack/moonetui/driver",
+  "moonbitstack/moonetui/geom",
+  "moonbitstack/moonetui/widget",
+  "moonbitstack/moonetui/vt",
+  "moonbitlang/core/debug",
+}
+
+pkgtype(kind: "executable")

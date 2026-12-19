@@ -1,0 +1,117 @@
+{
+  "registry": "b303432a88aae87433e03fcb8309f7daa28d07f7",
+  "license": "Apache-2.0",
+  "modules": {
+    "moonbit-community/prettyprinter": {
+      "version": "0.4.12",
+      "sha256": "5308dcb3a7a456096fa0939e57d88f2fcb58650b663e4245c78798beb4e51d1f"
+    },
+    "moonbitlang/async": {
+      "version": "0.22.11",
+      "sha256": "70fc67000b2b4ffa99f231cd88069e8a181e0d4a0f1fc14856383f1c18d0f729"
+    },
+    "moonbitlang/lexer": {
+      "version": "0.4.5",
+      "sha256": "40dc8d18fdbea9fc0915014b40acb045df05d482deda3a496b5dfdbe30fbd71d"
+    },
+    "moonbitlang/moon_config": {
+      "version": "0.4.6",
+      "sha256": "071475d523b5575dab65da3be87eadb92d3556f923ef9a5ffcd0df7aa32b8228"
+    },
+    "moonbitlang/parser": {
+      "version": "0.4.9",
+      "sha256": "fb9aaef25210ae3c5f1491fdd9181405ea2cd1560748721b7424037e43080714"
+    },
+    "moonbitlang/x": {
+      "version": "0.5.7",
+      "sha256": "d5e7689cea0fcb56c69b2cd70cd3fe80d08a50a618689bfcd15ab7f5d8367ddc"
+    },
+    "moonbitstack/moonast": {
+      "version": "0.3.3",
+      "sha256": "156679b8ed63846681027e841371a841a2939c931bb2efb60f4992412d3131a4"
+    },
+    "moonbitstack/moonbase": {
+      "version": "0.5.3",
+      "sha256": "e70f31c5708f1fc80b0c77a543b55858ad1f24d07e2ca8bdf2cdfa79cce59025"
+    },
+    "moonbitstack/mooncrdt": {
+      "version": "0.1.0",
+      "sha256": "e8eb660fa85a16dce26656c063e3c5d7dcb7f0c78aa8d5e99fa04f9cbca77d47"
+    },
+    "moonbitstack/mooncrypt": {
+      "version": "0.5.4",
+      "sha256": "e12892b5dd902cd5b04afb02898cd0a195378d4023529ecbb776862b771ffa48"
+    },
+    "moonbitstack/moondate": {
+      "version": "0.2.3",
+      "sha256": "54d4085520152516623ba66b612a11f26d450f2a5a060f32a2b8da65e26b2108"
+    },
+    "moonbitstack/moonetui": {
+      "version": "0.6.1",
+      "sha256": "822bec31f9fd0a0cfd801d85bcd8242beba5e2ca0c7adfd81c4abef98148623d"
+    },
+    "moonbitstack/moonfont": {
+      "version": "0.2.1",
+      "sha256": "39efecbf966d134922f62b181fc9732695d26d865d6bb3186b1e891da8f5fafa"
+    },
+    "moonbitstack/moonglob": {
+      "version": "0.1.0",
+      "sha256": "ff0024d4369b8d42a967716a8692c448ba72a6635a9645e02eda794a0b5468aa"
+    },
+    "moonbitstack/mooni18n": {
+      "version": "0.1.0",
+      "sha256": "58fa582e10c38294e8c1678f9a90d89f4f7597129a5f2bb7b95582bc63e0de0b"
+    },
+    "moonbitstack/moonmath": {
+      "version": "0.4.1",
+      "sha256": "67617c61fb86e592ea78842996e10384af9cabfe526ab7ad4f6d0fa3acf70304"
+    },
+    "moonbitstack/moonnum": {
+      "version": "0.4.2",
+      "sha256": "2c8d3646abb159727a9cd9f2ef744c831ac8b5587f1a6db3e6f31ce019d74aa8"
+    },
+    "moonbitstack/moonregex": {
+      "version": "0.2.2",
+      "sha256": "e486e88a0731f1f2676f9f7ea4ad408dba7de18d59f6c75bdf1567da3e69fde4"
+    },
+    "moonbitstack/moonrgba": {
+      "version": "0.2.3",
+      "sha256": "9b8c69a06b4dd99e4655b77fc9d896d76b627e4731259070cf14a7e1308d138b"
+    },
+    "moonbitstack/moonseed": {
+      "version": "0.2.2",
+      "sha256": "4cd79a56029600cad0592d91a2372a1448032df2acbfd0e50a8d2569aa52bb60"
+    },
+    "moonbitstack/moonstl": {
+      "version": "0.5.0",
+      "sha256": "27ad366ac648d1cd76c0171519707c7cb941c7b3da9a9bcc9c10310d3344f3bb"
+    },
+    "moonbitstack/moonsurf": {
+      "version": "0.1.3",
+      "sha256": "ddef67dbc8e445791f8fb752da7140ade5d2ef330ad3cd5d79f69d6eefda87ff"
+    },
+    "moonbitstack/moonucd": {
+      "version": "0.2.2",
+      "sha256": "165c8b71d9ba5f8fd5f08e8b44ce22bccda34defdd128121627fac1bff19194a"
+    },
+    "moonbitstack/moonvar": {
+      "version": "0.3.4",
+      "sha256": "35bd5fa2d3194125bb3645b2bee8502841dd75f07eb8e7ce761ee407581ebf88"
+    },
+    "moonbitstack/moonward": {
+      "version": "0.3.5",
+      "sha256": "d45e6f6557b0872c4518e9b4c11f42b7f0b07c7b46c4f9d7ee55e1dc8785c1b0"
+    },
+    "moonbitstack/moonzip": {
+      "version": "0.5.2",
+      "sha256": "fe1135d4e4ffe9230abef0f10ad70078f9ae6599c1883f1179279521d73349bc"
+    }
+  },
+  "xterm": {
+    "version": "6.0.0",
+    "url": "https://registry.npmjs.org/@xterm/headless/-/headless-6.0.0.tgz",
+    "integrity": "sha512-5Yj1QINYCyzrZtf8OFIHi47iQtI+0qYFPHmouEfG8dHNxbZ9Tb9YGSuLcsEwj9Z+OL75GJqPyJbyoFer80a2Hw==",
+    "entrySHA256": "b27576b6bef6610be97e55a959319baa8a6b1a4fae629d49926971a536428c7a",
+    "license": "MIT"
+  }
+}

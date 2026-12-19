@@ -15,9 +15,7 @@ def package():
     version=re.search(r'version\s*=\s*"([^"]+)"',mod)[1]
     return ROOT/'_build/publish'/('3518936226-afk-moonreflow-'+version+'.zip')
 
-def assemble(zipfile_path,out):
-    if out.exists():raise ValueError('Choose a fresh consumer folder: '+str(out))
-    lib=out/'lib'
+def unpack(zipfile_path,lib):
     lib.mkdir(parents=True)
     with zipfile.ZipFile(zipfile_path) as z:
         names=set(z.namelist())
@@ -33,12 +31,17 @@ def assemble(zipfile_path,out):
             if name.split('/')[0] in {'.git','work','out','_build','bench','tools','integration','bin','js','demo','evidence','fixtures','examples'}:
                 raise ValueError('Unexpected development input in package: '+name)
         z.extractall(lib)
+    return len(names)
+
+def assemble(zipfile_path,out):
+    if out.exists():raise ValueError('Choose a fresh consumer folder: '+str(out))
+    count=unpack(zipfile_path,out/'lib')
     app=out/'reader'
     app.mkdir()
     for file in ['moon.mod','moon.pkg','main.mbt','expected.txt']:
         shutil.copyfile(SAMPLE/file,app/file)
     members=['./lib','./reader']
-    data={'status':'PASS','moduleFiles':len(names),'moduleBytes':zipfile_path.stat().st_size,
+    data={'status':'PASS','moduleFiles':count,'moduleBytes':zipfile_path.stat().st_size,
           'moduleSHA256':hashlib.sha256(zipfile_path.read_bytes()).hexdigest(),
           'readerSHA256':hashlib.sha256((app/'main.mbt').read_bytes()).hexdigest(),'results':{}}
     (out/'moon.work').write_text('members = '+json.dumps(members)+'\n','utf8',newline='\n')
