@@ -44,8 +44,33 @@ def assemble(zipfile_path,out):
     (out/'moon.work').write_text('members = '+json.dumps(members)+'\n','utf8',newline='\n')
     return app,data
 
+def style_access(app):
+    """An external client must be able to read but never forge palette IDs."""
+    probes={'control':'@ansi.style_of(512).unwrap()',
+            'literal':'{ fg: 511, bold: false }',
+            'spread':'{ ..@ansi.default_style(), fg: 511 }'}
+    result={}
+    with tempfile.TemporaryDirectory(dir=app,prefix='styleprobe') as path:
+        probe=Path(path)
+        (probe/'moon.pkg').write_text('import { "3518936226-afk/moonreflow/ansi" }\npkgtype(kind: "executable")\n','utf8')
+        for name,expr in probes.items():
+            src='fn main {\n  let s : @ansi.Style = '+expr+'\n  println(s.id() + s.fg)\n}\n'
+            (probe/'main.mbt').write_text(src,'utf8',newline='\n')
+            check=subprocess.run(['moon','check','.', '--target','js','--frozen','-d'],
+                                 cwd=probe,encoding='utf8',capture_output=True)
+            diagnostic=check.stdout+check.stderr
+            if name=='control':
+                if check.returncode:raise AssertionError(diagnostic)
+                result[name]='accepted'
+            else:
+                if not check.returncode or '[4036]' not in diagnostic or 'ansi.Style' not in diagnostic:
+                    raise AssertionError((name,diagnostic))
+                result[name]='read-only (4036)'
+    return result
+
 def run(out,archive,targets):
     app,result=assemble(archive,out)
+    result['paletteAPI']=style_access(app)
     expected=(app/'expected.txt').read_text('utf8').splitlines()
     for target in targets:
         got=invoke(['moon','run','.', '--target',target,'--release','--frozen','-d'],app).splitlines()
