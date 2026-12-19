@@ -1,0 +1,60 @@
+MoonReflow diskless Linux native validation
+package-sha256 c613f7a2b86bc55a92e8ea83464e495859c8a7d7f2c716a83425edb281a93098
+reader-sha256 1c77fd34861557d7722600abf773754ca84def9744f15107cd4dc9cf1dc69e2a
+limits-sha256 1519f43a89adcf1a04dcadf15b2219255a04387d25ff2e301087cd4edfb969df
+host-files-manifest-sha256 b0555e425fe429f1ae05582b8bf071169c329987fb43014b8287fce36b9083d7
+Linux 6.12.117+deb13-amd64 x86_64
+moon 0.1.20261207 (454d7df 2026-12-07) /sdk/bin/moon
+moonc v1.0.0-rc2+ca74ebe6d (2026-12-04) /sdk/bin/moonc
+moonrun 0.1.20261207 (454d7df 2026-12-07) /sdk/bin/moonrun
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Preparing the unmodified MoonBit core for Native
+Finished. moon: ran 134 tasks, now up to date
+moon test --target native --frozen -d
+Warning: Main package `local/reader` uses blackbox-only test inputs (`_test.mbt` files) in package directory "/work/reader". Main packages will stop generating blackbox tests in a future release. Move public behavior into a non-main package and keep the main package as an entrypoint.
+Total tests: 134, passed: 134, failed: 0.
+moon run . --target native --release --frozen -d
+ABC中-Z
+held updates=0
+中-Z
+rank=3, total=10
+CI 错# / 4:ok
+row0 cols=6, units=5
+consumer limit test
+Warning: Main package `local/reader` uses blackbox-only test inputs (`_test.mbt` files) in package directory "/work/reader". Main packages will stop generating blackbox tests in a future release. Move public behavior into a non-main package and keep the main package as an entrypoint.
+Total tests: 1, passed: 1, failed: 0.
+OpenSeek Native
+Error: [0020]
+     ╭─[ /openseek/unicode-segmentation/grapheme.mbt:210:8 ]
+     │
+ 210 │   text.view(start_offset=start, end_offset=end)
+     │        ──┬─
+     │          ╰─── Error Warning (deprecated): Use `clamped_view(start~, end~)` or `exact_view(start~, end~)` instead
+─────╯
+Error: [0020]
+     ╭─[ /openseek/unicode-segmentation/grapheme.mbt:217:3 ]
+     │
+ 217 │   Iter::new(() => {
+     │   ────┬────
+     │       ╰────── Error Warning (deprecated): Use `Iter(f, size_hint=...)` instead
+─────╯
+Error: [0027]
+    ╭─[ /openseek/unicodewidth/tables.mbt:11:38 ]
+    │
+ 11 │ priv struct WidthInfo(UInt16) derive(Eq)
+    │                                      ─┬
+    │                                       ╰── Error Warning (deprecated_syntax): The syntax `derive(...)` for deriving trait implementations is deprecated. Use `#derive(...)` before the type declaration instead.
+────╯
+Error: [0033]
+       ╭─[ /openseek/unicodewidth/tables.mbt:19435:1 ]
+       │
+ 19435 │   ("𞹢", "𞹢", "𞹢", "ج", "ج"),
+       │ ┬
+       │ ╰── Error Warning (text_segment_excceed): Text segment is about to exceed the line limit. Consider mark `///|` above the the top-level structures to splitting it into multiple segments.
+───────╯
+END-MOONREFLOW code=1
+[  197.793769] reboot: Restarting system

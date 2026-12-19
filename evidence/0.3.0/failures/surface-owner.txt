@@ -1,0 +1,5 @@
+[moonbitlang/openseek_tui] test tui/reflow/rich_test.mbt:98 ("a consumer decorating a surface cannot poison the next cached frame") failed: tui/reflow/rich_test.mbt:105:3-105:40@moonbitlang/openseek_tui FAILED: `"" != "abcd"`
+diff:
+-"" +"abcd"
+Total tests: 18, passed: 17, failed: 1.
+OpenSeek 9b5f058a1642527a545d9e676281800f63c2ddab verified 14 files and 4 archives

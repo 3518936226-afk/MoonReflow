@@ -1,0 +1,15 @@
+MR 3 3 3 true ?​🏻
+MR 5 5 5 true     ​ा
+MR 1 1 1 true ?​́
+MR 1 2 2 true ؀​?
+MR 1 1 1 true a​
+MR 1 1 1 true ?​️
+MR 6 6 6 true     ​🏻
+MR 6 6 6 true     你
+MR 2 2 2 true 🇯🇵
+MR 1 1 1 true ·
+MR 2 2 2 true 👩🏽‍💻
+[moonbitlang/openseek_tui] test tui/reflow/rich_test.mbt:54 ("displaytext reports the width actually delivered across synthetic guards") failed: tui/reflow/rich_test.mbt:67:7-67:92@moonbitlang/openseek_tui FAILED: `1 != 0`
+diff:
+-1 +0
+Total tests: 7, passed: 6, failed: 1.

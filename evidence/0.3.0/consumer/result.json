@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "moduleFiles": 83,
+  "moduleBytes": 114072,
+  "moduleSHA256": "c613f7a2b86bc55a92e8ea83464e495859c8a7d7f2c716a83425edb281a93098",
+  "readerSHA256": "a5cac7334f6e8fabc324eecc1105bbfa0403027b78af00588d589756b451a08c",
+  "results": {
+    "js": [
+      "ABC中-Z",
+      "held updates=0",
+      "中-Z",
+      "rank=3, total=10",
+      "CI 错# / 4:ok",
+      "row0 cols=6, units=5"
+    ],
+    "wasm-gc": [
+      "ABC中-Z",
+      "held updates=0",
+      "中-Z",
+      "rank=3, total=10",
+      "CI 错# / 4:ok",
+      "row0 cols=6, units=5"
+    ],
+    "wasm": [
+      "ABC中-Z",
+      "held updates=0",
+      "中-Z",
+      "rank=3, total=10",
+      "CI 错# / 4:ok",
+      "row0 cols=6, units=5"
+    ]
+  },
+  "paletteAPI": {
+    "control": "accepted",
+    "literal": "read-only (4036)",
+    "spread": "read-only (4036)"
+  },
+  "limitChecks": {
+    "js": 1,
+    "wasm-gc": 1,
+    "wasm": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "moduleSHA256": "c613f7a2b86bc55a92e8ea83464e495859c8a7d7f2c716a83425edb281a93098",
+  "registry": "b303432a88aae87433e03fcb8309f7daa28d07f7",
+  "officialPackages": 26,
+  "moonetui": {
+    "version": "0.6.1",
+    "sha256": "822bec31f9fd0a0cfd801d85bcd8242beba5e2ca0c7adfd81c4abef98148623d"
+  },
+  "xterm": "6.0.0",
+  "targets": {
+    "js": {
+      "tests": 6,
+      "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+    },
+    "wasm-gc": {
+      "tests": 6,
+      "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+    },
+    "wasm": {
+      "tests": 6,
+      "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+    }
+  },
+  "frames": 13,
+  "status": "PASS",
+  "warnings": [
+    "Warning: Package `moonbitstack/moonbase/internal` depends on experimental package `moonbitlang/core/simd`. Set `options(\"allow-experimental-packages\": [\"moonbitlang/core/simd\"])` in the importing package's moon.pkg to acknowledge this dependency."
+  ]
+}

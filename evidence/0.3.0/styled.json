@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "seed": 20261219,
+  "steps": 105,
+  "cases": 1000,
+  "events": 105000,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "moduleSHA256": "29b57872df995afb1cc8f4f0afd718445739c036134572fc9ab11b48f13b2c00",
+  "distribution": {
+    "restyle": 7250,
+    "push": 57573,
+    "edit": 6441,
+    "append": 8883,
+    "resize": 5052,
+    "finish": 4455,
+    "scroll": 2971,
+    "reset": 734,
+    "pin": 4367,
+    "hit": 2161,
+    "seek": 1446,
+    "slice": 2179,
+    "follow": 1488
+  },
+  "coverage": {
+    "evictedFrames": 14730,
+    "pinnedFrames": 65321,
+    "restyleAccepted": 6381,
+    "invalid": 5045,
+    "editAccepted": 4880,
+    "multicolorFrames": 62366,
+    "substitutedWithZWSP": 37679,
+    "limit": 16725,
+    "truncated": 1652
+  },
+  "corpusSHA256": "2c5e9940a381e5f8fd6faf9851d618df4fd85f188b6065c655dbf32f737392a4"
+}

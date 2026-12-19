@@ -1,0 +1,171 @@
+{
+  "status": "PASS",
+  "profile": "full",
+  "base": "dfb8d189c002351f671c2d5833607996ae44eedb",
+  "previous": "4957720db05f377223ab38125f6b1e17587e9ff1",
+  "current": "465e7b0cb97d18635d7c1cc7e622ba7225b76d98dc1e56a9031a10c371f264b5",
+  "profiles": {
+    "flat": {
+      "sha256": "d26865373024be06fc437ef10a23073d826d7b39feca54d27ceb9483b4e26114",
+      "base": {
+        "lines": 1000000,
+        "cold_ms": 1361.5482,
+        "resize_ms": 1249.5523,
+        "resize_p95_ms": 1407.7101,
+        "builds_with_frame": 1000000,
+        "units_with_frame": 31250000
+      },
+      "previous": {
+        "lines": 1000000,
+        "cold_ms": 1431.5094,
+        "resize_ms": 0.2314,
+        "resize_p95_ms": 1.8291,
+        "builds_with_frame": 24,
+        "units_with_frame": 750
+      },
+      "current": {
+        "lines": 1000000,
+        "cold_ms": 1373.984,
+        "resize_ms": 0.2251,
+        "resize_p95_ms": 2.4866,
+        "builds_with_frame": 24,
+        "units_with_frame": 750
+      }
+    },
+    "sparse": {
+      "sha256": "69184e58c37809fb3224d03f61dfa42f28a9104120a82227cd31d72ca1db2733",
+      "base": {
+        "lines": 1000000,
+        "cold_ms": 1333.6,
+        "resize_ms": 1387.0279,
+        "resize_p95_ms": 1573.8183,
+        "builds_with_frame": 1000000,
+        "units_with_frame": 31525359
+      },
+      "previous": {
+        "lines": 1000000,
+        "cold_ms": 1516.8993,
+        "resize_ms": 29.4045,
+        "resize_p95_ms": 31.6442,
+        "builds_with_frame": 3913,
+        "units_with_frame": 397642
+      },
+      "current": {
+        "lines": 1000000,
+        "cold_ms": 1461.8209,
+        "resize_ms": 28.526,
+        "resize_p95_ms": 46.5166,
+        "builds_with_frame": 3913,
+        "units_with_frame": 397642
+      }
+    },
+    "wrapped": {
+      "sha256": "ba1fc2ed59afcbc8c83c03fbeff162cb71a5f7b60314166d16cebb5d47510b4c",
+      "base": {
+        "lines": 30000,
+        "cold_ms": 83.55,
+        "resize_ms": 85.8133,
+        "resize_p95_ms": 99.1714,
+        "builds_with_frame": 30000,
+        "units_with_frame": 1860000
+      },
+      "previous": {
+        "lines": 30000,
+        "cold_ms": 89.2553,
+        "resize_ms": 0.0231,
+        "resize_p95_ms": 0.6351,
+        "builds_with_frame": 12,
+        "units_with_frame": 744
+      },
+      "current": {
+        "lines": 30000,
+        "cold_ms": 89.9854,
+        "resize_ms": 0.0184,
+        "resize_p95_ms": 0.1154,
+        "builds_with_frame": 12,
+        "units_with_frame": 744
+      }
+    },
+    "churn": {
+      "sha256": "f3e1b87bd95ddb823c7edf520299c0cd070853df75ca47026fc6b95c0c9bca4a",
+      "base": {
+        "lines": 30000,
+        "cold_ms": 84.3242,
+        "resize_ms": 86.0248,
+        "resize_p95_ms": 95.6477,
+        "builds_with_frame": 30000,
+        "units_with_frame": 1860000
+      },
+      "previous": {
+        "lines": 30000,
+        "cold_ms": 79.6239,
+        "resize_ms": 117.9531,
+        "resize_p95_ms": 144.4582,
+        "builds_with_frame": 30000,
+        "units_with_frame": 1860000
+      },
+      "current": {
+        "lines": 30000,
+        "cold_ms": 88.9057,
+        "resize_ms": 5.8289,
+        "resize_p95_ms": 11.457,
+        "builds_with_frame": 8,
+        "units_with_frame": 496
+      }
+    },
+    "tabs": {
+      "sha256": "4250af26aba0386d048991e65196fd32f4507542cf548e5261e3959b3c72f96f",
+      "base": {
+        "lines": 30000,
+        "cold_ms": 38.4765,
+        "resize_ms": 36.9298,
+        "resize_p95_ms": 42.1521,
+        "builds_with_frame": 30000,
+        "units_with_frame": 810000
+      },
+      "previous": {
+        "lines": 30000,
+        "cold_ms": 38.4633,
+        "resize_ms": 37.3427,
+        "resize_p95_ms": 42.3468,
+        "builds_with_frame": 30000,
+        "units_with_frame": 810000
+      },
+      "current": {
+        "lines": 30000,
+        "cold_ms": 37.7268,
+        "resize_ms": 35.6833,
+        "resize_p95_ms": 40.3243,
+        "builds_with_frame": 30000,
+        "units_with_frame": 810000
+      }
+    },
+    "boundary": {
+      "sha256": "9b62e13a9c2bf06fe1e78331183de5c5f0cee828f5dc34986b252925eeffaffb",
+      "base": {
+        "lines": 30000,
+        "cold_ms": 107.6098,
+        "resize_ms": 105.6794,
+        "resize_p95_ms": 127.2903,
+        "builds_with_frame": 30000,
+        "units_with_frame": 2654380
+      },
+      "previous": {
+        "lines": 30000,
+        "cold_ms": 116.9653,
+        "resize_ms": 44.6927,
+        "resize_p95_ms": 57.3032,
+        "builds_with_frame": 12008,
+        "units_with_frame": 1072991
+      },
+      "current": {
+        "lines": 30000,
+        "cold_ms": 102.2381,
+        "resize_ms": 17.811,
+        "resize_p95_ms": 26.8517,
+        "builds_with_frame": 5153,
+        "units_with_frame": 425947
+      }
+    }
+  }
+}

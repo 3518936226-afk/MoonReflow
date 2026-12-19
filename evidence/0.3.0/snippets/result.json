@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "moduleFiles": 83,
+  "moduleBytes": 114072,
+  "moduleSHA256": "c613f7a2b86bc55a92e8ea83464e495859c8a7d7f2c716a83425edb281a93098",
+  "results": {
+    "moonbit": [
+      "0",
+      "中-Z"
+    ],
+    "js-0": [
+      "[ '日志', '看这里 ', '👩🏽‍💻' ]"
+    ],
+    "js-1": [
+      "[ 'CI 错#', '4:ok' ]",
+      "{ fg: 1, bold: false }"
+    ],
+    "cli": [
+      "[检查]  固定在「观测点 24」后缩窄窗口，检查锚点。",
+      "[错误]  src/upload.mbt:31  模拟远端超时，请重试",
+      "        ↳ 已保留 3 个未发送的片段       重试次数 1",
+      "[完成]  重试成功，继续跟随最新记录。"
+    ],
+    "json": 7
+  },
+  "readmeSHA256": "e67e80ff4e66d196c8fe576ebe6dc0f079cb4c8468ba88b8ca74fecf0e3e2599",
+  "bundleSHA256": "29b57872df995afb1cc8f4f0afd718445739c036134572fc9ab11b48f13b2c00"
+}
