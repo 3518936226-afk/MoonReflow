@@ -28,7 +28,7 @@ MUTANTS=[
  ('M19','rank.mbt','((-code >> 11) - 1) / (k - 1)','(-code >> 11) / (k - 1)','incorrect upper endpoint'),
  ('M20','find.mbt','max_lines.min(self.last_line() - from + 1)','(max_lines - 1).min(self.last_line() - from + 1)','skip the final line of the search budget'),
  ('M21','layout.mbt','separate = !pair.push(right)','separate = pair.push(right)','lose the break beside a synthetic glyph'),
- ('M22','edit.mbt','edited_pin(next, offset)','edited_pin(next, 0)','remapped pin always snaps to zero'),
+ ('M22','edit.mbt','edited_pin(next, offset)','edited_pin(next, offset.min(start))','suffix pin wrongly clamped to start of edit'),
  ('M23','slice.mbt','!self.slicing && self.next == last','self.next == last','allow implicit full scans on pending tails'),
  ('M24','styles.mbt','bands[lo].end <= pos','bands[lo].end < pos','source run leaks one cluster'),
  ('M25','styles.mbt','if separate {','if !separate {','misplace a zero-width display separator'),

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MoonReflow · 彩色日志实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fb;color:#18274a;font:15px/1.58 "Microsoft YaHei",sans-serif}
+main{max-width:1060px;margin:auto;padding:4vh 24px}header,.bar,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{color:#465781;font-weight:600}b{color:#3f52be}h1{letter-spacing:-.03em;font-size:clamp(26px,4vw,40px);margin:32px 0 4px}p{color:#566284;margin:0 0 20px}
+#box{background:#101c38;color:#e1e9fd;border-radius:18px;box-shadow:0 16px 36px #12204616;margin:14px 0 24px;overflow:hidden}
+.bar{padding:15px 20px;color:#b5c4e4;font-size:14px;background:#1d2e50}input{accent-color:#647bf1;vertical-align:middle}input[type=range]{width:clamp(115px,21vw,260px)}
+#view{padding:18px;overflow:auto;min-height:245px}#view div{white-space:pre;font:17px/1.87 Consolas,monospace;width:max-content;min-width:100%}
+#view i{display:inline-block;min-width:5em;font:13px Consolas,monospace;color:#96aacd;user-select:none}
+button{color:inherit;background:white;border:1px solid #d0d8eb;border-radius:9px;font:inherit;padding:5px 13px;cursor:pointer}
+#view button{padding:0;font:inherit;white-space:pre;background:transparent;border:0;border-radius:3px}
+#view button:focus,#view button:hover{background:#435b84;outline:1px solid #7c92e3}
+#inspect{padding:12px 20px;border-top:1px solid #253456;color:#b6c8ed;font-size:14px}
+textarea{width:100%;font:15px/1.7 Consolas,monospace;color:#26365c;resize:vertical;min-height:145px;border:1px solid #cbd4ea;border-radius:12px;padding:14px;margin:10px 0;background:white}
+small{color:#536489}button:hover{background:#e8efff}label{cursor:pointer}code{color:#4752ac}
+@media(max-width:520px){main{padding:20px 14px}#view{padding:14px}#view div{font-size:15px}h1{margin-top:20px}}
+</style>
+<main>
+<header><b>◒ &nbsp; MoonReflow &nbsp; / &nbsp; 0.2.0</b><span>MoonBit  ·  本地运行</span></header>
+<h1>让颜色跟着文字换行</h1>
+<p>拖动列宽，观察换行处的文字颜色。点选色块，查看它在原文和屏幕上的位置。</p>
+<div class="toolbar"><label>列宽 &nbsp;<input type="range" min="8" max="68" value="36" id="width"> <b id="cols"></b></label><label><input type="checkbox" checked id="split"> 逐个 Unicode 字符分包</label></div>
+<section id="box"><div class="bar"><span>构建输出 &nbsp; / &nbsp; 源行 · 偏移</span><span id="stats"></span></div><div id="view"></div><div id="inspect" aria-live="polite"></div></section>
+<div class="toolbar"><strong>编辑输入</strong><button id="reset">恢复示例</button></div>
+<textarea id="input" aria-label="彩色日志输入" spellcheck="false" maxlength="4096"></textarea>
+<small>用 <code>\e</code> 输入 ESC，用 <code>\t</code> 输入制表符。支持 SGR 前景色、粗体与复位。未识别的指令按可见文本处理。每次预览重建视口，最多 4096 个 UTF-16 码元。浏览器字体可能改变实际像素宽度。</small>
+</main>
+<script>
+/*CUSTOM_ENGINE*/
+const $=id=>document.getElementById(id),sample=[
+  '\\e[1;96mBUILD\\e[0m   sample / 智能日志',
+  '\\e[92m  OK\\e[0m    模块已加载，开始检查',
+  '\\e[1;93m  WARN\\e[0m  暂时跳过 \\e[38;5;216massets/观测站/📎图像模块/index.mbt\\e[0m',
+  '\\e[1;91m  FAIL\\e[0m  \\e[91m第 37 行找不到图像资源，请检查文件名。\\e[0m',
+  '        \\e[94m↳\\e[0m 修复后重试'
+].join('\n')
+const colors=['#666f8f','#ff8291','#8cdfba','#ffd776','#8fb6ff','#d4a0ff','#73e6f3','#dde6ff','#adbbdb','#ff98a8','#7cedad','#ffe398','#b3c9ff','#e6baff','#78edfa','#fff']
+function ink(n){
+  if(n<0)return ''
+  if(n<16)return colors[n]
+  if(n>=232)return 'rgb('+[1,1,1].map(()=>8+(n-232)*10)+')'
+  const level=[0,95,135,175,215,255]
+  return 'rgb('+[36,6,1].map(k=>level[Math.floor((n-16)/k)%6])+')'
+}
+function render(){
+  const w=Number($('width').value)
+  const text=$('input').value.replaceAll('\\e','\x1b').replaceAll('\\t','\t').toWellFormed()
+  const rows=JSON.parse(engine.preview(text,w,$('split').checked))
+  $('cols').textContent=w+' 列'
+  $('view').replaceChildren()
+  let count=0
+  for(const row of rows){
+    const el=document.createElement('div'),label=document.createElement('i')
+    label.textContent=String(row.line+1).padStart(2,'0')+' · '+row.start
+    el.append(label)
+    for(const part of row.parts){
+      const span=document.createElement('button')
+      span.textContent=part.s
+      span.style.color=ink(part.fg)
+      if(part.fg>=0 && ![1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].includes(part.fg)){
+        const v=ink(part.fg).match(/\d+/g)
+        if(part.fg===0||v&&(.3*v[0]+.59*v[1]+.11*v[2]<105))span.style.background='#f4f7ff'
+      }
+      if(part.bold)span.style.fontWeight='bold'
+      span.dataset.fg=part.fg
+      span.onclick=()=>{$('inspect').textContent='源行 '+(row.line+1)+'　UTF-16 ['+part.start+', '+part.end+')　屏幕列 ['+part.col+', '+(part.col+part.n)+')　前景色 '+(part.fg<0?'默认':part.fg)+(part.bold?'　粗体':'')}
+      el.append(span);count++
+    }
+    $('view').append(el)
+  }
+  $('stats').textContent=rows.length+' 屏幕行　'+count+' 个样式片段'
+  $('inspect').textContent='选择任一文字片段查看坐标，列与偏移从 0 开始。'
+}
+$('reset').onclick=()=>{$('input').value=sample;render()}
+for(const id of ['width','split','input'])$(id).oninput=render
+$('reset').click()
+</script></html>

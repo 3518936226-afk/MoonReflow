@@ -133,6 +133,9 @@ def run(a):
                    '--revision',report['module_sha256'], *([] if a.bench else ['--quick']),timeout=1800)
             py('bench-host','bench/host.py','--out',out/'host.json','--repeats',3 if a.bench else 1,timeout=1200)
         if a.viewer:
+            py('palette','tools/colors.py',kit/'ColorLogs.html','--check',out/'palette/report.json')
+            report['palette']=read(out/'palette/report.json')
+            report['assets']['ColorLogs.html']={'sha256':sha(kit/'ColorLogs.html'),'bytes':(kit/'ColorLogs.html').stat().st_size}
             py('viewer','tools/viewer.py',kit/'MoonReflow.html','--out',out/'browser','--stress')
             report['browser']=read(out/'browser/report.json')
         if module_hash()!=report['module_sha256']:raise ValueError('Sources changed during verification')
