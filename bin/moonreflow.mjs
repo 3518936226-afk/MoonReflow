@@ -4,7 +4,7 @@ import {createReadStream} from 'node:fs';
 import {once} from 'node:events';
 import {Transcript} from '../js/index.mjs';
 
-const HELP = `MoonReflow 0.1.0 · UTF-8 transcript viewer
+const HELP = `MoonReflow 0.2.0 · UTF-8 transcript viewer
 Usage: node moonreflow.mjs [options] [file | -]
 Default: read stdin or a file and print the last visible rows.
   -w, --width N       cells per row (80)
@@ -44,7 +44,7 @@ async function main() {
     line:str, offset:str, at:str, find:str, row:str, json:flag, patches:flag, help:flag, version:flag
   }});
   if(o.help){await output(HELP);return}
-  if(o.version){await output('0.1.0\n');return}
+  if(o.version){await output('0.2.0\n');return}
   if(positionals.length>1)throw new Error('expected at most one input file');
   const positions=['line','find','row'].filter(k=>o[k]!==undefined);
   if(positions.length>1)throw new Error('choose one of --line, --find, --row');

@@ -8,7 +8,7 @@ OVERLAY="""() => {
   const bar=document.createElement('div');
   bar.id='studioCaption'
   bar.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:9999;height:84px;pointer-events:none;color:white;background:#101e40;display:flex;gap:28px;justify-content:center;align-items:center;font:600 23px "Microsoft YaHei",sans-serif'
-  bar.innerHTML='<div style="display:flex;gap:32px;align-items:center;width:1236px"><b style="font:600 18px Consolas;color:#b8caff;letter-spacing:1px"></b><i style="height:23px;border-right:1px solid #788dbe"></i><span></span><small style="margin-left:auto;font:15px Consolas;color:#b8caff">MoonReflow  /  0.1.0</small></div>'
+  bar.innerHTML='<div style="display:flex;gap:32px;align-items:center;width:1236px"><b style="font:600 18px Consolas;color:#b8caff;letter-spacing:1px"></b><i style="height:23px;border-right:1px solid #788dbe"></i><span></span><small style="margin-left:auto;font:15px Consolas;color:#b8caff">MoonReflow  /  0.2.0</small></div>'
   document.body.appendChild(bar)
   const mark=document.createElement('div')
   mark.id='studioTarget'

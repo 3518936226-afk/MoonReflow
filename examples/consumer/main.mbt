@@ -29,4 +29,16 @@ fn main {
   let rank = v.row_number(line=hit.line,offset=hit.start).unwrap()
   if !v.seek_row(rank) || v.rows()[0].text!="中-Z" { abort("seek") }
   println("rank=\{rank}, total=\{v.total_rows().unwrap()}")
+  let p = @ansi.Parser()
+  let log = @flow.Viewport(width=6, height=2)
+  for chunk in ["ok \u{1b}[3","1m你a","b\u{1b}[0m!"] {
+    for f in p.feed(chunk) {
+      if !log.try_append(f.text,style=f.style.id()) { abort("limit") }
+    }
+  }
+  if !p.finish().is_empty() { abort("truncated escape") }
+  let painted = log.styled_rows()
+  if painted[0].spans[1].style != 2 || painted[1].spans[0].style != 2 ||
+    painted[1].spans[1].style != 0 { abort("wrong colors across wrap") }
+  println(painted[0].row.text+" / "+painted[1].row.text)
 }

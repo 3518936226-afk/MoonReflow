@@ -25,7 +25,7 @@ def assemble(zipfile_path,out):
             raise ValueError('moon package produced an empty archive. Check parent .gitignore rules. '
                              'Unpack in a standalone folder outside ignored directories, then retry.')
         required={'moon.pkg','moon.mod','rank.mbt','layout.mbt','cells/properties.mbt',
-                  'cells/moon.pkg','stream/moon.pkg','LICENSE','LICENSE-UNICODE','README.md'}
+                  'cells/moon.pkg','stream/moon.pkg','ansi/moon.pkg','ansi/parser.mbt','styles.mbt','LICENSE','LICENSE-UNICODE','README.md'}
         if not required<=names:raise AssertionError(required-names)
         if len(names)!=len(z.namelist()):raise ValueError('duplicate zip member')
         for name in names:

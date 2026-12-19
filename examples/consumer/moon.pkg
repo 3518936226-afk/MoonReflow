@@ -1,6 +1,7 @@
 import {
   "3518936226-afk/moonreflow" @flow,
   "3518936226-afk/moonreflow/stream",
+  "3518936226-afk/moonreflow/ansi",
 }
 
 pkgtype(kind: "executable")
