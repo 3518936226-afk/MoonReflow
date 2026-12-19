@@ -113,6 +113,16 @@ def run(a):
             if not re.search(r'Total tests: 15, passed: 15, failed: 0',raw):
                 raise ValueError('Review OpenSeek test count')
             report['openseek']={'passed':15,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
+            py('styled-oracle','tools/style_oracle.py','--kit',kit/'lib/index.mjs',
+               '--cases',1000,'--steps',105,'--seed',20261219,'--out',out/'styled.json',timeout=1200)
+            styled=read(out/'styled.json')
+            if (styled['status']!='PASS' or styled['events']!=105000 or
+                    styled['moduleSHA256']!=report['assets']['lib/index.mjs']['sha256'] or
+                    any(styled[k]!=LOCK[k] for k in ['regex','wcwidth']) or
+                    min(styled['coverage'].get(k,0) for k in ('limit','invalid','truncated','evictedFrames',
+                        'editAccepted','restyleAccepted','multicolorFrames','substitutedWithZWSP'))<1):
+                raise ValueError('Incomplete styled reference traces')
+            report['styled']=styled
             for name in ['source-before','interrupted-cr','partial']:
                 py('replay-'+name,'tools/oracle.py','--replay',ROOT/'evidence/bugs'/(name+'.json'),
                    '--out',out/('replay-'+name+'.json'))
