@@ -14,7 +14,7 @@ test "all twelve Unicode Bidi_Control scalars are visible but inert" {
 ///|
 test "a spacing mark after a replaced control cannot add a phantom column" {
   let r = @moonreflow.wrap("\u{1b}\u{093e}", width=4)[0]
-  @debug.assert_eq((r.text, r.columns), ("?\u{093e}", 1))
+  @debug.assert_eq((r.text, r.columns), ("?\u{200b}\u{093e}", 2))
 }
 
 ///|

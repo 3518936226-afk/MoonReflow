@@ -1,0 +1,10 @@
+[3518936226-afk/moonreflow] test review_test.mbt:2 ("visible output preserves width and boxes across synthetic cell boundaries") failed: review_test.mbt:7:5-7:56@3518936226-afk/moonreflow FAILED: `2 != 3`
+diff:
+-2 +3
+[3518936226-afk/moonreflow] test review_test.mbt:23 ("deleting through EOL cannot pin newly appended text") failed: review_test.mbt:29:3-29:42@3518936226-afk/moonreflow FAILED: `"ef" != "ab"`
+diff:
+-"ef" +"ab"
+[3518936226-afk/moonreflow] test review_test.mbt:34 ("indexed long negative scroll visits endpoints only") failed: review_test.mbt:42:3-42:43@3518936226-afk/moonreflow FAILED: `4 != 199492`
+diff:
+-4 +199492
+Total tests: 79, passed: 76, failed: 3.

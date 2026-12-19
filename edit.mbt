@@ -18,9 +18,7 @@ pub fn Viewport::edit(
     src.length() - (end - start) > 2147483646 - insert.length() {
     return false
   }
-  let breaks = @cells.boundaries(src)
-  if breaks.binary_search(start) is Err(_) ||
-    breaks.binary_search(end) is Err(_) {
+  if !edit_boundaries(src, start, end) {
     return false
   }
   if src[start:end] == insert[:] {
@@ -54,7 +52,55 @@ pub fn Viewport::edit(
     } else {
       a.offset - (end - start) + insert.length()
     }
-    self.focus = Some({ line, offset, at: a.at, })
+    // An edit can erase the entire suffix or pair a new regional
+    // indicator with a previously independent one. Preserve source
+    // affinity while snapping a remapped pin to the resulting cluster.
+    self.focus = Some({ line, offset: edited_pin(next, offset), at: a.at, })
   }
   true
+}
+
+///|
+fn edit_boundaries(s : String, start : Int32, end : Int32) -> Bool {
+  if (start == 0 || start == s.length()) && (end == 0 || end == s.length()) {
+    return true
+  }
+  let scan = @cells.Scanner()
+  let mut i = 0
+  let mut found = start == 0
+  for ch in s {
+    if scan.push(ch) {
+      if i == start {
+        found = true
+      }
+      if i >= end {
+        return found && i == end
+      }
+      if i > start && !found {
+        return false
+      }
+    }
+    i += ch.utf16_len()
+  }
+  found && end == i
+}
+
+///|
+fn edited_pin(s : String, offset : Int32) -> Int32 {
+  if offset == 0 {
+    return 0
+  }
+  let scan = @cells.Scanner()
+  let mut i = 0
+  let mut last = 0
+  for ch in s {
+    if scan.push(ch) {
+      last = i
+    }
+    i += ch.utf16_len()
+    if i > offset {
+      break
+    }
+  }
+  last
 }

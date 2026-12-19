@@ -84,8 +84,9 @@ pub fn Scanner::push(self : Scanner, ch : Char) -> Bool {
   } else if (prop & 128) == 0 &&
     g != 4 &&
     g != 5 &&
-    g != 8 &&
-    !(code >= 0x1160 && code <= 0x11ff) {
+    !(code >= 0x1160 && code <= 0x11ff) &&
+    !(code >= 0xd7b0 && code <= 0xd7c6) &&
+    !(code >= 0xd7cb && code <= 0xd7fb) {
     let double = (prop & 256) != 0 || (self.ambiguous_wide && (prop & 512) != 0)
     self.cells = self.cells.max(if double { 2 } else { 1 })
   }

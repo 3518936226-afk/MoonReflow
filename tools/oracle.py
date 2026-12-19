@@ -26,6 +26,7 @@ def width(s):
 @lru_cache(maxsize=4096)
 def hard(line,text,w,tab):
     rows=[]
+    previous=False
     buf="";used=0;start=0;offset=0;loss=False
     for match in MONO.finditer(text):
         unit=match.group()
@@ -42,6 +43,10 @@ def hard(line,text,w,tab):
         if used+n>w:
             rows.append(dict(line=line,start=start,end=offset,columns=used,text=buf,substituted=loss))
             start=offset;buf="";used=0;loss=False
+        # Compare adjacent output scalars only across an expansion/replacement.
+        if buf and (previous or changed or unit=="\t") and MONO.fullmatch(buf[-1]+s[0]):
+            buf+="\u200b";loss=True
+        previous=changed or unit=="\t"
         used+=n;buf+=s;offset+=u16(unit);loss|=changed
     rows.append(dict(line=line,start=start,end=offset,columns=used,text=buf,substituted=loss))
     return rows
@@ -76,7 +81,14 @@ def reference(trace):
                         if i==len(lines)-1:pending=False
                         if anchor and anchor['line']==i and anchor['offset']>=x:
                             pos=anchor['offset']
-                            anchor={**anchor,'offset':x if pos<y else pos+u16(insert)-(y-x)}
+                            mapped=x if pos<y else pos+u16(insert)-(y-x)
+                            # Independent UTF-16 prefix lengths from regex graphemes.
+                            at=0
+                            for cluster in MONO.findall(alt):
+                                size=u16(cluster)
+                                if at+size>mapped or at+size==u16(alt):break
+                                at+=size
+                            anchor={**anchor,'offset':at}
                         lines[i]=alt
         last=len(lines)-1;first=max(0,len(lines)-keep)
         flat=[r for i in range(first,last+1) for r in hard(i,lines[i],w,tab)]

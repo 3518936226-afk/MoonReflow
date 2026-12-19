@@ -162,21 +162,40 @@ fn Wrap::end(self : Wrap, i : Int32) -> Int32 {
 ///|
 /// Walk one physical row of original text without constructing a boundary
 /// array. The visitor sees [start,end), column, cell count and render mode
-/// (0 literal, 1 spaces, 2 replacement). A false return stops the walk.
+/// (0 literal, 1 spaces, 2 replacement), plus a display-only break before
+/// this cell. A false return stops the walk.
 fn each_cell(
   raw : String,
   p : Policy,
-  visit : (Int32, Int32, Int32, Int32, Int32) -> Bool,
+  visit : (Int32, Int32, Int32, Int32, Int32, Bool) -> Bool,
 ) -> Unit {
   let scan = @cells.Scanner(ambiguous_wide=p.wide)
   let mut start = 0
   let mut end = 0
   let mut k = 0
   let mut col = 0
+  let mut head = ' '
+  let mut last = ' '
+  let mut prior_tail = ' '
+  let mut synthetic = false
   fn emit(w : Int32) -> Bool {
     let n = advance(p, k, col, w)
     let mode = if w > p.width { 2 } else { k }
-    let keep = visit(start, end, col, n, mode)
+    // Changing a control into an Other scalar loses GB4/5. Only GB9,
+    // GB9a and GB9b can join across a replacement (space or '?').
+    // They depend on the adjacent pair alone, even for Prepend on the left.
+    let mut separate = false
+    if start > 0 && synthetic != (mode != 0) {
+      let right = if mode == 0 { head } else { ' ' }
+      if prior_tail.to_int() > 127 || right.to_int() > 127 {
+        let pair = @cells.Scanner()
+        ignore(pair.push(prior_tail))
+        separate = !pair.push(right)
+      }
+    }
+    synthetic = mode != 0
+    prior_tail = if synthetic { ' ' } else { last }
+    let keep = visit(start, end, col, n, mode, separate)
     col += n
     keep
   }
@@ -188,7 +207,9 @@ fn each_cell(
       }
       start = end
       k = kind(ch)
+      head = ch
     }
+    last = ch
     end += ch.utf16_len()
   }
   if end > 0 {
@@ -200,7 +221,11 @@ fn each_cell(
 fn paint(raw : String, p : Policy) -> (String, Bool) {
   let out = StringBuilder()
   let mut changed = false
-  each_cell(raw, p, (a, b, _, n, mode) => {
+  each_cell(raw, p, (a, b, _, n, mode, separate) => {
+    if separate {
+      out.write_char('\u{200b}')
+      changed = true
+    }
     if mode == 1 {
       out.write_string(String::make(n, ' '))
     } else if mode == 2 {
