@@ -44,6 +44,8 @@ MUTANTS=[
  ('M35','stream/decode.mbt','lo: self.lo,','lo: 128,','drop a restricted continuation range on copy'),
  ('M36','styles.mbt','self.generation += 1L','self.generation += 0L','stale widget after style changes'),
  ('M37','paint_host.mbt','if width == columns {','if width >= columns {','accept a host span wider than the painted row'),
+ ('M38','paint_host.mbt','left: max_probes,','left: max_probes.max(256),','ignore a small explicit host budget'),
+ ('M39','paint_host.mbt','last_break.0 > 0','last_break.0 > len','lose the prefix before a giant last cluster'),
 ]
 def run_tests(base,log):
     with log.open('wb') as output:
