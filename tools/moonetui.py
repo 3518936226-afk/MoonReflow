@@ -104,6 +104,11 @@ def build(cache, out, archive):
     out.mkdir(parents=True)
     unpack(archive, out / 'lib')
     members = pins(cache, out)
+    # The registry package omits the upstream examples imported by the reader.
+    logs = (ROOT / 'integration/moonetui/logs.zip').read_bytes()
+    if sha(logs) != LOCK['logs']['sha256']:
+        raise ValueError('MoonetUI logs snapshot mismatch')
+    extract(logs, out / 'moonetui')
     adapter = out / 'adapter'
     for f in SAMPLE.rglob('*'):
         if f.is_file() and (f.name in ('moon.mod', 'moon.pkg') or f.suffix == '.mbt'):
@@ -118,29 +123,45 @@ def build(cache, out, archive):
     result = dict(moduleSHA256=sha(archive.read_bytes()), registry=LOCK['registry'],
                   officialPackages=len(members), moonetui=LOCK['modules']['moonbitstack/moonetui'],
                   xterm=LOCK['xterm']['version'], targets={})
+    reader = ['moon', 'build', 'readlogs', '--target', 'js', '--release', '--frozen']
     diagnostics = set()
     for target in ('js', 'wasm-gc', 'wasm'):
         common = ['--frozen', '--target', target]
-        tests = ['moon', 'test', 'checks', *common]
+        tests = ['moon', 'test', 'checks', 'inspect', *common]
+        upstream = ['moon', 'test', 'src/examples/logs', *common]
         demo = ['moon', 'run', 'demo', '--release', *common]
         # Unused transitive tools (such as the parser generator) must not run.
-        for cmd in (tests, demo):
-            plan, _ = invoke(adapter, [*cmd, '--dry-run'])
+        commands = [(adapter, tests), (adapter, demo), (out/'moonetui', upstream)]
+        if target == 'js':
+            commands.append((adapter, reader))
+        for cwd, cmd in commands:
+            plan, _ = invoke(cwd, [*cmd, '--dry-run'])
             if re.search(r'\bmoonx\b|^.*\bpre-build\b', plan, re.M):
                 raise ValueError('unexpected generator in selected build')
+        original, _ = invoke(out/'moonetui', [*upstream, '-d'])
+        if 'Total tests: 1, passed: 1, failed: 0.' not in original:
+            raise AssertionError(original)
         stdout, stderr = invoke(adapter, [*tests, '-d'])
         summary = re.search(r'Total tests: (\d+), passed: (\d+), failed: 0\b', stdout + stderr)
-        if not summary or int(summary[1]) < 7 or summary[1] != summary[2]:
+        if not summary or int(summary[1]) < 11 or summary[1] != summary[2]:
             raise AssertionError(stdout + stderr)
         stream, messages = invoke(adapter, [*demo, '-d'])
         diagnostics.update(s for s in (stderr + messages).splitlines() if s.startswith('Warning:'))
-        result['targets'][target] = dict(tests=int(summary[1]), trace=sha(stream.encode()))
+        result['targets'][target] = dict(tests=int(summary[1]), upstreamLogs=1, trace=sha(stream.encode()))
         (out / f'{target}.ndjson').write_text(stream, 'utf8', newline='\n')
-        print('PASS', target, summary[1], 'widget tests and App/VT replay')
+        print('PASS', target, 'upstream logs,', summary[1], 'widget tests and App/VT replay')
     if len({r['trace'] for r in result['targets'].values()}) != 1:
         raise AssertionError('different widget output across backends')
     invoke(ROOT, ['node', 'tools/xterm.mjs', out/'xterm.mjs', out/'js.ndjson', out/'xterm.json'])
     result['frames'] = json.loads((out/'xterm.json').read_bytes())['frames']
+    invoke(adapter, [*reader, '-d'])
+    program, = (out / '_build/js/release/build').rglob('readlogs.js')
+    entry = out / 'ReadLogs.cjs'
+    shutil.copyfile(program, entry)
+    hint, _ = invoke(out, ['node', entry.name])
+    if 'node ReadLogs.cjs' not in hint:
+        raise AssertionError('Missing non-interactive terminal instructions')
+    result['reader'] = dict(snapshot=LOCK['logs'], sha256=sha(entry.read_bytes()), nonTTY=hint.strip())
     result.update(status='PASS', warnings=sorted(diagnostics))
     (out/'result.json').write_text(json.dumps(result, indent=2) + '\n', 'utf8', newline='\n')
     print('PASS xterm.js', result['frames'], 'independent terminal frames')

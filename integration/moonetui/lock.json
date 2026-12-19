@@ -1,6 +1,11 @@
 {
   "registry": "b303432a88aae87433e03fcb8309f7daa28d07f7",
   "license": "Apache-2.0",
+  "logs": {
+    "repo": "https://github.com/moonbitstack/moonetui",
+    "commit": "0a1f67c535a1b45ed4f5f2655f33d8c3825a9d88",
+    "sha256": "7d287271641bc6e677c0bc6865605f869aca419af8d1d41596722777cdaf9649"
+  },
   "modules": {
     "moonbit-community/prettyprinter": {
       "version": "0.4.12",

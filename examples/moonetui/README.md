@@ -2,6 +2,14 @@
 
 [ReflowLog](log.mbt) is a MoonetUI 0.6.1 Widget. Keep the transcript in a MoonReflow `Viewport` and give the same instance to the widget. The host retains control of the input source, event loop and focus. This optional example has its own `moon.mod`. Installing the core does not pull in a TUI.
 
+## Read a clipped log in a terminal
+
+Open a terminal and run `node ReadLogs.cjs` from the offline kit, or `node work/widget/ReadLogs.cjs` after the build below. No npm install is needed. In a 36-column window the original list clips record 200 after `job 8412`. Press Enter to read its time, level and full message, including `sent in 240ms`. Change the width. Use arrows, Page Up/Down, Home or End to navigate the wrapped rows. Enter or Esc returns to the original selection. Press q to quit.
+
+At 80 columns, type `/8412` and press Enter to apply the filter. Move up in the list, then press Enter again. The marker `>` identifies that match in a snapshot of the filtered records. The host owns the filter and caret. Its filter bar can clip in narrow windows. The reader follows the last record on open and pins an earlier selection. If space runs out below a pin, press Down to finish the record. The reader uses one hard line per sample and does not stream changes to the snapshot.
+
+This is a local integration with the [MoonetUI logs example](https://github.com/moonbitstack/moonetui/tree/0a1f67c535a1b45ed4f5f2655f33d8c3825a9d88/src/examples/logs). The host generates 200 sample records. [InspectLog](inspect/inspect.mbt) wraps the existing list widget. [The Node entry point](readlogs/main.mbt) supplies the terminal and a one-row key guide. To remove the reader, mount the upstream `screen.root` directly. The pinned source files in `integration/moonetui/logs.zip` supplement the registry package, which excludes the examples.
+
 ## Run the comparison
 
 From the source checkout with the [pinned tools](../../docs/VERIFICATION.md), run the first command once with network access. The remaining commands run offline. Choose a fresh output directory each time.

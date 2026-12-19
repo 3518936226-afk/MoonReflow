@@ -1,0 +1,12 @@
+import {
+  "3518936226-afk/moonreflow_moonetui" @adapter,
+  "3518936226-afk/moonreflow" @flow,
+  "moonbitstack/moonetui/examples/logs",
+  "moonbitstack/moonetui/geom",
+  "moonbitstack/moonetui/widget",
+}
+
+import {
+  "moonbitstack/moonetui/event",
+  "moonbitlang/core/debug",
+} for "test"

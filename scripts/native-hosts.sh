@@ -8,13 +8,15 @@ echo 'OpenSeek Native'
 moon test tui/doc tui/internal/text tui/internal/surface tui/reflow --target native --frozen
 cd "$base/moonetui/adapter"
 echo 'MoonetUI Native'
-moon test checks --target native --frozen --dry-run > ../native-plan.txt
+moon test checks inspect --target native --frozen --dry-run > ../native-plan.txt
 moon run demo --release --target native --frozen --dry-run >> ../native-plan.txt
+(cd ../moonetui && moon test src/examples/logs --target native --frozen --dry-run) >> ../native-plan.txt
 if grep -E 'moonx|pre-build' ../native-plan.txt; then
   echo 'Unexpected generator in native plan' >&2
   exit 19
 fi
-moon test checks --target native --frozen -d
+(cd ../moonetui && moon test src/examples/logs --target native --frozen -d)
+moon test checks inspect --target native --frozen -d
 moon run demo --release --target native --frozen -d > ../native.ndjson
 sha256sum ../native.ndjson ../js.ndjson
 diff -u ../js.ndjson ../native.ndjson

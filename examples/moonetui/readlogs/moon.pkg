@@ -1,0 +1,12 @@
+import {
+  "3518936226-afk/moonreflow_moonetui/inspect",
+  "moonbitstack/moonetui/examples/theme",
+  "moonbitstack/moonetui/layout",
+  "moonbitstack/moonetui/app",
+  "moonbitstack/moonetui/driver/node",
+  "moonbitstack/moonetui/examples/logs",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "executable")

@@ -117,6 +117,9 @@ def run(a):
             report['moonetui']=read(out/'moonetui'/'result.json')
             if report['moonetui']['moduleSHA256']!=report['consumer']['moduleSHA256']:
                 raise ValueError('MoonetUI and standalone consumers used different packages')
+            reader=kit/'ReadLogs.cjs'
+            shutil.copyfile(out/'moonetui'/reader.name,reader)
+            report['assets'][reader.name]={'sha256':sha(reader),'bytes':reader.stat().st_size}
             replay=kit/'TerminalReplay.html'
             py('terminal-replay','tools/replay.py',out/'moonetui',replay)
             report['assets'][replay.name]={'sha256':sha(replay),'bytes':replay.stat().st_size}

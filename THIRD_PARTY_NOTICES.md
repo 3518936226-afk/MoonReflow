@@ -8,3 +8,5 @@
 - 可选组件使用 [MoonetUI](https://mooncakes.io/docs/moonbitstack/moonetui@0.6.1)。依赖的 26 个 Mooncakes 文件及 [xterm.js](https://github.com/xtermjs/xterm.js) 的 `@xterm/headless` 用于本地构建与验证。版本、许可和摘要见完整源码中的 `integration/moonetui/lock.json`。脚本显式请求 `--fetch` 时才下载，核心库包和主阅读器不包含这些依赖。可选的 `TerminalReplay.html` 内嵌 xterm.js 6.0.0 及 MIT 许可，见完整源码中的 `integration/moonetui/LICENSE-XTERM`。页面加载本地生成的终端输出记录。
 - `sample.ansi` 是本项目编写的模拟日志。开发用的 QEMU、Linux、GCC 和浏览器测试引擎未随任何包分发。
 - `bench/baseline/paint-030.zip` 是本项目 0.3.0 的本地库包，仅用于重跑测宽对照。内含本项目及上述数据的许可文件。完整包摘要由 `bench/paint_host.py` 检查。
+
+- `ReadLogs.cjs` 是可选的本地终端示例，包含 MoonBit 运行时代码、MoonetUI 与构建所需的 MoonBit 组件，使用随附的 [Apache-2.0 许可](LICENSE)，另见 [MoonBit 声明](NOTICE-MOONBIT)。上游 [MoonetUI logs、theme 和 frames](https://github.com/moonbitstack/moonetui/tree/0a1f67c535a1b45ed4f5f2655f33d8c3825a9d88/src/examples) 版权归 Leo Cheng 所有（2026）。源码中的 `integration/moonetui/logs.zip` 保留原始文件及许可。阅读模式与命令行入口由本项目单独提供。
