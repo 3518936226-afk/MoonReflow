@@ -3,6 +3,7 @@ import argparse,hashlib,json,os,platform,re,shutil,subprocess,sys,tempfile,time
 from pathlib import Path
 from bootstrap import prepare,LOCK,ROOT,WORK
 from contracts import module_hash
+from consumer import package_path
 
 def read(path):return json.loads(path.read_bytes())
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -93,7 +94,7 @@ def run(a):
         stage('standalone','node','tools/bundle.mjs',kit)
         for key,script,target in [('js-api','js/index.test.mjs','lib/index.mjs'),('cli','bin/cli.test.mjs','moonreflow.mjs')]:
             stage(key,'node',script,kit/target)
-        report['assets']={k:{'sha256':sha(kit/k),'bytes':(kit/k).stat().st_size} for k in ['MoonReflow.html','lib/index.mjs','moonreflow.mjs']}
+        report['assets']={k:{'sha256':sha(kit/k),'bytes':(kit/k).stat().st_size} for k in ['MoonReflow.html','lib/index.mjs','moonreflow.mjs','sample.ansi']}
         if a.typecheck:
             compiler=WORK/'typetools/node_modules/typescript/bin/tsc'
             if not compiler.exists():raise ValueError('Prepare work/typetools first. See docs/VERIFICATION.md')
@@ -102,6 +103,11 @@ def run(a):
         example=out/'consumer'
         py('packaged-consumer','tools/consumer.py','--out',example, *(['--native'] if mode=='stock' else []))
         report['consumer']=read(example/'result.json')
+        py('doc-examples','tools/snippets.py','--out',out/'snippets','--archive',package_path(),'--kit',kit)
+        report['examples']=read(out/'snippets/result.json')
+        if (report['examples']['moduleSHA256']!=report['consumer']['moduleSHA256'] or
+                report['examples']['bundleSHA256']!=report['assets']['lib/index.mjs']['sha256']):
+            raise ValueError('Documentation samples did not use the same artifacts')
         if a.moonetui:
             py('moonetui','tools/moonetui.py','--out',out/'moonetui','--cache',a.moonetui)
             report['moonetui']=read(out/'moonetui'/'result.json')

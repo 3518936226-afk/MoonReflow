@@ -29,13 +29,14 @@ fn Run::frame(
     self.screen.resize(width, 3)
   }
   self.screen.write(output)
-  @debug.assert_eq(self.ui.screen(), expected)
+  let actual = self.ui.screen()
+  @debug.assert_eq(actual, expected)
   @debug.assert_eq(self.screen.rows(), expected)
   let record : Json = {
     "widget": Json(self.name),
     "event": Json(label),
     "width": Json(width),
-    "rows": Json::array(expected.map(s => Json(s))),
+    "rows": Json::array(actual.map(s => Json(s))),
     "stream": Json(output),
   }
   println(record.stringify())

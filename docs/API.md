@@ -27,7 +27,7 @@ console.log(rows.map(row => row.text))
 
 CLI 和 API 均从 0 编号。工作台的源行与滚动条从 1 编号。CLI 的退出码 0 表示成功，1 表示位置不存在，2 表示输入、参数或 I/O 错误。`--patches` 按输入块输出 NDJSON，分块方式会影响帧数。
 
-## 新增的精确目录接口
+## 精确目录与长行
 
 `measure(budget~)` 继续按已提交的硬行计费。它返回 true 后，第一次查询总高度仍可能同步排版整个活动行。交互应用可改用 `measure_slice(budget=65536)`。每帧调用一次，返回 false 时先交还控制权，再接着调用。相同参数的 JS 方法叫 `measureSlice`。进度用 `measured_lines()` 或 JS `measuredLines`，不含活动尾行。
 
@@ -35,11 +35,44 @@ CLI 和 API 均从 0 编号。工作台的源行与滚动条从 1 编号。CLI �
 - 分批完成前，`total_rows` 返回 None，`seek_row` 失败，只有已验证前缀能查秩。返回 true 表示此刻连活动尾行都已计算。之后改宽、编辑、缓存冲突或追加可能再次产生工作。改用传统 `measure` 会丢弃未完成的游标并恢复传统语义。
 - 此预算约束建表期间的布局扫描量。复制、分配、已就绪后的查找、显式取帧及主线程耗时没有硬上界。对不可信输入仍应限制单行长度。
 
-## 彩色日志
+## 按整包提交彩色日志
 
-在宿主 `moon.pkg` 导入 `3518936226-afk/moonreflow/ansi`。按 [独立消费者](../examples/consumer/main.mbt) 的方式为每条逻辑输入流保留一个 Parser。原始字节先送给 Decoder.push，逐包把返回的完整 Unicode 字符串传给 Parser.feed。结束时检查 Decoder.finish，继续接收 Parser.finish 返回的残余片段。每片调用 `try_append(f.text, style=f.style.id())` 并检查结果。原子拒收的范围是单片。若需要整批原子性，宿主须预检或暂存。
+在 `moon.pkg` 中导入 `"3518936226-afk/moonreflow/ansi"`。选择一种入口，保证一条流独享一个读取器。源位置按去掉受支持 SGR 后的正文计算，原始字节映射由宿主保留。
 
-- 样式为任意 Int32，默认 0。`ansi.style_of` 可还原本调色板的 ID。支持 ESC [ … m 中的复位、1 / 22、30–37、90–97、39 及 38;5;n。空参数按复位处理，索引 0–255，参数区最多 64 码元。未知、超长和截断指令保留在文本中。解析片段不得直接输出到终端。
-- 使用 ANSI 子包时，`source` 指剥除受支持指令后的逻辑正文。原始字节及转义串映射由宿主保管。没有使用该包的纯文本视口保留原有输入。
-- 用 `styled_rows()` 取帧。Span 的 `start/end` 指向行内原文，`text_start/text_end` 指向这一软行的显示串，`column/columns` 表示屏幕列和格数。跨度都左闭右开。空行没有片段。一个字素簇跨包遇到换色时，采用第一个标量的样式。保护边界的 U+200B 归入后一个片段，`locate` 返回字形本身的显示区间。
-- `edit` 用指定样式覆盖实际插入的正文，同文本编辑保持原样。只换色用 `restyle`，须传完整字素区间。`diff_styled` 比较样式、位置和文本，重放规则同普通 diff。更换调色板而 ID 不变时需重新比较实际颜色，参见 [RichRenderer](../integration/openseek/rich.mbt.in)。
+| 输入 | 调用 | 失败和重试 |
+|---|---|---|
+| UTF-8 字节 | `let r = @ansi.Reader()`，循环 `r.push_to(v, packet, max_line_units=...)` | 校验 UTF-8，再试算颜色和所有片段。失败后没有任何片段进入历史，原位置、解析状态和字节计数不变 |
+| 已解码字符串 | `r.append_to(v, text, max_line_units=...)` | 可续接半条 SGR。上一次字节包留有半个 UTF-8 字符时，须先补全该字符 |
+| 文件结束 | `r.finish_to(v, max_line_units=...)` | 检查 UTF-8，把截断的转义串作为原文提交并恢复默认颜色。残余字符也受限，超限可以重试 |
+| 宿主已有样式 | `v.try_append_runs(runs, max_line_units=...)` | `Run` 存放 `text` 和 Int32 样式。若其中一段超限，前面各段也不会触发淘汰或改变尾行 |
+
+`max_line_units` 限制每个逻辑硬行的 UTF-16 码元数。`position()` 只统计成功提交的字节，包括尚未组成字符的前缀，直接传字符串不增加计数。`check_utf8()` 只检查截断，不冲刷 SGR。`Rejected(n)` 的 n 是本次调用起始处累计接受的字节数。修正上限或输入后，重送**整个失败包**。无须重送已经成功的包。分开使用 `Decoder` 和 `Parser` 时，提交给视口的事务边界由调用者决定。
+
+`@ansi.palette(fg=1, bold=true)` 返回可选的粗体红色样式。`fg=-1` 代表默认前景，0–255 是调色板索引。数值 1 对应 SGR 31。`Style::id()` 编码成视口的样式 ID，`style_of` 还原合法编码，其他编号可能属于宿主自有空间。不要把索引直接当成 ID。外部包只读字段，不能直接构造非法样式。
+
+支持复位、粗体与取消、八色及高亮前景、默认前景和 `38;5;n`。空参数作复位，参数区至多 64 个码元。未识别、超长或未完成的指令以文字保留，显示时再替换控制码。避免直接输出未处理的 `source`。
+
+## 样式与绘制
+
+- `styled_rows()` 返回可见行。每个 Span 的 `start/end` 指向硬行原文，`text_start/text_end` 指向软行显示串，`column/columns` 表示起始列和格数。字符串区间都左闭右开。空行没有片段。字素内部跨包换色时以首个标量为准。保护边界的 U+200B 归后一个片段，`locate` 只返回字形本身的显示区间。
+- `edit` 为实际插入的正文赋予样式，同文本编辑保持原样。只换色用 `restyle`，须传完整字素区间。`diff_styled` 同时检查字形、位置和样式。
+- 同一视口上比较 `revision()` 可以判断是否要重新读帧。只比较相等性，不将它视作精确的帧序号。若宿主单独更换调色板，须显式失效。不要依赖序号判断不同视口是否相同。
+- 将已绘制的行或色段交给 `fit_paint(text, columns~, render~)`，回调返回宿主对象和实际格宽。总格数不符时逐簇替换冲突文字、再检查，必要时退到全问号。即使这样仍无法对齐时返回 None。返回的 `substituted` 供宿主提示，原文及坐标保持不变。该检查仅保证这一次传入片段的总格数。需要中间光标位置时按边界拆开传入。
+
+## JS、TS 和命令行
+
+```js
+import {Transcript, applyPatch, palette} from './lib/index.mjs'
+const log = new Transcript({width: 6, height: 2, ansi: true})
+const reader = log.styledReader()
+log.append('CI \x1b[3')
+log.append('1m错#4\x1b[0m:ok')
+log.finish()
+const screen = applyPatch([], reader.read())
+console.log(screen.map(r => r.text)) // ['CI 错#', '4:ok']
+console.log(palette(screen[1].spans[0].style)) // {fg: 1, bold: false}
+```
+
+字节入口用 `push(Uint8Array)`，结束用 `finish()`。`frame()` 和 `reader()` 保持纯文本数据格式。`styledFrame()`、`styledReader()` 才带样式区间，字段使用 `textStart` 和 `textEnd`。普通模式允许 `append(text, id)` 指定样式，ANSI 模式由解析器决定。宿主可用 `styleId` 和 `restyle`。
+
+CLI 的 `--ansi` 保留逻辑正文，普通输出仍打印处理后的可见文本。加 `--json` 看色段，或用 `--patches` 逐包输出补丁。EOF 可能还有一个补丁，等到 `end` 记录再结束读取。

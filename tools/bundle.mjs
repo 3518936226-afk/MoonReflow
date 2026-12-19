@@ -44,3 +44,13 @@ for(const [token,value] of Object.entries({
   html=html.replace(token,()=>value);
 }
 write('MoonReflow.html',html);
+// A small, deterministic build transcript for the CLI and offline reader.
+write('sample.ansi',[
+  '\x1b[1;36mMoonReflow\x1b[0m  ·  示例构建日志 / synthetic transcript',
+  '\x1b[32m[通过]\x1b[0m  开始读取 UTF-8 分片',
+  '\x1b[32m[通过]\x1b[0m  组合字符 e\u0301 与家庭 👩‍👩‍👧',
+  '\x1b[33m[检查]\x1b[0m  固定在「\x1b[1;31m观测点 24\x1b[0m」后缩窄窗口，检查锚点。',
+  '\x1b[1;31m[错误]\x1b[0m  src/upload.mbt:31  模拟远端超时，请重试',
+  '        ↳ 已保留 3 个未发送的片段\t重试次数 1',
+  '\x1b[38;5;42m[完成]\x1b[0m  重试成功，继续跟随最新记录。'
+].join('\r\n'));

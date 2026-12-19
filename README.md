@@ -1,39 +1,31 @@
 # MoonReflow
 
-**让不断更新的文本在窗口变窄时仍能读到原来的字。**
+**日志还在滚，窗口改了宽度，你刚读到的字仍在眼前。**
 
-MoonReflow 是面向终端应用、日志阅读器和 AI 对话记录的 MoonBit 增量排版库。宿主控制阅读区域，库记住源行和字符位置。用户读历史时，新内容继续写入。切回跟随模式才回到底部。支持中文、组合字符、Emoji、任意分片的 UTF-8 和按需构建的精确滚动目录。
+MoonReflow 是给终端应用、日志阅读器和对话界面用的 MoonBit 库。把阅读位置固定到源行和字素，继续接收新内容，改宽后仍能找到同一个字。读完历史再回到最新一行。宿主拥有文本区域和绘制时机。
 
-**0.2.0 本地候选版** · Apache-2.0 · 纯 MoonBit 核心 · 无第三方运行依赖 · 还未发布到 Mooncakes。支持等宽文本、行内样式和可选的 SGR 前景色，不接管操作系统终端历史。
+**0.3.0 本地候选版** · Apache-2.0 · 核心无第三方运行依赖 · 尚未发布到 Mooncakes
 
-## 先看效果
+## 一分钟体验
 
-离线包里打开 **ColorLogs.html**，拖动列宽，点选橙色路径，查看同一个样式区间在两行中如何映射回原文。切换逐字符分包，对照整段送入的结果。打开 **MoonReflow.html** 体验阅读锚点、原文命中、可中断建表和百万行历史。两个页面都可断网使用。
+离线包中打开 `MoonReflow.html`。先看 48 列缩到 36 列时的 🌘，左边按屏幕行保留位置，标记下移 3 行，右边按源位置保留，标记留在原行。点选另一个字再拖动滑块，两边都由同一引擎绘制。
 
-从源码构建彩色示例可运行 `python -B tools/colors.py out/local/ColorLogs.html`。它会先打包再用独立模块编译。原始输入留在本机。
+在“日志阅读器”中试试 **导入彩色日志**，查找一段跨行的中文，缩窄窗口后点“追加一行”。也可用内置百万行样本跳到第 500,000 行，建好索引后拉动滚动条。文件留在本机，更正只在内存生效。独立的 `ColorLogs.html` 展示同一条彩色记录按不同边界分包再合并的结果。
 
-拿到离线体验包后双击 `MoonReflow.html`。默认把 48 列改成 36 列，观察同一个 🌘 在普通排版中下移 3 行、在右侧保持原位。也可以自己点选字形，改变列宽，再去阅读器载入本机 UTF-8 文本。数据在本地处理。
+在离线包中打开 `TerminalReplay.html`，浏览器会把相同测试下两种组件实际发出的终端字节交给独立的 xterm.js。先切换 12 列与 4 列比较，再检查固定阅读位置时的追加、换色和淘汰。
 
-请将源码解压到独立目录，避开其他仓库的 Git 忽略目录，防止打包时文件被跳过。已有锁定版 MoonBit、Python 和 Node 时，从源码根目录运行以下命令。
+## 先跑一个真实消费者
+
+已有锁定版 MoonBit、Python 和 Node 时，从完整源码根目录运行。请解压到独立目录，其他仓库的 Git 忽略规则可能影响打包。首次准备见源码中的 `docs/VERIFICATION.md`。
 
 ```sh
-moon test --target wasm-gc
+moon test --target wasm-gc --frozen
 python -B tools/consumer.py --out work/first-consumer
-moon build bridge --target js --release --frozen
-node tools/bundle.mjs out/local
-node out/local/moonreflow.mjs --help
 ```
 
-首次准备可参考[验证指南](docs/VERIFICATION.md)。重复运行消费者时换一个空目录。生成的 `out/local/MoonReflow.html` 可离线打开。命令行示例使用仓库内的文本。
+第二条命令先打包，再在独立的 `moon.work` 编译 `examples/consumer`。示例把“错”的三个字节拆成两包，检查超限退回后能原包重试。三个后端都应打印 `CI 错# / 4:ok`。再次运行请换一个空目录，或省略 `--out`。
 
-```sh
-node out/local/moonreflow.mjs --width 48 --height 4 --find MoonReflow README.md
-node out/local/moonreflow.mjs --row 3 --json README.md
-```
-
-## 在 MoonBit 中使用
-
-在本地工作区引入本模块，添加 `"3518936226-afk/moonreflow" @flow` 到宿主的 `moon.pkg`。完整实例见 [consumer](examples/consumer/main.mbt)，验证脚本会把本地打包产物交给独立模块。
+**只有库 ZIP 时**，在同一目录下将库解压成 `lib/`，把自己的模块放在 `reader/`。新建 `moon.work` 写入 `members = ["./lib", "./reader"]`。在调用方 `moon.mod` 的 `import` 中加入 `"3518936226-afk/moonreflow@0.3.0"`，在 `moon.pkg` 的 `import` 中加入 `"3518936226-afk/moonreflow" @flow`。在 `reader/` 下运行 `moon run . --target wasm-gc --frozen`。
 
 ```moonbit
 fn main {
@@ -49,24 +41,31 @@ fn main {
 }
 ```
 
-## 选择接入方式
+## 按需求接入
 
-| 任务 | 入口 | 宿主负责 |
+| 任务 | 使用的入口 | 宿主负责 |
 |---|---|---|
-| 对话、日志、检索结果 | [Viewport](pkg.generated.mbti) | 提供列宽、行数和保留策略 |
-| 彩色构建日志 | [ANSI 子包](ansi/pkg.generated.mbti) · [可运行示例](examples/color/main.mbt) | 选择调色板，使用 styled_rows 和 diff_styled |
-| 网络或文件分片 | [Decoder](stream/pkg.generated.mbti) | 提交字节，结束时调用 finish |
-| 测量字形、自己绘制 | [cells](cells/pkg.generated.mbti) | 按声明的列宽策略绘制 |
-| 只重绘发生变化的行 | [OpenSeek 局部接入](integration/openseek/README.md) | 持有上一帧，处理样式 |
-| JS、浏览器或 Node | [类型声明](js/index.d.mts) | 从生成目录导入 lib/index.mjs |
+| 浏览历史、搜字、恢复阅读位置 | [Viewport](pkg.generated.mbti) | 指定列宽、可见行数、保留上限和锚点 |
+| 接收任意分包的 UTF-8 | [Decoder](stream/pkg.generated.mbti) | 处理拒收，在文件结尾检查截断 |
+| 接收带色日志 | [Reader](ansi/pkg.generated.mbti) | 每条输入流一个读取器，用 `styled_rows` 切片，用 `diff_styled` 更新 |
+| 自行绘制 | [cells](cells/pkg.generated.mbti) 和 `fit_paint` | 定义样式，复核宿主的实际格宽 |
+| 真实终端组件 | 源码中的 `examples/moonetui`、`integration/openseek` | 交给宿主复用组件或转换 Surface |
+| 浏览器、JS、TypeScript、CLI | 完整包的 `lib/index.mjs`、`lib/index.d.mts`、`moonreflow.mjs` | 选择普通或 ANSI 输入，维护各自的读者 |
 
-不同字体和终端对宽度可能有不同约定。控制字符会在显示文本里替换，读取原文仍会得到原始内容。字形定位有上下文不足和历史淘汰两种例外。详见 [API](docs/API.md)、[支持矩阵](docs/SUPPORT_MATRIX.md) 和 [局限](docs/LIMITATIONS.md)。
+从完整源码生成无运行依赖的 JS 工具和离线页面。以下 CLI 命令也可在离线包内去掉 `out/local/` 前缀运行。
 
-## 设计与证据
+```sh
+moon build bridge --target js --release --frozen
+node tools/bundle.mjs out/local
+python -B tools/colors.py out/local/ColorLogs.html
+node out/local/moonreflow.mjs --ansi --width 60 --height 4 --find 观测点 out/local/sample.ansi
+node out/local/moonreflow.mjs --ansi --json out/local/sample.ansi
+```
 
-- [架构及行高证明](docs/ARCHITECTURE.md) · [设计取舍](docs/DESIGN_DECISIONS.md) · [缺陷日志](docs/BUG_JOURNAL.md)
-- [如何验证](docs/VERIFICATION.md) · [基准数据](docs/BENCHMARK.md) · [AI 工作与复核](docs/AI_WORKFLOW.md)
-- [生态比较](docs/ECOSYSTEM.md) · [路线图](docs/ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
-- [演示与答辩](docs/DEMO.md) · [评审证据](docs/CONTEST.md) · [本轮复盘](FINAL_REVIEW.md) · [变更](CHANGELOG.md)
+## 使用边界和验证
 
-上述开发资料以完整源码包为准。许可证见 [Apache-2.0](LICENSE) 和 [来源说明](THIRD_PARTY_NOTICES.md)。
+等宽终端的显示策略因宿主而异。库处理软换行和部分 SGR 前景色与粗体，不解释光标移动、清屏或覆写命令。CR、LF、CRLF 是硬换行。位置采用从零开始的硬行号和 UTF-16 偏移。旧行被淘汰后可能失去锚点。原文可能含控制符，请绘制处理过的行。
+
+[API 约定](docs/API.md) · [架构与行高证明](docs/ARCHITECTURE.md) · [已知限制](docs/LIMITATIONS.md) · [变更](CHANGELOG.md) · [来源与许可](THIRD_PARTY_NOTICES.md)
+
+完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.3.0/`。两套宿主均属本地接入验证，尚无可核验的第三方采用或远程 CI 结果。

@@ -11,6 +11,9 @@ def invoke(args,cwd):
 
 def package():
     invoke(['moon','package','--frozen'],ROOT)
+    return package_path()
+
+def package_path():
     mod=(ROOT/'moon.mod').read_text('utf-8')
     version=re.search(r'version\s*=\s*"([^"]+)"',mod)[1]
     return ROOT/'_build/publish'/('3518936226-afk-moonreflow-'+version+'.zip')

@@ -1,5 +1,13 @@
 # 变更记录
 
+## 0.3.0 · 2026-12-19 本地候选版
+
+- 新增 `try_append_runs` 和 `ansi.Reader`，将 UTF-8 校验、SGR 解析、样式和保留上限纳入一次提交。`Decoder.copy` 保持分包状态。新增可检查范围的 `ansi.palette`。
+- 在总格数能证明新高度时更新滚动目录，允许一行的折行数量发生变化。分片建表复用长 ASCII 的算术寻址及已有投影，遇到不满足条件的行仍重排。
+- 新增 `revision` 和 `fit_paint`。提供可独立编译的 MoonetUI 组件示例，处理宿主格宽不同、主题变更和返回数组被修改。修复 OpenSeek 局部适配器的同类问题。
+- JS 与 TS 新增 `ansi: true`、`styledFrame`、`styledReader`、`restyle` 和调色板。原有 `frame` 与 `reader` 保留旧数据格式。CLI 增加 `--ansi`，阅读器可导入彩色日志。320 像素宽度下修复滑块和搜索栏布局。
+- 新增外部样式差分、真实应用输出逐帧回放、示例自动运行和面向 0.2.0 的同条件基准。未公开发布。
+
 ## 0.2.0 · 2026-12-19 本地候选版
 
 - 新增 `try_append(style~)`、`edit(style~)`、`restyle`、`styled_rows`、`diff_styled` 及可选的 `ansi` 流式 SGR 子包。普通调用保持默认样式。若把新增可选参数的函数当作固定签名值传递，可用显式匿名函数适配。
