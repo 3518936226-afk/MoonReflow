@@ -177,17 +177,35 @@ fn Store::append(self : Store, text : String, style : Int32) -> Unit {
 }
 
 ///|
+/// Cursor for the preflight pass. The view and its layout are untouched.
+priv struct Admission {
+  mut n : Int32
+  mut lines : Int32
+  mut cr : Bool
+}
+
+///|
+fn Store::admission(self : Store) -> Admission {
+  { n: self.tail.size, lines: self.last, cr: self.cr, }
+}
+
+///|
 fn Store::fits(self : Store, chunk : String, cap : Int32) -> Bool {
-  let mut n = self.tail.size
+  let n = self.tail.size
   if cap < n {
     return false
   }
-  // Most calls are decided in O(1). Subtraction keeps the preflight
-  // itself in range, even at the end of the coordinate space.
+  // Most single chunks need no scan or cursor allocation.
   if chunk.length() <= cap - n && chunk.length() <= 2147483646 - self.last {
     return true
   }
-  let mut lines = self.last
+  self.admission().accept(chunk, cap)
+}
+
+///|
+fn Admission::accept(self : Admission, chunk : String, cap : Int32) -> Bool {
+  let mut n = self.n
+  let mut lines = self.lines
   let mut cr = self.cr
   for i in 0..<chunk.length() {
     let u = chunk[i].to_int()
@@ -207,5 +225,8 @@ fn Store::fits(self : Store, chunk : String, cap : Int32) -> Bool {
     }
     cr = u == 13
   }
+  self.n = n
+  self.lines = lines
+  self.cr = cr
   true
 }

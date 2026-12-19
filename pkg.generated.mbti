@@ -57,6 +57,11 @@ pub struct Row {
   substituted : Bool
 }
 
+pub(all) struct Run {
+  text : String
+  style : Int32
+}
+
 #derive(Eq, @debug.Debug)
 pub struct Span {
   style : Int32
@@ -110,6 +115,7 @@ pub fn Viewport::source(Self, Int32) -> String?
 pub fn Viewport::styled_rows(Self) -> Array[StyledRow]
 pub fn Viewport::total_rows(Self) -> Int64?
 pub fn Viewport::try_append(Self, String, style? : Int32, max_line_units? : Int32) -> Bool
+pub fn Viewport::try_append_runs(Self, ArrayView[Run], max_line_units? : Int32) -> Bool
 pub fn Viewport::was_evicted(Self) -> Bool
 pub fn Viewport::work(Self) -> (Int64, Int64)
 

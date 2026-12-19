@@ -72,6 +72,53 @@ pub fn Viewport::try_append(
   }
   let old = self.first_line()
   self.store.append(text, style)
+  self.after_append(old)
+  true
+}
+
+///|
+/// A decoded source fragment and a host-owned style ID. Runs may split
+/// a grapheme or a CRLF pair. A grapheme keeps the first scalar's ID.
+pub(all) struct Run {
+  text : String
+  style : Int32
+}
+
+///|
+/// Apply all runs or none, even when early runs would evict old lines.
+/// Limits apply to decoded text, not the size of a transport envelope.
+pub fn Viewport::try_append_runs(
+  self : Viewport,
+  runs : ArrayView[Run],
+  max_line_units~ : Int32 = 2147483646,
+) -> Bool {
+  let cap = max_line_units.min(2147483646)
+  if self.store.tail.size > cap {
+    return false
+  }
+  if runs.length() == 1 {
+    return self.try_append(
+      runs[0].text,
+      style=runs[0].style,
+      max_line_units=cap,
+    )
+  }
+  let cursor = self.store.admission()
+  for run in runs {
+    if !cursor.accept(run.text, cap) {
+      return false
+    }
+  }
+  let old = self.first_line()
+  for run in runs {
+    self.store.append(run.text, run.style)
+  }
+  self.after_append(old)
+  true
+}
+
+///|
+fn Viewport::after_append(self : Viewport, old : Int32) -> Unit {
   let first = self.first_line()
   if self.directory is Some(d) && first > old && first >= d.next {
     self.directory = None
@@ -95,7 +142,6 @@ pub fn Viewport::try_append(
     self.focus = Some({ line: self.first_line(), offset: 0, at: 0, })
     self.evicted = true
   }
-  true
 }
 
 ///|
