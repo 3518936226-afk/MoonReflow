@@ -115,6 +115,31 @@ fn upper(code : Int32) -> Int32 {
 }
 
 ///|
+/// Re-encode a certified line's height for a new width when the proof
+/// determines the exact row count without inspecting clusters.
+/// Requires w >= 2 so 2-cell glyphs are never replaced by '?'.
+/// For W >= 1 and k = ceil(W / w), the row count is exactly k when
+/// W + (k - 1) <= k * w, equivalently (W - 1) % w + k <= w.
+fn reheight(code : Int32, w : Int32) -> Int32? {
+  if code > 0 || w < 2 {
+    return None
+  }
+  let cells = -code >> 11
+  if cells == 0 {
+    return Some(0)
+  }
+  let k = (cells - 1) / w + 1
+  if k > 2048 {
+    return None
+  }
+  if (cells - 1) % w + k <= w {
+    Some(-((cells << 11) | (k - 1)))
+  } else {
+    None
+  }
+}
+
+///|
 fn Directory::height(self : Directory, i : Int32) -> Int32 {
   saved_height(self.heights[i])
 }
@@ -123,6 +148,27 @@ fn Directory::height(self : Directory, i : Int32) -> Int32 {
 priv struct ValidWidths {
   mut lo : Int32
   mut hi : Int32
+  mut dirty : Bool
+}
+
+///|
+fn Directory::rebuild_limit(self : Directory, page : Int32) -> Unit {
+  let bounds = self.limits[page]
+  let first = page << 7
+  let end = first + (self.heights.length() - first).min(128)
+  let mut lo = 0
+  let mut hi = 1_048_576
+  for j in first..<end {
+    let code = self.heights[j]
+    lo = lo.max(lower(code))
+    hi = hi.min(upper(code))
+    if code > 0 {
+      break
+    }
+  }
+  bounds.lo = lo
+  bounds.hi = hi
+  bounds.dirty = false
 }
 
 ///|
@@ -136,27 +182,23 @@ fn Directory::set_limit(
   let lo = lower(value)
   let hi = upper(value)
   if page == self.limits.length() {
-    self.limits.push({ lo, hi, })
+    self.limits.push({ lo, hi, dirty: false, })
     return
   }
   let bounds = self.limits[page]
+  if bounds.dirty {
+    return
+  }
   if previous != -2147483648 &&
     (
       (bounds.lo == lower(previous) && lo < bounds.lo) ||
       (bounds.hi == upper(previous) && hi > bounds.hi)
     ) {
-    // Recompute the intersection only when replacing an endpoint.
-    let first = page << 7
-    bounds.lo = 0
-    bounds.hi = 1_048_576
-    for j in first..<(first + (self.heights.length() - first).min(128)) {
-      let code = self.heights[j]
-      bounds.lo = bounds.lo.max(lower(code))
-      bounds.hi = bounds.hi.min(upper(code))
-      if code > 0 {
-        break
-      }
-    }
+    // Defer recomputing the intersection until the page is scanned from
+    // its start, avoiding quadratic rescans during per-line updates.
+    bounds.lo = 1_048_577
+    bounds.hi = 0
+    bounds.dirty = true
   } else {
     bounds.lo = bounds.lo.max(lo)
     bounds.hi = bounds.hi.min(hi)
@@ -165,20 +207,33 @@ fn Directory::set_limit(
 
 ///|
 fn Directory::reuse(self : Directory, w : Int32, budget : Int32) -> Int32 {
-  if self.next >= self.known {
+  if self.next >= self.known || budget <= 0 {
     return 0
   }
   let i = self.slot(self.next)
-  let bounds = self.limits[i >> 7]
+  let page = i >> 7
+  let bounds = self.limits[page]
+  if bounds.dirty && (i & 127) == 0 {
+    self.rebuild_limit(page)
+  }
   if bounds.lo <= w && w <= bounds.hi {
     // Never skip across the page, ring seam, initialization frontier or
     // caller's budget, even when every retained line is known to fit.
     let available = (128 - (i & 127)).min(self.capacity - i)
     available.min(self.known - self.next).min(budget)
-  } else if lower(self.heights[i]) <= w && w <= upper(self.heights[i]) {
-    1
   } else {
-    0
+    let code = self.heights[i]
+    if lower(code) <= w && w <= upper(code) {
+      1
+    } else {
+      match reheight(code, w) {
+        Some(next) => {
+          self.put(self.next, next)
+          1
+        }
+        None => 0
+      }
+    }
   }
 }
 
@@ -189,7 +244,7 @@ fn Directory::invalidate(self : Directory, line : Int32) -> Unit {
   if line < self.known {
     let i = self.slot(line)
     self.heights[i] = self.height(i)
-    self.limits[i >> 7] = { lo: 1_048_577, hi: 0, }
+    self.limits[i >> 7] = { lo: 1_048_577, hi: 0, dirty: false, }
   }
 }
 

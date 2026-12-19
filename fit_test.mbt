@@ -14,14 +14,14 @@ test "a wider directory can skip entire validated pages without layout" {
 }
 
 ///|
-test "only too-wide lines, tabs and previous wraps need fresh layout" {
+test "a changed height needs no scan when only the tab remains uncertain" {
   let v = @moonreflow.Viewport(width=20, height=2, cache_lines=1)
   v.append("ab\n".repeat(192) + "abcdefghijk\na\tb\n" + "xyz\n".repeat(210))
   assert_true(v.measure(budget=500))
   let (units, builds) = v.work()
   v.resize(width=8, height=2)
   assert_true(v.measure(budget=500))
-  @debug.assert_eq(v.work(), (units + 14L, builds + 2L))
+  @debug.assert_eq(v.work(), (units + 3L, builds + 1L))
   @debug.assert_eq(v.total_rows(), Some(407L))
   v.resize(width=21, height=2)
   assert_true(v.measure(budget=500))
