@@ -2,4 +2,5 @@ ABC中-Z
 held updates=0
 中-Z
 rank=3, total=10
-ok 你a / b!
+CI 错# / 4:ok
+row0 cols=6, units=5

@@ -29,16 +29,40 @@ fn main {
   let rank = v.row_number(line=hit.line,offset=hit.start).unwrap()
   if !v.seek_row(rank) || v.rows()[0].text!="中-Z" { abort("seek") }
   println("rank=\{rank}, total=\{v.total_rows().unwrap()}")
-  let p = @ansi.Parser()
+  let r = @ansi.Reader()
   let log = @flow.Viewport(width=6, height=2)
-  for chunk in ["ok \u{1b}[3","1m你a","b\u{1b}[0m!"] {
-    for f in p.feed(chunk) {
-      if !log.try_append(f.text,style=f.style.id()) { abort("limit") }
+  for chunk in [b"CI \x1b[3", b"1m\xe9\x94"] {
+    if r.push_to(log, chunk, max_line_units=16) is Err(_) {
+      abort("CI prefix rejected")
     }
   }
-  if !p.finish().is_empty() { abort("truncated escape") }
+  let pos = r.position()
+  let rev = log.revision()
+  let snap = log.styled_rows()
+  let tail = b"\x99#4\x1b[0m:ok"
+  guard r.push_to(log, tail, max_line_units=6) is Err(@stream.Rejected(_)) else {
+    abort("expected max_line_units rejection")
+  }
+  if r.position() != pos || log.revision() != rev || log.styled_rows() != snap {
+    abort("rejection mutated state")
+  }
+  if r.push_to(log, tail, max_line_units=16) is Err(_) { abort("retry failed") }
+  if r.finish_to(log, max_line_units=16) is Err(_) { abort("incomplete log") }
+  if r.position() <= pos { abort("reader did not advance") }
   let painted = log.styled_rows()
-  if painted[0].spans[1].style != 2 || painted[1].spans[0].style != 2 ||
-    painted[1].spans[1].style != 0 { abort("wrong colors across wrap") }
-  println(painted[0].row.text+" / "+painted[1].row.text)
+  if painted.length() != 2 || painted[0].row.text != "CI 错#" ||
+    painted[1].row.text != "4:ok" {
+    abort("wrong wrapped text")
+  }
+  guard @ansi.palette(fg=1) is Some(red) else { abort("missing red") }
+  let plain = @ansi.default_style()
+  if painted[0].spans.length() != 2 || painted[1].spans.length() != 2 ||
+    @ansi.style_of(painted[0].spans[0].style) != Some(plain) ||
+    @ansi.style_of(painted[0].spans[1].style) != Some(red) ||
+    @ansi.style_of(painted[1].spans[0].style) != Some(red) ||
+    @ansi.style_of(painted[1].spans[1].style) != Some(plain) {
+    abort("wrong colors across wrap")
+  }
+  println(painted[0].row.text + " / " + painted[1].row.text)
+  println("row0 cols=\{painted[0].row.columns}, units=\{painted[0].row.end - painted[0].row.start}")
 }

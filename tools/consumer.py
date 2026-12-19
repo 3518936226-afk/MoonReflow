@@ -23,8 +23,11 @@ def unpack(zipfile_path,lib):
             raise ValueError('moon package produced an empty archive. Check parent .gitignore rules. '
                              'Unpack in a standalone folder outside ignored directories, then retry.')
         required={'moon.pkg','moon.mod','rank.mbt','layout.mbt','cells/properties.mbt',
-                  'cells/moon.pkg','stream/moon.pkg','ansi/moon.pkg','ansi/parser.mbt','styles.mbt','LICENSE','LICENSE-UNICODE','README.md'}
+                  'cells/moon.pkg','stream/moon.pkg','ansi/moon.pkg','ansi/parser.mbt','styles.mbt','ansi/reader.mbt','paint_host.mbt',
+                  'LICENSE','LICENSE-UNICODE','NOTICE-MOONBIT','README.md','docs/API.md','docs/LIMITATIONS.md'}
         if not required<=names:raise AssertionError(required-names)
+        excluded={'FINAL_REVIEW.md','docs/CONTEST.md','docs/AI_WORKFLOW.md'}
+        if excluded & names:raise AssertionError('Internal review documents in consumer package')
         if len(names)!=len(z.namelist()):raise ValueError('duplicate zip member')
         for name in names:
             if not (lib/name).resolve().is_relative_to(lib):raise ValueError(name)

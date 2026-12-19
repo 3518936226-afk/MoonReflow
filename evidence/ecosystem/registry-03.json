@@ -1,0 +1,134 @@
+{
+  "commit": "b303432a88aae87433e03fcb8309f7daa28d07f7",
+  "available": 4449,
+  "pattern": "reflow|virtual(?:ized)?.?scroll|word.?wrap|soft.?wrap|scroll.?anchor|incremental.{0,25}(?:layout|wrap|transcript)|terminal.*(?:wrap|scroll|transcript|layout)|增量排版|阅读位置",
+  "matches": [
+    {
+      "name": "Frank-III/onebit-tui",
+      "version": "0.1.3",
+      "repository": "https://github.com/Frank-III/opentui",
+      "keyword": true,
+      "neighbor": false,
+      "uses": []
+    },
+    {
+      "name": "LMK-ai-nb/seqdraw",
+      "version": "0.1.0",
+      "repository": "https://github.com/LMK-ai-nb/SeqDraw",
+      "keyword": true,
+      "neighbor": false,
+      "uses": []
+    },
+    {
+      "name": "Milky2018/moon_cosmic",
+      "version": "0.3.10",
+      "repository": "https://github.com/moonbit-community/moon_cosmic",
+      "keyword": false,
+      "neighbor": true,
+      "uses": [
+        "KKKIIO/selene",
+        "KKKIIO/selene_raylib",
+        "KKKIIO/selene_webgpu",
+        "Milky2018/mgstudio",
+        "Milky2018/selene_webgpu",
+        "wzzc-dev/moui_text_providers"
+      ]
+    },
+    {
+      "name": "mizchi/tui",
+      "version": "0.10.3",
+      "repository": "https://github.com/mizchi/tui.mbt",
+      "keyword": false,
+      "neighbor": true,
+      "uses": [
+        "mizchi/astra",
+        "mizchi/markdown",
+        "mizchi/moomaid",
+        "mizchi/tornado",
+        "mizchi/vivebox",
+        "paveg/molt"
+      ]
+    },
+    {
+      "name": "mizchi/vivebox",
+      "version": "0.1.2",
+      "repository": "https://github.com/mizchi/vivebox",
+      "keyword": false,
+      "neighbor": true,
+      "uses": []
+    },
+    {
+      "name": "moonbit-community/displaytext",
+      "version": "0.1.7",
+      "repository": "https://github.com/moonbit-community/displaytext",
+      "keyword": false,
+      "neighbor": true,
+      "uses": [
+        "moonbit-community/tui",
+        "moonbitlang/openseek_tui",
+        "openlepus/moonsh"
+      ]
+    },
+    {
+      "name": "moonbit-community/tui",
+      "version": "0.1.0",
+      "repository": "https://github.com/moonbit-community/tonyfettes-tui",
+      "keyword": false,
+      "neighbor": true,
+      "uses": []
+    },
+    {
+      "name": "moonbit-community/unicode-segmentation",
+      "version": "0.9.0",
+      "repository": "https://github.com/moonbit-community/tonyfettes-unicode",
+      "keyword": false,
+      "neighbor": true,
+      "uses": [
+        "moonbit-community/displaytext",
+        "xlz-star/editing",
+        "xlz-star/gpui-mbt",
+        "xlz-star/moonbow"
+      ]
+    },
+    {
+      "name": "moonbit-community/unicodewidth",
+      "version": "0.2.1",
+      "repository": "https://github.com/moonbit-community/unicodewidth.mbt",
+      "keyword": false,
+      "neighbor": true,
+      "uses": [
+        "ShiChengxu/moonlayout",
+        "chensuiyi/clitable",
+        "cli/core",
+        "hnlyxiaobing/MBOpenClacky",
+        "moonbit-community/displaytext"
+      ]
+    },
+    {
+      "name": "moonbitlang/openseek_tui",
+      "version": "0.8.2",
+      "repository": "https://github.com/moonbitlang/openseek",
+      "keyword": false,
+      "neighbor": true,
+      "uses": []
+    },
+    {
+      "name": "moonbitstack/moonetui",
+      "version": "0.6.1",
+      "repository": "https://github.com/moonbitstack/moonetui",
+      "keyword": true,
+      "neighbor": true,
+      "uses": []
+    },
+    {
+      "name": "wzzc-dev/moui_terminal",
+      "version": "0.11.2",
+      "repository": "https://github.com/wzzc-dev/MoUI.git",
+      "keyword": true,
+      "neighbor": true,
+      "uses": [
+        "wzzc-dev/moui_tui_renderer"
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import argparse,json,re,subprocess
 from collections import defaultdict
 from pathlib import Path
 
-REVISION='aa796accbbf493f11b78df9c8e65e833180933a2'
+REVISION='b303432a88aae87433e03fcb8309f7daa28d07f7'
 TERMS=r'reflow|virtual(?:ized)?.?scroll|word.?wrap|soft.?wrap|scroll.?anchor|incremental.{0,25}(?:layout|wrap|transcript)|terminal.*(?:wrap|scroll|transcript|layout)|增量排版|阅读位置'
 NEIGHBORS=set("""moonbit-community/displaytext moonbit-community/unicodewidth
 moonbit-community/unicode-segmentation moonbitlang/openseek_tui mizchi/tui

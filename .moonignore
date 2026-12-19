@@ -13,3 +13,15 @@ demo/
 ci/
 .github/
 .git/
+FINAL_REVIEW.md
+CONTRIBUTING.md
+docs/AI_WORKFLOW.md
+docs/BENCHMARK.md
+docs/BUG_JOURNAL.md
+docs/CONTEST.md
+docs/DEMO.md
+docs/DESIGN_DECISIONS.md
+docs/ECOSYSTEM.md
+docs/ROADMAP.md
+docs/SUPPORT_MATRIX.md
+docs/VERIFICATION.md
