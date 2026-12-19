@@ -1,4 +1,4 @@
-"""Run pure MoonBit black-box tests on Windows without the MSVC-only async runtime.
+"""Run pure MoonBit black-box and white-box tests on Windows without the MSVC-only async runtime.
 
 Only the moonc gen-test-info / build-package / link-core and moon generate-test-driver steps are
 taken from the official dry-run plan. Never invoke a shell on compiler output.
@@ -38,7 +38,7 @@ def native(root=ROOT, package=None, out=None):
         args=shlex.split(line)
         if len(args)<3:continue
         stage=args[1]
-        if any('internal_test' in a or 'whitebox_test' in a for a in args):continue
+        if any('internal_test' in a for a in args):continue
         if stage=='generate-test-driver':
             program=moon; key='--output-driver'
         elif stage in ['gen-test-info','build-package','link-core']:
@@ -61,7 +61,8 @@ def native(root=ROOT, package=None, out=None):
             '-DMOONBIT_ALLOCATOR=MOONBIT_ALLOCATOR_SYSTEM','-I'+str(sdk/'include'),
             c,*(runtime/f for f in ['runtime.c','env.c','utf.c','backtrace.c']),'-lm','-lshell32','-o',exe)
         if package:continue
-        tests=json.loads((c.parent/'__blackbox_test_info.json').read_bytes())['tests']
+        kind='whitebox' if c.stem.endswith('.whitebox_test') else 'blackbox'
+        tests=json.loads((c.parent/f'__{kind}_test_info.json').read_bytes())['tests']
         selectors='/'.join(f'{f}:0-{len(items)}' for f,items in tests.items() if items)
         wanted={(f,t['index']) for f,items in tests.items() for t in items}
         if not wanted: continue
