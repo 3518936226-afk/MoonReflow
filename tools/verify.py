@@ -55,7 +55,7 @@ def run(a):
     def tests(target):
         log=stage('test-'+target,'moon','test','--target',target,'--frozen','-d')
         m=re.search(r'Total tests: (\d+), passed: (\d+), failed: (\d+)',log)
-        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<133:raise ValueError(log[-500:])
+        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<140:raise ValueError(log[-500:])
         report['tests'][target]=int(m[1])
     try:
         version=stage('version','moon','version','--all')
@@ -132,6 +132,9 @@ def run(a):
             if not re.search(r'Total tests: 18, passed: 18, failed: 0',raw):
                 raise ValueError('Review OpenSeek test count')
             report['openseek']={'passed':18,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
+            if a.moonetui:
+                py('host-rejection','tools/host_rejection.py',out)
+                report['hostRejection']=read(out/'host-rejection.json')
             py('styled-oracle','tools/style_oracle.py','--kit',kit/'lib/index.mjs',
                '--cases',1000,'--steps',105,'--seed',20261219,'--out',out/'styled.json',timeout=1200)
             styled=read(out/'styled.json')
@@ -168,6 +171,10 @@ def run(a):
             if read(out/'bench-interactive/summary.json')['hashes']['current']!=report['assets']['lib/index.mjs']['sha256']:
                 raise ValueError('Benchmarked JS bundle differs from release')
             py('bench-host','bench/host.py','--out',out/'host.json','--repeats',3 if a.bench else 1,timeout=1200)
+            py('bench-paint-host','bench/paint_host.py','--out',out/'paint-host.json',
+               *([] if a.bench else ['--quick']),timeout=900)
+            if read(out/'paint-host.json')['packages']['0.3.1']!=report['consumer']['moduleSHA256']:
+                raise ValueError('Host benchmark package differs from consumer')
         if a.viewer:
             py('palette','tools/colors.py',kit/'ColorLogs.html','--check',out/'palette/report.json')
             report['palette']=read(out/'palette/report.json')
@@ -179,6 +186,8 @@ def run(a):
             name='browser-'+engine
             py(name,'tools/viewer.py',kit/'MoonReflow.html','--out',out/name,'--stress','--engine',engine)
             report.setdefault('otherBrowsers',{})[engine]=read(out/name/'report.json')
+        py('release-labels','tools/release_labels.py',kit,
+           *(['--colors'] if a.viewer else []),*(['--replay'] if a.moonetui else []))
         if module_hash()!=report['module_sha256']:raise ValueError('Sources changed during verification')
         report['status']='PASS'
     except BaseException:

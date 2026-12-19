@@ -31,7 +31,7 @@ python -B tools/moonetui.py --out work/terminal
 python -B tools/replay.py work/terminal out/TerminalReplay.html</pre>
 <p id="hash"></p>
 </details>
-<footer><span>MoonReflow 0.3.0</span><details><summary>xterm.js 使用许可</summary><pre><!--license--></pre></details></footer>
+<footer><span>MoonReflow <!--version--></span><details><summary>xterm.js 使用许可</summary><pre><!--license--></pre></details></footer>
 <noscript>启用 JavaScript 以便在本机重新解析终端记录。</noscript>
 </main>
 <script type="module">/*runtime*/</script></body></html>

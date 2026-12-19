@@ -3,18 +3,19 @@ import argparse,json,os,subprocess,sys,tempfile
 from pathlib import Path
 from viewer import ROOT,start,visit,expect,sync_playwright
 import imageio_ffmpeg
+from release_labels import stamp, version
 
-OVERLAY="""() => {
+OVERLAY=stamp("""() => {
   const bar=document.createElement('div');
   bar.id='studioCaption'
   bar.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:9999;height:84px;pointer-events:none;color:white;background:#101e40;display:flex;gap:28px;justify-content:center;align-items:center;font:600 23px "Microsoft YaHei",sans-serif'
-  bar.innerHTML='<div style="display:flex;gap:32px;align-items:center;width:1236px"><b style="font:600 18px Consolas;color:#b8caff;letter-spacing:1px"></b><i style="height:23px;border-right:1px solid #788dbe"></i><span></span><small style="margin-left:auto;font:15px Consolas;color:#b8caff">MoonReflow  /  0.3.0</small></div>'
+  bar.innerHTML='<div style="display:flex;gap:32px;align-items:center;width:1236px"><b style="font:600 18px Consolas;color:#b8caff;letter-spacing:1px"></b><i style="height:23px;border-right:1px solid #788dbe"></i><span></span><small style="margin-left:auto;font:15px Consolas;color:#b8caff">MoonReflow  /  <!--version--></small></div>'
   document.body.appendChild(bar)
   const mark=document.createElement('div')
   mark.id='studioTarget'
   mark.style.cssText='position:fixed;z-index:9998;pointer-events:none;border:3px solid #ff943d;box-shadow:0 0 0 2px white,0 0 0 6px #ff963b24;border-radius:10px;display:none'
   document.body.appendChild(mark)
-}"""
+}""")
 LABEL="""([index,label,area]) => {
   document.querySelector('#studioCaption b').textContent='0'+index+' / 0'+window.chapterCount
   document.querySelector('#studioCaption span').textContent=label
@@ -32,6 +33,7 @@ def record(file,out):
     with sync_playwright() as p:
         b=start(p)
         t=visit(b,file,errors,requests,1728,972)
+        expect(t.locator('.brand span')).to_have_text(version())
         replay=file.with_name('TerminalReplay.html')
         chapter_count=6 if replay.is_file() else 5
         t.evaluate('(n)=>window.chapterCount=n',chapter_count)
@@ -117,6 +119,7 @@ def record(file,out):
             t.goto(replay.as_uri())
             expect(el('status')).to_have_text('已核对 13 帧',timeout=12000)
             t.evaluate('(n)=>window.chapterCount=n',chapter_count)
+            expect(t.locator('footer > span').first).to_have_text('MoonReflow '+version())
             t.evaluate(OVERLAY)
             el('before').click()
             take(6,'同一行文字，交给 MoonetUI 的两个组件，各写入一次。',3.3,'#before')

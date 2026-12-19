@@ -55,6 +55,7 @@ test('self description and a real file input',()=>{
   assert.match(run(['--help']).stdout,/--find/);
   const version=readFileSync(new URL('../moon.mod',import.meta.url),'utf8').match(/^version\s*=\s*"([^"]+)"/m)[1];
   assert.equal(run(['--version']).stdout.trim(),version);
+  assert.ok(run(['--help']).stdout.startsWith('MoonReflow '+version+' ·'));
 });
 
 test('ANSI output uses decoded coordinates, no terminal controls and explicit spans',()=>{

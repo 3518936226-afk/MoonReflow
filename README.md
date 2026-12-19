@@ -4,7 +4,7 @@
 
 MoonReflow 是给终端应用、日志阅读器和对话界面用的 MoonBit 库。把阅读位置固定到源行和字素，继续接收新内容，改宽后仍能找到同一个字。读完历史再回到最新一行。宿主拥有文本区域和绘制时机。
 
-**0.3.0 本地候选版** · Apache-2.0 · 核心无第三方运行依赖 · 尚未发布到 Mooncakes
+**0.3.1 本地候选版** · Apache-2.0 · 核心无第三方运行依赖 · 尚未发布到 Mooncakes
 
 ## 一分钟体验
 
@@ -25,7 +25,7 @@ python -B tools/consumer.py --out work/first-consumer
 
 第二条命令先打包，再在独立的 `moon.work` 编译 `examples/consumer`。示例把“错”的三个字节拆成两包，检查超限退回后能原包重试。三个后端都应打印 `CI 错# / 4:ok`。再次运行请换一个空目录，或省略 `--out`。
 
-**只有库 ZIP 时**，在同一目录下将库解压成 `lib/`，把自己的模块放在 `reader/`。新建 `moon.work` 写入 `members = ["./lib", "./reader"]`。在调用方 `moon.mod` 的 `import` 中加入 `"3518936226-afk/moonreflow@0.3.0"`，在 `moon.pkg` 的 `import` 中加入 `"3518936226-afk/moonreflow" @flow`。在 `reader/` 下运行 `moon run . --target wasm-gc --frozen`。
+**只有库 ZIP 时**，在同一目录下将库解压成 `lib/`，把自己的模块放在 `reader/`。新建 `moon.work` 写入 `members = ["./lib", "./reader"]`。在调用方 `moon.mod` 的 `import` 中加入 `"3518936226-afk/moonreflow@0.3.1"`，在 `moon.pkg` 的 `import` 中加入 `"3518936226-afk/moonreflow" @flow`。在 `reader/` 下运行 `moon run . --target wasm-gc --frozen`。
 
 ```moonbit
 fn main {
@@ -48,7 +48,7 @@ fn main {
 | 浏览历史、搜字、恢复阅读位置 | [Viewport](pkg.generated.mbti) | 指定列宽、可见行数、保留上限和锚点 |
 | 接收任意分包的 UTF-8 | [Decoder](stream/pkg.generated.mbti) | 处理拒收，在文件结尾检查截断 |
 | 接收带色日志 | [Reader](ansi/pkg.generated.mbti) | 每条输入流一个读取器，用 `styled_rows` 切片，用 `diff_styled` 更新 |
-| 自行绘制 | [cells](cells/pkg.generated.mbti) 和 `fit_paint` | 定义样式，复核宿主的实际格宽 |
+| 自行绘制 | [cells](cells/pkg.generated.mbti) 和 `fit_paint` | 用宿主实际测宽，冲突时限次修复 |
 | 真实终端组件 | 源码中的 `examples/moonetui`、`integration/openseek` | 交给宿主复用组件或转换 Surface |
 | 浏览器、JS、TypeScript、CLI | 完整包的 `lib/index.mjs`、`lib/index.d.mts`、`moonreflow.mjs` | 选择普通或 ANSI 输入，维护各自的读者 |
 
@@ -68,4 +68,4 @@ node out/local/moonreflow.mjs --ansi --json out/local/sample.ansi
 
 [API 约定](docs/API.md) · [架构与行高证明](docs/ARCHITECTURE.md) · [已知限制](docs/LIMITATIONS.md) · [变更](CHANGELOG.md) · [来源与许可](THIRD_PARTY_NOTICES.md)
 
-完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.3.0/`。两套宿主均属本地接入验证，尚无可核验的第三方采用或远程 CI 结果。
+完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.3.1/`。两套宿主均属本地接入验证，尚无可核验的第三方采用或远程 CI 结果。

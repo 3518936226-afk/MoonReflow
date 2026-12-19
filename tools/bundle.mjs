@@ -5,6 +5,9 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8').replaceAll('\r\n','\n');
+const versions=[...read('moon.mod').matchAll(/^version\s*=\s*"(\d+\.\d+\.\d+)"/gm)];
+if(versions.length!==1)throw Error('Expected one release version in moon.mod');
+const version=versions[0][1];
 const dest=resolve(process.argv[2]??'out/local');
 const write=(name,value)=>{
   const file=resolve(dest,name);
@@ -25,7 +28,7 @@ const source=read('js/index.mjs');
 const adapter=source.replace(/import \* as engine from [^\n]+/,'');
 if(source===adapter || /(^|\n)import /.test(adapter))throw Error('Unexpected JS adapter imports');
 const notices=['LICENSE','LICENSE-UNICODE','NOTICE-MOONBIT'].map(f=>f+'\n\n'+read(f)).join('\n\n');
-const license='/*! MoonReflow 0.3.0\n'+notices.replaceAll('*/','* /')+'\n*/\n';
+const license='/*! MoonReflow '+version+'\n'+notices.replaceAll('*/','* /')+'\n*/\n';
 const api=core+adapter;
 write('lib/index.mjs',license+api);
 write('lib/index.d.mts',read('js/index.d.mts'));
@@ -36,6 +39,7 @@ let html=read('demo/index.html');
 const code=api.replace(/^export /gm,'')+'\n'+read('demo/app.mjs').replace(/^import [^\n]+/m,'');
 if(/(^|\n)import /.test(code))throw Error('A module would escape the bundle');
 for(const [token,value] of Object.entries({
+  '<!--version-->':version,
   '/*styles*/':read('demo/style.css'),
   '/*runtime*/':code.replace(/<\/script/gi,'<\\/script'),
   '<!--licenses-->':notices.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')

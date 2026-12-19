@@ -7,3 +7,4 @@
 - 演示中的月面观测文字为项目自建模拟数据。演示不包含用户文件或第三方实际对话。
 - 可选组件使用 [MoonetUI](https://mooncakes.io/docs/moonbitstack/moonetui@0.6.1)。依赖的 26 个 Mooncakes 文件及 [xterm.js](https://github.com/xtermjs/xterm.js) 的 `@xterm/headless` 用于本地构建与验证。版本、许可和摘要见完整源码中的 `integration/moonetui/lock.json`。脚本显式请求 `--fetch` 时才下载，核心库包和主阅读器不包含这些依赖。可选的 `TerminalReplay.html` 内嵌 xterm.js 6.0.0 及 MIT 许可，见完整源码中的 `integration/moonetui/LICENSE-XTERM`。页面加载本地生成的终端输出记录。
 - `sample.ansi` 是本项目编写的模拟日志。开发用的 QEMU、Linux、GCC 和浏览器测试引擎未随任何包分发。
+- `bench/baseline/paint-030.zip` 是本项目 0.3.0 的本地库包，仅用于重跑测宽对照。内含本项目及上述数据的许可文件。完整包摘要由 `bench/paint_host.py` 检查。

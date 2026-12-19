@@ -1,0 +1,39 @@
+///|
+/// Narrow mock renderer: ASCII and the middle dot each occupy one cell.
+/// MoonReflow in ambiguous-wide mode assigns two to the middle dot.
+fn sample(name : String, repeats : Int, inner : Int, columns : Int, text : String, expected : String) -> Unit {
+  let v = @flow.Viewport(width=columns, height=1, ambiguous_wide=true)
+  let fallback = "?".repeat(columns)
+  for step in 0..<(repeats + 2) {
+    let mut calls = 0
+    let mut shown = ""
+    let mut replaced = false
+    let start = @bench.monotonic_clock_start()
+    for _ in 0..<inner {
+      let fit = v.fit_paint(text, columns~, render=s => {
+        calls += 1
+        (s, s.length())
+      }).unwrap()
+      shown = fit.value
+      replaced = fit.substituted
+    }
+    let us = @bench.monotonic_clock_end(start) / inner.to_double()
+    let local_ok = shown == expected
+    if shown.length() != columns || (!local_ok && shown != fallback) ||
+       replaced != (text != expected) || calls % inner != 0 {
+      abort("invalid paint")
+    }
+    println("paint \{name} \{step} \{inner} \{columns} \{calls / inner} \{local_ok} \{us}")
+  }
+}
+
+///|
+fn main {
+  let width = @WIDTH@
+  let reps = @REPS@
+  let edge = "x".repeat(width / 2 - 1)
+  sample("agree", reps, 256, width, edge + "xx" + edge, "x".repeat(width))
+  sample("small", reps, 256, 6, "abc·z", "abc??z")
+  sample("sparse", reps, 1, width, edge + "·" + edge, edge + "??" + edge)
+  sample("dense", reps, 1, 4095, "A·".repeat(1365), "A??".repeat(1365))
+}

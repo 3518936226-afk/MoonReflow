@@ -1,6 +1,7 @@
 """Make a self-contained viewer only from a verified MoonetUI run."""
 from pathlib import Path
 import argparse, base64, hashlib, html, json
+from release_labels import stamp
 ROOT=Path(__file__).resolve().parents[1]
 REF=ROOT/'integration/moonetui'
 TEMPLATE=ROOT/'examples/replay'
@@ -30,7 +31,7 @@ def make(run, out):
     def read(name):return (TEMPLATE/name).read_text('utf-8')
     code=read('replay.mjs').replace('__TRACE__',encode(trace)).replace('__SHA__',sha(trace))
     code=code.replace('__XTERM__','data:text/javascript;base64,'+encode(lib))
-    page=read('index.html.in').replace('/*styles*/',read('layout.css'))
+    page=stamp(read('index.html.in')).replace('/*styles*/',read('layout.css'))
     page=page.replace('<!--license-->',html.escape(license_text.decode('utf8'))).replace('/*runtime*/',code)
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(page,'utf8',newline='\n')

@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse,re,shutil,subprocess,tempfile,hashlib,json
 from consumer import assemble,ROOT,package
+from release_labels import stamp
 def build(out,archive):
     src=ROOT/'examples/color'
     work=Path(tempfile.mkdtemp(dir=ROOT/'work',prefix='colors-'))
@@ -16,7 +17,7 @@ def build(out,archive):
     if not end:raise ValueError(js[-400:])
     license='\n'.join((ROOT/p).read_text('utf8') for p in ['LICENSE','LICENSE-UNICODE','NOTICE-MOONBIT'])
     code='/*! '+license.replace('*/','* /')+' */\nconst engine=(()=>{\n'+js[:end.start()]+'\nreturn {preview:'+end[1]+'};})();'
-    html=(src/'index.html.in').read_text('utf8')
+    html=stamp((src/'index.html.in').read_text('utf8'))
     assert html.count('/*CUSTOM_ENGINE*/')==1
     html=html.replace('/*CUSTOM_ENGINE*/',code.replace('</script','<\\/script'))
     out.parent.mkdir(exist_ok=True,parents=True)
