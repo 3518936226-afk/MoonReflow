@@ -19,6 +19,16 @@ fn plain_spans(view : @flow.Viewport, row : @flow.Row, style : @style.Style) -> 
 }
 
 ///|
+/// Surface supplies the lower bound of 1. Match Viewport's upper bound.
+fn surface(
+  width : Int,
+  rows : Array[@surface.Line],
+  cursor : @surface.Cursor,
+) -> @surface.Surface {
+  @surface.Surface(width=width.min(1_048_576), rows~, cursor~)
+}
+
+///|
 /// Render a reflow viewport through OpenSeek's own styled Surface.
 /// Callers can style individual source lines, independent of soft breaks.
 pub fn render(
@@ -32,7 +42,7 @@ pub fn render(
   let rows = view.rows().map(r => {
     @surface.Line(plain_spans(view,r,style_for(r.line)))
   })
-  @surface.Surface(width~, rows~, cursor~)
+  surface(width, rows, cursor)
 }
 
 ///|
@@ -44,5 +54,5 @@ fn reveal(
   cursor : @surface.Cursor,
 ) -> @surface.Surface {
   let rows = lines.map(spans => @surface.Line(spans.copy()))
-  @surface.Surface(width~,rows~,cursor~)
+  surface(width, rows, cursor)
 }

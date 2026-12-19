@@ -41,3 +41,21 @@ test "shared input domain against OpenSeek Doc::layout at 41 widths" {
   }
   assert_eq(count,697)
 }
+
+///|
+test "surface width matches viewport clamp across all render entry points" {
+  let v = @flow.Viewport(width=4, height=1)
+  v.append("ab")
+  let plain = @reflow.Renderer()
+  let rich = @reflow.RichRenderer()
+  let cases = [(1_048_577, 1_048_576, 1_048_575), (4, 2, 2), (0, 2, 0)]
+  for (width, col, expected) in cases {
+    let cursor = @surface.Cursor(row=0, col~)
+    let a = @reflow.render(v, width~, height=1, cursor~)
+    let b = plain.frame(v, width~, height=1, cursor~)
+    let c = rich.frame(v, width~, height=1, cursor~, palette=_ => @style.default)
+    assert_eq(a.cursor().col(), expected)
+    assert_eq(b.cursor().col(), expected)
+    assert_eq(c.cursor().col(), expected)
+  }
+}
