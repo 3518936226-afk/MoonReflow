@@ -69,6 +69,9 @@ export class Transcript {
   scroll(delta: number): void;
   edit(line: number, start: number, end: number, insert: string): boolean;
   measure(budget?: number): boolean;
+  /** UTF-16 scan budget including the live line. One unit may admit a pair. */
+  measureSlice(budget?: number): boolean;
+  readonly measuredLines: number;
   rank(line: number, offset?: number): number | null;
   seek(position: number): boolean;
 }

@@ -79,6 +79,7 @@ pub fn Viewport::resize(
   let p = policy(width, self.policy.tab, self.policy.wide)
   if self.policy.width != p.width && self.directory is Some(d) {
     d.next = -1
+    d.pending = None
   }
   self.policy = p
   self.height = height.clamp(min=1, max=1_048_576)
@@ -196,7 +197,7 @@ pub fn Viewport::scroll(self : Viewport, delta : Int32) -> Unit {
   if delta == 0 || (self.is_following() && delta > 0) {
     return
   }
-  if self.directory is Some(d) && d.next == self.last_line() {
+  if self.directory is Some(d) && d.ready(self.last_line()) {
     self.scroll_indexed(d, delta)
     return
   }

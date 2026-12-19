@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {strict as assert} from 'node:assert';
 import {fileURLToPath} from 'node:url';
@@ -52,5 +53,6 @@ test('self description and a real file input',()=>{
   assert.equal(p.status,0,p.stderr);
   assert.equal(JSON.parse(p.stdout).rows.length,5);
   assert.match(run(['--help']).stdout,/--find/);
-  assert.match(run(['--version']).stdout,/0\.1\.0/);
+  const version=readFileSync(new URL('../moon.mod',import.meta.url),'utf8').match(/^version\s*=\s*"([^"]+)"/m)[1];
+  assert.equal(run(['--version']).stdout.trim(),version);
 });

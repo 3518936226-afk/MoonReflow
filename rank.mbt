@@ -9,6 +9,8 @@ priv struct Directory {
   // -1 means a width change invalidated even the empty prefix.
   mut next : Int32
   mut known : Int32
+  mut pending : Slot?
+  mut slicing : Bool
   limits : Array[ValidWidths]
   heights : Array[Int32]
   tree : Array[Int64]
@@ -21,6 +23,8 @@ fn Directory::new(first : Int32, cap : Int32) -> Directory {
     capacity: cap,
     next: first,
     known: first,
+    pending: None,
+    slicing: false,
     limits: [],
     heights: [],
     tree: [],
@@ -284,12 +288,7 @@ fn Directory::select(self : Directory, first : Int32, target : Int64) -> Cursor 
 }
 
 ///|
-/// Prepare exact scroll coordinates for at most `budget` more committed
-/// lines. Completion is explicit. New committed lines require another call,
-/// a tail-only append does not. A width change requires fresh validation.
-/// A certificate can skip unchanged heights without segmentation.
-/// The budget counts hard lines, not time or the number of characters.
-pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
+fn Viewport::prepare_directory(self : Viewport) -> Directory {
   let directory = match self.directory {
     Some(d) => d
     None => {
@@ -301,6 +300,20 @@ pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
   if directory.next < 0 {
     directory.next = self.first_line()
   }
+  directory
+}
+
+///|
+/// Prepare exact scroll coordinates for at most `budget` more committed
+/// lines. Completion is explicit. New committed lines require another call,
+/// a tail-only append does not. A width change requires fresh validation.
+/// A certificate can skip unchanged heights without segmentation.
+/// The budget counts hard lines, not time or the number of characters.
+pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
+  let directory = self.prepare_directory()
+  // Calling the legacy hard-line API restores its eager live-tail behavior.
+  directory.pending = None
+  directory.slicing = false
   let mut n = budget
   while n > 0 && directory.next < self.last_line() {
     let line = directory.next
@@ -321,7 +334,7 @@ pub fn Viewport::measure(self : Viewport, budget~ : Int32) -> Bool {
 /// Exact number of visible and offscreen physical rows when ready.
 /// Returns None instead of an estimate or an implicit full reflow.
 pub fn Viewport::total_rows(self : Viewport) -> Int64? {
-  guard self.directory is Some(d) && d.next == self.last_line() else {
+  guard self.directory is Some(d) && d.ready(self.last_line()) else {
     return None
   }
   let prefix = d.before(self.first_line(), self.last_line())
@@ -339,6 +352,7 @@ pub fn Viewport::row_number(
   guard self.directory is Some(d) &&
     line >= self.first_line() &&
     line <= d.next &&
+    (!d.slicing || line < d.next) &&
     offset >= 0 &&
     offset <= self.store.length(line) else {
     return None
@@ -351,7 +365,7 @@ pub fn Viewport::row_number(
 /// Put a physical row at the top. Requires a ready index, and does not
 /// change state on an invalid request. Explicit seeking enters pinned mode.
 pub fn Viewport::seek_row(self : Viewport, row : Int64) -> Bool {
-  guard self.directory is Some(d) && d.next == self.last_line() && row >= 0L else {
+  guard self.directory is Some(d) && d.ready(self.last_line()) && row >= 0L else {
     return false
   }
   let prefix = d.before(self.first_line(), self.last_line())

@@ -113,6 +113,8 @@ export class Transcript {
     return engine.edit(this.#v,line,start,end,insert);
   }
   measure(budget=256) { return engine.measure(this.#v,integer(budget,'budget')); }
+  measureSlice(budget=65536) { return engine.measureSlice(this.#v,integer(budget,'budget')); }
+  get measuredLines() { return engine.measuredLines(this.#v); }
   get totalRows() { return optional(engine.totalRows(this.#v)); }
   rank(line,offset=0) {
     return optional(engine.rank(this.#v,integer(line,'line'),integer(offset,'offset')));

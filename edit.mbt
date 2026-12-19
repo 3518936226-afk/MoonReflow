@@ -42,6 +42,9 @@ pub fn Viewport::edit(
     self.cache[index] = None
   }
   if self.directory is Some(d) {
+    if d.pending is Some(job) && job.id == line {
+      d.pending = None
+    }
     if line < d.next {
       d.put(line, fit_code(self.index(line)))
     } else {

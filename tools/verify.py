@@ -54,7 +54,7 @@ def run(a):
     def tests(target):
         log=stage('test-'+target,'moon','test','--target',target,'--frozen','-d')
         m=re.search(r'Total tests: (\d+), passed: (\d+), failed: (\d+)',log)
-        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<76:raise ValueError(log[-500:])
+        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<106:raise ValueError(log[-500:])
         report['tests'][target]=int(m[1])
     try:
         version=stage('version','moon','version','--all')
@@ -84,6 +84,8 @@ def run(a):
             if case=='emoji':report['emoji']=json.loads(log)['checked']
         report['decoder']=read(out/'utf8.json')['checks']
         report['ranks']=read(out/'certificates.json')['probes']
+        stage('slices','node','tools/slices.mjs',out/'slices.json')
+        report['slices']=read(out/'slices.json')
         stage('paint','node','tools/paint.mjs',out/'paint.json')
         report['paint']=read(out/'paint.json')
         stage('transport','node','bench/transport.mjs',out/'transport.json')

@@ -122,7 +122,7 @@ fn Viewport::frame_rank(self : Viewport, d : Directory) -> Int64 {
 ///|
 /// A point query never needs to materialize another row's display text.
 fn Viewport::screen_cursor(self : Viewport, y : Int32) -> Cursor? {
-  if self.directory is Some(d) && d.next == self.last_line() {
+  if self.directory is Some(d) && d.ready(self.last_line()) {
     let target = self.frame_rank(d) + y.to_int64()
     let prefix = d.before(self.first_line(), self.last_line())
     if target < prefix {
@@ -153,7 +153,7 @@ fn Viewport::screen_cursor(self : Viewport, y : Int32) -> Cursor? {
 
 ///|
 fn Viewport::screen_y(self : Viewport, line : Int32, offset : Int32) -> Int32? {
-  if self.directory is Some(d) && d.next == self.last_line() {
+  if self.directory is Some(d) && d.ready(self.last_line()) {
     let top = self.frame_rank(d)
     let base = d.before(self.first_line(), line)
     if base >= top + self.height.to_int64() {

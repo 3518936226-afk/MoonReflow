@@ -95,6 +95,8 @@ pub fn Viewport::is_following(Self) -> Bool
 pub fn Viewport::last_line(Self) -> Int32
 pub fn Viewport::locate(Self, line~ : Int32, offset~ : Int32) -> CellBox?
 pub fn Viewport::measure(Self, budget~ : Int32) -> Bool
+pub fn Viewport::measure_slice(Self, budget~ : Int32) -> Bool
+pub fn Viewport::measured_lines(Self) -> Int32
 pub fn Viewport::pin(Self, line~ : Int32, offset? : Int32, at? : Int32) -> Bool
 pub fn Viewport::pin_at(Self, row~ : Int32, column~ : Int32) -> Bool
 pub fn Viewport::projected_cells(Self) -> Int32

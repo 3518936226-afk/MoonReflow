@@ -78,3 +78,17 @@ test('policy helpers include wide ambiguous characters and no terminal actions',
   assert.deepEqual(boundaries('👩🏽‍💻é'),[0,7,9]);
   assert.equal(wrap('a\u001b\t!',{width:5,tabStop:4})[0].text,'a?  !');
 });
+
+test('cooperative indexing includes the tail and withholds partial ranks',()=>{
+const v=new Transcript({width:6,height:2})
+v.append('abc\n'+'🧩abc'.repeat(9000))
+assert.equal(v.measureSlice(5),false)
+assert.equal(v.measuredLines,1)
+assert.equal(v.totalRows,null)
+assert.equal(v.rank(1,0),null)
+assert.equal(v.seek(0),false)
+let i=0
+while(!v.measureSlice(511))assert(++i<100)
+assert(i>80)
+assert.equal(v.totalRows,wrap('abc\n'+'🧩abc'.repeat(9000),{width:6}).length)
+})

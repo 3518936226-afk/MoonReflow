@@ -476,11 +476,10 @@ byId('million').onclick=()=>{
   });
 };
 byId('index').onclick=()=>job('建立精确滚动目录',async update=>{
-  const before=performance.now(),step=1024,n=state.patch.last-state.patch.first+1;
-  let i=0;
-  while(!state.doc.measure(step)){
-    i+=step;
-    await update(i/n,'本轮已扫描 '+fmt(i)+' 个源行');
+  const before=performance.now(),n=state.patch.last-state.patch.first+1;
+  while(!state.doc.measureSlice(65536)){
+    const i=state.doc.measuredLines;
+    await update(i/n,'已确认 '+fmt(i)+' 个完整源行，正在测量下一行');
   }
   const elapsed=performance.now()-before;
   return ()=>{

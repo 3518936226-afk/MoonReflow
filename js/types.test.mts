@@ -17,3 +17,5 @@ if(view.measure(512)) {
 view.push('中文');
 // @ts-expect-error callers must handle evicted lines
 const stale: string = view.source(123);
+
+if (!view.measureSlice(4096)) console.log(view.measuredLines);

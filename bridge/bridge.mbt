@@ -361,3 +361,16 @@ pub fn find(
     }
   }
 }
+
+///|
+#export_name("measureSlice")
+pub fn measure_slice(v : @flow.Viewport, budget : Int32) -> Bool {
+  guard int32(budget) else { return false }
+  v.measure_slice(budget~)
+}
+
+///|
+#export_name("measuredLines")
+pub fn measured_lines(v : @flow.Viewport) -> Int32 {
+  v.measured_lines()
+}
