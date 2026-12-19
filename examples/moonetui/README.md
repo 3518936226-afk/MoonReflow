@@ -21,6 +21,10 @@ Open the HTML file or examine `work/widget/xterm.json`. The [driver](demo/main.m
 
 These observations apply to this sequence and configuration. They establish a difference in resize behavior and say nothing about which implementation is faster. See the [captured grids](../../evidence/0.3.1/moonetui/xterm.json).
 
+## Can RichLog show the same three rows?
+
+Yes. In a [separate MoonetUI-only module](../richlog/main.mbt), restoring the original width reveals all 12 characters. Clearing and rewriting at width 4 produces three complete rows. Expanding again leaves three stored strips. Clearing and rewriting at width 12 restores one strip. [All six observations](../../evidence/0.3.1/richlog.json) agree on JS, Wasm-GC and Wasm. Use this option when the host already keeps its own source and can rebuild on resize.
+
 ## Use the widget
 
 1. Include this adapter, MoonReflow and MoonetUI in a workspace. Use [moon.mod](moon.mod) and [moon.pkg](moon.pkg) for package names. The generated `work/widget/moon.work` is a complete local example.

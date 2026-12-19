@@ -29,7 +29,11 @@ python -B tools/registry.py --repo work/registry --out work/registry-snapshot.js
 
 ## 在真实组件里能看到什么
 
-给 MoonetUI 0.6.1 的 `RichLog(min_width=1, wrap=true)` 写入 `abcdefghijkl`，初始宽度 12，再把同一窗口改成 4 列、3 行。原组件显示 `abcd` 和两行空白。换成 ReflowLog 后，后两行分别显示 `efgh` 和 `ijkl`。两者缩窄时各写出 56 字节。两组对比都使用纯文本。另一个彩色用例固定 g 后追加，终端输出为 0 字节，保留 g 再换色的输出为 44 字节。可查看 [实际终端输出](../evidence/0.3.0/moonetui/js.ndjson) 和 [独立 xterm.js 解读](../evidence/0.3.0/moonetui/xterm.json)。
+给 MoonetUI 0.6.1 的 `RichLog(min_width=1, wrap=true)` 写入 `abcdefghijkl`，初始宽度 12，再把同一窗口改成 4 列、3 行。原组件显示 `abcd` 和两行空白。换成 ReflowLog 后，后两行分别显示 `efgh` 和 `ijkl`。两者缩窄时各写出 56 字节。两组对比都使用纯文本。另一个彩色用例固定 g 后追加，终端输出为 0 字节，保留 g 再换色的输出为 44 字节。可查看 [实际终端输出](../evidence/0.3.1/moonetui/js.ndjson) 和 [独立 xterm.js 解读](../evidence/0.3.1/moonetui/xterm.json)。
+
+**原组件也能得到三行。** 另建了[单独的上游示例](../examples/richlog/main.mbt)，工作区不包含 MoonReflow。缩窄后恢复 12 列，完整文字重新出现。若调用方保留原文，清空 RichLog 并在 4 列重新写入，三行显示与 ReflowLog 相同。再放宽到 12 列，仍是窄时的三行。清空并按 12 列重写才能在这条操作路径上合回一行。三个后端的 [六步记录](../evidence/0.3.1/richlog.json) 相同。
+
+区别在于谁负责保存内容与重新折行。只要求固定宽度或已经自行维护显示缓冲区的应用可以继续使用 RichLog。需要跨宽度回看并锚定源位置时，ReflowLog 能省下调用方重建并恢复位置的工作。这个对照没有测出用时优势，也没有发现原组件丢失了原文。
 
 这个现象说明写入时排版和保留输入以供重排有不同的行为。它不能推出原组件在其他配置下也会截断，不能代表所有 TUI。适配只需更换组件、保存视口并在输入完成后请求重绘。宿主仍负责焦点、存储与超限处理。OpenSeek 的 Surface 属于内部接口，跟随上游的维护成本更高。两种宿主都通过各自的测量函数复核文字占格。保留 MoonReflow 自身的 Unicode 政策，是为了支持跨包状态、源坐标和增量处理。两套数据的更新成本和分歧仍需跟踪。
 

@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonetui/geom",
+  "moonbitstack/moonetui/widget",
+}
+
+pkgtype(kind: "executable")
