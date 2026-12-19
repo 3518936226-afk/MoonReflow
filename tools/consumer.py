@@ -46,11 +46,10 @@ def assemble(zipfile_path,out):
     app.mkdir()
     for file in ['moon.mod','moon.pkg','main.mbt','expected.txt']:
         shutil.copyfile(SAMPLE/file,app/file)
-    members=['./lib','./reader']
     data={'status':'PASS','moduleFiles':count,'moduleBytes':zipfile_path.stat().st_size,
           'moduleSHA256':hashlib.sha256(zipfile_path.read_bytes()).hexdigest(),
           'readerSHA256':hashlib.sha256((app/'main.mbt').read_bytes()).hexdigest(),'results':{}}
-    (out/'moon.work').write_text('members = '+json.dumps(members)+'\n','utf8',newline='\n')
+    (out/'moon.work').write_text('members = [\n  "./lib",\n  "./reader",\n]\n','utf8',newline='\n')
     return app,data
 
 def style_access(app):
@@ -80,10 +79,18 @@ def style_access(app):
 def run(out,archive,targets):
     app,result=assemble(archive,out)
     result['paletteAPI']=style_access(app)
+    (app/'checks').mkdir()
+    for name in ('moon.pkg','reader_limits_test.mbt'):
+        shutil.copyfile(SAMPLE/'checks'/name,app/'checks'/name)
+    invoke(['moon','fmt','--check'],app)
+    result['limitChecks']={}
     expected=(app/'expected.txt').read_text('utf8').splitlines()
     for target in targets:
         got=invoke(['moon','run','.', '--target',target,'--release','--frozen','-d'],app).splitlines()
         if got!=expected:raise AssertionError((target,expected,got))
+        log=invoke(['moon','test','checks', '--target',target,'--frozen','-d'],app)
+        if not re.search(r'Total tests: 1, passed: 1, failed: 0\b',log):raise AssertionError(log)
+        result['limitChecks'][target]=1
         result['results'][target]=got
         print('PASS downstream',target,got)
     (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n','utf-8',newline='\n')

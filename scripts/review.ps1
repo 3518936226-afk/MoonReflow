@@ -4,6 +4,8 @@ param(
     [switch]$Prepare,
     [switch]$Full,
     [switch]$Viewer,
+    [switch]$WebKit,
+    [switch]$MoonetUI,
     [switch]$Bench,
     [switch]$Typecheck,
     [switch]$Exact,
@@ -11,6 +13,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -LiteralPath $PSScriptRoot
+if($WebKit){$Viewer=$true}
 $prior=@{}
 foreach ($name in @('TEMP','TMP','TMPDIR','MOON_HOME','HOME','USERPROFILE','LOCALAPPDATA','APPDATA',
                     'XDG_CACHE_HOME','PYTHONDONTWRITEBYTECODE','PYTHONUTF8','PYTHONNOUSERSITE','PYTHONPATH',
@@ -52,6 +55,10 @@ try {
         if ($Viewer) {
             Invoke-ReviewStage python @('-B','-m','pip','install','--disable-pip-version-check','--target','work/py','playwright==1.66.0')
             Invoke-ReviewStage python @('-B','-m','playwright','install','chromium','--only-shell')
+            if($WebKit){Invoke-ReviewStage python @('-B','-m','playwright','install','webkit')}
+        }
+        if ($MoonetUI) {
+            Invoke-ReviewStage python @('-B','tools/moonetui.py','--fetch')
         }
         if ($Typecheck) {
             [void][IO.Directory]::CreateDirectory((Join-Path $root 'work/typetools'))
@@ -62,6 +69,8 @@ try {
     $checks=@('-B','tools/verify.py','--native',$Native)
     if($Full){$checks+='--full'}
     if($Viewer){$checks+='--viewer'}
+    if($WebKit){$checks+=@('--extra-browser','webkit')}
+    if($MoonetUI){$checks+=@('--moonetui','work/moonetui-cache')}
     if($Typecheck){$checks+='--typecheck'}
     if($Bench){$checks+='--bench'}
     if($Exact){$checks+='--exact'}

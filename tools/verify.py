@@ -94,6 +94,10 @@ def run(a):
         stage('standalone','node','tools/bundle.mjs',kit)
         for key,script,target in [('js-api','js/index.test.mjs','lib/index.mjs'),('cli','bin/cli.test.mjs','moonreflow.mjs')]:
             stage(key,'node',script,kit/target)
+        stage('ring','node','tools/ring.mjs',kit/'lib/index.mjs',out/'ring.json')
+        report['ring']=read(out/'ring.json')
+        if report['ring']['librarySHA256']!=sha(kit/'lib/index.mjs'):
+            raise ValueError('Ring checks used a different JS build')
         report['assets']={k:{'sha256':sha(kit/k),'bytes':(kit/k).stat().st_size} for k in ['MoonReflow.html','lib/index.mjs','moonreflow.mjs','sample.ansi']}
         if a.typecheck:
             compiler=WORK/'typetools/node_modules/typescript/bin/tsc'
@@ -113,6 +117,15 @@ def run(a):
             report['moonetui']=read(out/'moonetui'/'result.json')
             if report['moonetui']['moduleSHA256']!=report['consumer']['moduleSHA256']:
                 raise ValueError('MoonetUI and standalone consumers used different packages')
+            replay=kit/'TerminalReplay.html'
+            py('terminal-replay','tools/replay.py',out/'moonetui',replay)
+            report['assets'][replay.name]={'sha256':sha(replay),'bytes':replay.stat().st_size}
+            if a.viewer:
+                report['replay']={}
+                for engine in ['chromium',*a.extra_browser]:
+                    label='terminal-'+engine
+                    py(label,'tools/replay_check.py',replay,'--out',out/label,'--engine',engine)
+                    report['replay'][engine]=read(out/label/'report.json')
         if a.full:
             host=out/'openseek'
             raw=py('openseek','tools/openseek.py','--out',host)
