@@ -133,8 +133,11 @@ export class Transcript {
     checked(this.#ansi?engine.ansiCheck(this.#d):engine.finish(this.#d));
     style(id);
     integer(start,'start');integer(end,'end');text(insert);
-    const source=this.source(line);
-    if(source===null || end<start || end>source.length || source.length-(end-start)+insert.length>this.#max) return false;
+    integer(line,'line');
+    if(end<start) return false;
+    // The core checks the range. Only a growing edit needs the host's stricter cap.
+    const growth=insert.length-(end-start);
+    if(growth>0 && engine.sourceLength(this.#v,line)+growth>this.#max) return false;
     return engine.editStyled(this.#v,line,start,end,insert,id);
   }
   measure(budget=256) { return engine.measure(this.#v,integer(budget,'budget')); }

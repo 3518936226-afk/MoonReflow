@@ -207,3 +207,18 @@ test('local callbacks resync at a gap and ignore callbacks queued before that sy
     assert.deepEqual(stale(),expected());
   }
 });
+
+test('edit enforces maxLineUnits against true source length when source is overridden',()=>{
+  class Abbreviated extends Transcript {
+    source(line) { return super.source(line)?.slice(0,1) ?? null; }
+  }
+  const v=new Abbreviated({maxLineUnits:3});
+  v.append('abc');
+  assert.equal(v.edit(0,0,0,'X'),false);
+  assert.equal(v.frame().rows[0].text,'abc');
+  assert.ok(v.edit(0,2,3,''));
+  assert.equal(v.edit(0,0,0,'😀'),false);
+  assert.ok(v.edit(0,0,0,'X'));
+  assert.equal(v.frame().rows[0].text,'Xab');
+  assert.equal(v.edit(99,0,0,'X'),false);
+});

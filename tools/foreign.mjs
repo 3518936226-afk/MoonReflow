@@ -32,7 +32,8 @@ run('all foreign coordinate calls reject non-Int32',()=>{
   for(const n of [0.5,NaN,Infinity,-Infinity,2147483648,-2147483649,"0",true,null,undefined]) {
     assert.equal(m.edit(v,n,0,1,'Z'),false);assert.equal(m.edit(v,0,n,1,'Z'),false);
     assert.equal(m.pin(v,0,0,n),false);assert.equal(m.rank(v,n,0),-1);
-    assert.equal(m.source(v,n),'null');assert.equal(m.locate(v,0,n),'null');
+    assert.equal(m.source(v,n),'null');assert.equal(m.sourceLength(v,n),-1);
+    assert.equal(m.locate(v,0,n),'null');
     assert.equal(m.measure(v,n),false);assert.equal(m.tryAppend(v,'x',n),false);
     assert.throws(()=>m.resize(v,n,3));assert.throws(()=>m.scroll(v,n));
     assert.throws(()=>m.create(8,n,8,8,8,true));
@@ -49,6 +50,9 @@ run('well-formed strings and bytes only',()=>{
   assert.throws(()=>m.ingest(d,v,[256],12));assert.throws(()=>m.decode(d,{}));
   assert.equal(m.position(d),0);assert.equal(m.tryAppend(v,'😀',8),true);
   assert.equal(JSON.parse(m.source(v,0)),'😀');
+  assert.equal(m.sourceLength(v,0),2);
+  assert.equal(m.sourceLength(v,99),-1);
+  assert.equal(m.sourceLength(v,-1),-1);
 });
 run('styled calls validate scalar text, signed IDs and transaction parameters',()=>{
   const v=make(),r=m.ansiReader();

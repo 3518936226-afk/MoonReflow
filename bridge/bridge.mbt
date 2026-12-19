@@ -72,6 +72,16 @@ pub fn source(v : @flow.Viewport, line : Int32) -> String {
 }
 
 ///|
+#export_name("sourceLength")
+pub fn source_length(v : @flow.Viewport, line : Int32) -> Int32 {
+  guard int32(line) else { return -1 }
+  match v.source(line) {
+    Some(text) => text.length()
+    None => -1
+  }
+}
+
+///|
 fn row(r : @flow.Row) -> Json {
   Json::object(row_fields(r))
 }
