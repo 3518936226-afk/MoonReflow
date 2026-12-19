@@ -49,13 +49,15 @@ pub fn Viewport::measure_slice(self : Viewport, budget~ : Int32) -> Bool {
     let length = self.store.length(line)
     // An incomplete wrap is private to the measuring cursor. Another
     // reader using the same cache slot cannot evict its progress.
+    let mut from_cache = false
     let entry = match d.pending {
       Some(item) => item
       None =>
         match self.cache[slot] {
-          Some(c) if c.id == line &&
-            c.index.policy.width == self.policy.width &&
-            (c.index.size == length || !c.index.plain) => c
+          Some(c) if c.id == line && c.index.project(self.policy) => {
+            from_cache = true
+            c
+          }
           _ => {
             self.builds += 1L
             Slot::{ id: line, index: Wrap::new(self.policy), }
@@ -78,11 +80,26 @@ pub fn Viewport::measure_slice(self : Viewport, budget~ : Int32) -> Bool {
           }
         }
       }
-      if end > start {
-        let part = self.store.range(line, start, end)
-        self.scanned += (end - start).to_int64()
-        index.feed(part)
+      if end == start {
+        if !from_cache {
+          d.pending = Some(entry)
+        }
+        return false
       }
+      if end < length {
+        // Detach before mutating so pending progress stays private and
+        // never retains a projection alongside another cache entry.
+        if from_cache {
+          self.cache[slot] = None
+        }
+        index.projection = None
+      }
+      let part = self.store.range(line, start, end)
+      if start == 0 && length >= 256 && printable_ascii(part) {
+        index.plain = true
+      }
+      self.scanned += (end - start).to_int64()
+      index.feed(part)
       if end < length {
         d.pending = Some(entry)
         return false
