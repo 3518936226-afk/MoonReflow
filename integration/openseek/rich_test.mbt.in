@@ -1,0 +1,51 @@
+///|
+test "split SGR reaches real OpenSeek spans, theme switches and scrolling reuse" {
+  let p = @ansi.Parser()
+  let v = @flow.Viewport(width=6,height=2)
+  for chunk in ["ok \u{1b}[3","1m你a","b\u{1b}[0m!"] {
+    for f in p.feed(chunk) { assert_true(v.try_append(f.text,style=f.style.id())) }
+  }
+  assert_true(p.finish().is_empty())
+  let r = @reflow.RichRenderer()
+  fn palette(id : Int) -> @style.Style {
+    if id == 2 { @style.error } else { @style.default }
+  }
+  let a = r.frame(v,width=6,height=2,palette~)
+  assert_eq(a.line_at(0).text(),"ok 你a")
+  assert_eq(a.line_at(1).text(),"b!")
+  assert_eq(a.line_at(0).spans().length(),2)
+  assert_eq(a.line_at(1).spans()[0].text(),"b")
+  assert_true(a.line_at(0).spans()[1].style()==@style.error)
+  assert_true(a.line_at(1).spans()[0].style()==@style.error)
+  assert_true(a.line_at(1).spans()[1].style()==@style.default)
+  ignore(r.frame(v,width=6,height=2,palette~))
+  assert_eq(r.rebuilt(),0)
+  assert_true(v.restyle(line=0,start=0,end=3,style=2))
+  ignore(r.frame(v,width=6,height=2,palette~))
+  assert_eq(r.rebuilt(),1)
+  v.append("\n")
+  let b = r.frame(v,width=6,height=2,palette~)
+  assert_eq(r.rebuilt(),1)
+  assert_eq(b.line_at(1).text(),"")
+  let c = r.frame(v,width=6,height=2,palette=_ => @style.default)
+  assert_eq(r.rebuilt(),1)
+  assert_true(c.line_at(0).spans()[0].style()==@style.default)
+  assert_true(b.line_at(0).spans()[0].style()==@style.error)
+  assert_true(a.line_at(0).spans()[0].style()==@style.default)
+}
+
+///|
+test "style spans on tabs, replacements and resized CJK retain painted offsets" {
+  let v = @flow.Viewport(width=8,height=3,tab_stop=4)
+  assert_true(v.try_append("a\t",style=3))
+  v.append("\u{1b}你")
+  let r = @reflow.RichRenderer()
+  let a = r.frame(v,width=8,height=3,palette=id => {
+    if id==3 { @style.error } else { @style.default }
+  })
+  assert_eq(a.line_at(0).spans()[0].text(),"a   ")
+  assert_eq(a.line_at(0).spans()[1].text(),"?你")
+  let b = r.frame(v,width=5,height=3,palette=_ => @style.default)
+  assert_eq(b.line_at(0).text(),"a   ?")
+  assert_eq(b.line_at(1).text(),"你")
+}

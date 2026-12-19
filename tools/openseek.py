@@ -30,7 +30,7 @@ def assemble(out,bundle,source):
     alias='3518936226-afk/moonreflow'
     members=['./reflow','./openseek_tui']
     flow=out/'reflow'
-    for path in [source,*[source/p for p in ('cells','stream') if (source/p).is_dir()]]:
+    for path in [source,*[source/p for p in ('cells','stream','ansi') if (source/p).is_dir()]]:
         for file in path.iterdir():
             if file.name in ('moon.mod','moon.pkg') or (file.suffix=='.mbt' and not file.name.endswith('_test.mbt')):
                 write(flow/file.relative_to(source),file.read_bytes())

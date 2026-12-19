@@ -1,0 +1,52 @@
+///|
+/// One display, arbitrary foreground palette. Re-evaluate the resolved
+/// theme even when the source IDs and text remain unchanged.
+struct RichRenderer {
+  mut prior : Array[@flow.StyledRow]
+  mut colors : Array[Array[@style.Style]]
+  mut lines : Array[@surface.Line]
+  mut changed : Int
+}
+
+///|
+pub fn RichRenderer::RichRenderer() -> RichRenderer {
+  { prior:[], colors:[], lines:[], changed:0 }
+}
+
+///|
+pub fn RichRenderer::rebuilt(self : RichRenderer) -> Int {
+  self.changed
+}
+
+///|
+pub fn RichRenderer::frame(self : RichRenderer, view : @flow.Viewport,
+                           width~ : Int, height~ : Int,
+                           palette~ : (Int) -> @style.Style) -> @surface.Surface {
+  view.resize(width~,height~)
+  let rows = view.styled_rows()
+  let patch = @flow.diff_styled(self.prior,rows)
+  let colors = rows.map(r => r.spans.map(s => palette(s.style)))
+  let mut next = 0
+  self.changed = 0
+  let lines = Array::makei(rows.length(),i => {
+    let j = i+patch.shift
+    let dirty = next < patch.updates.length() && patch.updates[next].0 == i
+    if dirty { next += 1 }
+    if !dirty && colors[i] == self.colors[j] {
+      self.lines[j]
+    } else {
+      self.changed += 1
+      let row = rows[i]
+      let spans = Array::makei(row.spans.length(),k => {
+        let s = row.spans[k]
+        let text = row.row.text[s.text_start:s.text_end].to_owned()
+        @surface.Span(@displaytext.DisplayText(text),style=colors[i][k])
+      })
+      @surface.Line(spans)
+    }
+  })
+  self.prior = rows
+  self.colors = colors
+  self.lines = lines
+  @surface.Surface(width~,rows=lines,cursor=@surface.Cursor(row=0,col=0))
+}

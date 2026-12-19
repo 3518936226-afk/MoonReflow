@@ -84,6 +84,8 @@ def run(a):
             if case=='emoji':report['emoji']=json.loads(log)['checked']
         report['decoder']=read(out/'utf8.json')['checks']
         report['ranks']=read(out/'certificates.json')['probes']
+        stage('paint','node','tools/paint.mjs',out/'paint.json')
+        report['paint']=read(out/'paint.json')
         stage('transport','node','bench/transport.mjs',out/'transport.json')
         kit=out/'kit'
         stage('standalone','node','tools/bundle.mjs',kit)
@@ -101,9 +103,9 @@ def run(a):
         if a.full:
             host=out/'openseek'
             raw=py('openseek','tools/openseek.py','--out',host)
-            if not re.search(r'Total tests: 13, passed: 13, failed: 0',raw):
+            if not re.search(r'Total tests: 15, passed: 15, failed: 0',raw):
                 raise ValueError('Review OpenSeek test count')
-            report['openseek']={'passed':13,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
+            report['openseek']={'passed':15,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
             for name in ['source-before','interrupted-cr','partial']:
                 py('replay-'+name,'tools/oracle.py','--replay',ROOT/'evidence/bugs'/(name+'.json'),
                    '--out',out/('replay-'+name+'.json'))
