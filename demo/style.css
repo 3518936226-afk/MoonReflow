@@ -90,9 +90,9 @@ footer .quiet{font-size:13px;color:var(--weak)}
 .truncate h1{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .tools{justify-content:space-between;gap:18px}
 .search{min-width:0;max-width:470px;flex:1;border:1px solid #cdd5e6;border-radius:8px;padding:0 5px 0 11px;color:var(--sub);gap:9px}
-.search input{height:38px;border:0;flex:1;outline:none;font-size:14px}
+.search input{height:38px;border:0;min-width:0;flex:1;outline:none;font-size:14px}
 .search:focus-within{border-color:#4766df;box-shadow:0 0 0 2px #c9d6ff}
-.search button{border-radius:5px;font-size:13px;color:var(--blue);background:var(--cool);padding:6px 12px}
+.search button{flex:none;border-radius:5px;font-size:13px;color:var(--blue);background:var(--cool);padding:6px 12px}
 .readerLayout{display:grid;grid-template-columns:minmax(0,1fr) 306px}
 .readmain{min-width:0;--color:#243da7;--tint:#e8edff;--focus:#bfcaff;--rh:29px}
 .readtop,.readnav{justify-content:space-between;font-size:13px;gap:10px;color:var(--sub);padding:0 20px;min-height:52px}
@@ -149,7 +149,7 @@ progress{width:100%;accent-color:var(--blue);height:10px;margin:22px 0 16px}
  .intro{margin:24px 0 16px}.intro p{font-size:14px}
  nav{gap:18px}.sample{display:none}.linkzone{width:4%}
  .readerLayout{display:block}aside{border-left:none;border-top:1px solid var(--line);padding:20px}
- .tools{flex-wrap:wrap;gap:14px;padding:14px}.tools .slider{order:3;width:100%}.tools .slider input{width:auto;flex:1}
+ .tools{flex-wrap:wrap;gap:14px;padding:14px}.tools .slider{order:3;flex:1 0 100%;min-width:0}.tools .slider input{width:auto;min-width:0;flex:1}
  aside dl{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}
 }
 @media(max-width:740px){
@@ -182,3 +182,8 @@ progress{width:100%;accent-color:var(--blue);height:10px;margin:22px 0 16px}
  .search .i{display:none}.tools #follow{padding:0 8px;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0s!important;transition:none!important}}
+
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;background:linear-gradient(120deg,#157868 0 33%,#d69226 33% 66%,#6e4bb5 66%)}
+#reader .actions{gap:10px;flex-wrap:wrap}
+@media(max-width:800px){#reader .intro{flex-wrap:wrap}#reader .actions{margin-left:0;gap:7px}#reader .actions button{font-size:13px;padding:0 10px}}
+@media(max-width:425px){#reader .actions button{padding:0 8px;font-size:12px}.swatch{display:none}}

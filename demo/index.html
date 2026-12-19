@@ -82,11 +82,12 @@
 <section id="reader" hidden aria-label="日志阅读器">
 <div class="intro">
 <div class="truncate"><h1 id="docTitle">月面观测记录</h1><p id="docSummary"></p></div>
-<div class="actions"><button class="ghost" id="sample">恢复样本</button><button class="outline" id="million">载入百万行</button></div>
+<div class="actions"><button class="ghost" id="sample">恢复样本</button><button class="ghost" id="openAnsi" title="打开带 ANSI 颜色的 UTF-8 文件"><span class="swatch" aria-hidden="true"></span>导入彩色日志</button><input type="file" id="ansiFile" hidden>
+<button class="outline" id="million">载入百万行</button></div>
 </div>
 <div class="bench">
 <div class="tools">
-<label class="search"><svg class="i"><use href="#search"/></svg><input id="query" placeholder="在原文中查找…" maxlength="512" aria-label="查找原文"><button id="next">下一处</button></label>
+<div class="search" role="search"><svg class="i"><use href="#search"/></svg><input id="query" placeholder="在原文中查找…" maxlength="512" aria-label="查找原文"><button id="next">下一处</button></div>
 <div class="slider"><label for="readerWidth">列宽</label><input type="range" id="readerWidth" min="8" max="124" value="68"><output for="readerWidth" id="readWidth">68 列</output></div>
 <button id="follow" class="outline"><svg class="i"><use href="#down"/></svg><span>跟随最新</span></button>
 </div>
@@ -131,6 +132,7 @@
 <h3>阅读自己的文件</h3>
 <p>选择“打开文件”导入 UTF-8 文本，单个文件限 64 MiB，每行限 1,048,576 个 UTF-16 单元，只保留最近 1,000,000 行。历史淘汰可能导致位置丢失。关闭页面后数据清空。</p>
 <p>滚轮、方向键和 Page Up / Down 用于翻阅。End 跟随最新输出。更正选中行只会修改本地内存。查找区分大小写，支持跨软换行的原文片段。</p>
+<p>在日志阅读器中选择“导入彩色日志”可解析 ANSI 前景色和粗体。搜索、定位和更正使用去除受支持颜色指令后的文字。更正整行会清除这一行的颜色。未识别的指令会保留在原文中，显示时替换控制字符。</p>
 <p>当前更新统计一次操作至生成增量数据的时间，包含 JavaScript 与 JSON 开销，绘制和后台建索引另计。扫描量统计传入排版器的源单元。屏幕复用允许一次竖向平移。</p>
 <p>宽度按终端格计算，字体回退可能改变实际字形。本工具展示普通文本，禁用控制指令，未实现 ANSI 样式、词法断行和双向重排。</p>
 </div>

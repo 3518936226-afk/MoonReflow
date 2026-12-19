@@ -1,4 +1,4 @@
-import { Transcript, boundaries, columns, applyPatch, StreamError } from '../js/index.mjs';
+import { Transcript, boundaries, columns, applyPatch, palette, StreamError } from '../js/index.mjs';
 
 const notes=[
   '观测日志   02:14   轨道 07',
@@ -23,6 +23,40 @@ const notes=[
   '等待下一批观测数据…'
 ];
 const sourceText=notes.join('\n');
+// The reader uses the same underlying transcript as the comparison.
+// SGR changes presentation only. Searching and pinning still use the same offsets.
+const coloredNotes=notes.map((text,i)=>{
+  const accent=(s,code)=>'\x1b['+code+'m'+s+'\x1b[0m';
+  if(text.startsWith('$ '))return accent(text,'34');
+  if(text.startsWith('助手'))return accent('助手','1;35')+text.slice(2);
+  if(text.startsWith('观测员'))return accent('观测员','1;36')+text.slice(3);
+  if(i===9)return accent(text,'1;38;5;130');
+  return text.replace(/微光|亮斑|0\.32 px|36 \/ 36|完成/g,x=>accent(x,x==='完成'?'1;32':'1;31'));
+}).join('\n');
+// Foreground IDs are translated by a local theme. Light palette entries
+// are darkened on white. Only known palette numbers can affect CSS.
+const theme=['#233254','#aa3141','#0b6954','#975208','#314ec1','#7a3ba6','#096576','#475668',
+  '#525870','#b72247','#00704f','#8c5314','#3349b8','#8e3478','#00656d','#434a63'];
+function foreground(fg){
+  if(fg<16)return theme[fg];
+  if(!theme[fg]){
+    const n=fg-16,steps=[0,95,135,175,215,255];
+    const rgb=fg>=232?Array(3).fill(8+10*(fg-232)):
+      [steps[Math.floor(n/36)],steps[Math.floor(n/6)%6],steps[n%6]];
+    const light=()=>rgb.reduce((v,c,i)=>v+[.2126,.7152,.0722][i]*(c/255)**2.2,0);
+    while(light()>.125)for(let i=0;i<3;i++)rgb[i]=Math.floor(rgb[i]*.9);
+    theme[fg]='rgb('+rgb.join(',')+')';
+  }
+  return theme[fg];
+}
+function tint(cell,id){
+  if(!id)return;
+  const p=palette(id);
+  if(!p)return;
+  cell.dataset.style=String(id);
+  if(p.fg>=0)cell.style.color=foreground(p.fg);
+  if(p.bold)cell.style.fontWeight='700';
+}
 const byId=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US');
 const setText=(id,s)=>{byId(id).textContent=s};
@@ -82,12 +116,16 @@ function makeRow(row,box,y,choose){
     node.dataset.y=String(y);
     return node;
   }
-  let x=0;
+  let x=0,run=0;
   const breaks=boundaries(row.text);
   for(let i=1;i<breaks.length;i++){
     const a=breaks[i-1],b=breaks[i],g=row.text.slice(a,b);
     const span=document.createElement('span'),width=columns(g);
     span.textContent=g;
+    if(row.spans){
+      while(run<row.spans.length&&a>=row.spans[run].textEnd)run++;
+      tint(span,row.spans[run]?.style);
+    }
     span.className='cell'+(width===2?' wide':width===0?' zero':'');
     if(width>2)span.style.width='calc('+width+' * var(--step))';
     if(box?.row===y&&a<box.textEnd&&b>box.textStart)span.classList.add('picked');
@@ -113,8 +151,8 @@ function makeRow(row,box,y,choose){
 function replaceRows(el,rows,h,box,choose){
   el.replaceChildren(...Array.from({length:h},(_,y)=>makeRow(rows[y],box,y,choose)));
 }
-function makeDoc(text,w,h){
-  const v=new Transcript({width:w,height:h,tabStop:4,keepLines:1000000,cacheLines:256,maxLineUnits:1048576});
+function makeDoc(text,w,h,ansi=false){
+  const v=new Transcript({width:w,height:h,tabStop:4,keepLines:1000000,cacheLines:256,maxLineUnits:1048576,ansi});
   if(text)v.append(text);
   return v;
 }
@@ -292,8 +330,8 @@ function switchMode(read) {
   if(!state){loadExample();return}
   reframe(true);
 }
-function install(doc,title,kind){
-  state={doc,reader:doc.reader(),h:rowsHigh(),rows:[],patch:null,kind,lastUnits:0,lastBuilds:0,
+function install(doc,title,kind,colored=false){
+  state={doc,reader:colored?doc.styledReader():doc.reader(),h:rowsHigh(),rows:[],patch:null,kind,lastUnits:0,lastBuilds:0,
     dirty:false,seq:0,lastMatch:null};
   setText('docTitle',title);
   byId('query').value='';
@@ -304,11 +342,12 @@ function install(doc,title,kind){
 function loadExample(fromComparison=false) {
   const w=fromComparison?Number(byId('columns').value):(small.matches?35:68);
   byId('readerWidth').value=String(w);
-  const v=makeDoc(sourceText,w,rowsHigh());
+  const v=makeDoc(coloredNotes,w,rowsHigh(),true);
+  v.finish();
   if(fromComparison){
     const a=comparison.selected;v.pin(a.line,a.offset,a.at);
   }
-  install(v,'月面观测记录','模拟数据');
+  install(v,'月面观测记录','彩色模拟数据',true);
 }
 function reframe(force=false) {
   if(!state)return;
@@ -441,12 +480,15 @@ async function job(label,task) {
 byId('cancelJob').onclick=()=>{if(activeJob)activeJob.cancelled=true};
 byId('busy').oncancel=e=>{e.preventDefault();byId('cancelJob').click()};
 byId('openFile').onclick=()=>{if(resetAllowed())byId('file').click()};
-byId('file').onchange=async e=>{
+byId('openAnsi').onclick=()=>{if(resetAllowed())byId('ansiFile').click()};
+byId('file').onchange=e=>importFile(e,false);
+byId('ansiFile').onchange=e=>importFile(e,true);
+async function importFile(e,ansi){
   const f=e.target.files[0];e.target.value='';
   if(!f)return;
   if(f.size>67108864){problem('文件超过 64 MiB，请选择更小的 UTF-8 文件。');return}
-  await job('读取 UTF-8 文本',async update=>{
-    const doc=makeDoc('',widthRead(),rowsHigh());
+  await job(ansi?'解析 UTF-8 彩色日志':'读取 UTF-8 文本',async update=>{
+    const doc=makeDoc('',widthRead(),rowsHigh(),ansi);
     let at=0;
     while(at<f.size){
       const piece=new Uint8Array(await f.slice(at,at+65536).arrayBuffer());
@@ -455,9 +497,9 @@ byId('file').onchange=async e=>{
       await update(at/f.size,Math.floor(at*100/f.size)+'%');
     }
     doc.finish();
-    return ()=>install(doc,f.name,'本地 UTF-8');
+    return ()=>install(doc,f.name,ansi?'本地 UTF-8 · ANSI 配色':'本地 UTF-8',ansi);
   });
-};
+}
 byId('million').onclick=()=>{
   if(!resetAllowed())return;
   job('在本机生成一百万行',async update=>{

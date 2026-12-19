@@ -28,6 +28,17 @@ def visit(browser,file,errors,requests,width=1440,height=940,mobile=False):
 def size_check(tab):
     dims=tab.locator('body').evaluate('(el)=>[document.documentElement.scrollWidth,window.innerWidth]')
     assert dims[0]<=dims[1]+1,dims
+    if tab.locator('#reader').is_visible():
+        # A zero flex basis can collapse search without overflowing the page.
+        query,button,box,follow,rail=tab.evaluate("""()=>['#query','#next','.search','#follow','.tools .slider'].map(s=>{
+          const r=document.querySelector(s).getBoundingClientRect();
+          return {x:r.x,right:r.right,width:r.width,y:r.y,bottom:r.bottom}
+        })""")
+        assert query['width']>=min(114,dims[1]/4), (dims,query)
+        assert query['right']<=button['x']+1 and button['right']<=box['right'],(dims,query,box,button)
+        assert box['right']<=follow['x']+1 or box['bottom']<=follow['y']+1,(dims,box,follow)
+        if dims[1]<=800:
+            assert rail['y']>=max(box['bottom'],follow['bottom']), (dims,box,rail)
     # Every letter of the sample is visible inside its own pane.
     if tab.locator('#compare').is_visible():
         for pane in ('newRows','oldRows'):
@@ -109,6 +120,24 @@ def run(file,out,stress):
             loc('query').fill('微光');click('next')
             expect(loc('readRows .picked')).to_have_text('微')
             shot('reader')
+            expect(loc('readRows .cell[data-style="514"]').first).to_be_visible()
+            # The first SGR runs across the 64 KiB boundary. Pinning uses
+            # stripped source offsets. A final incomplete control must flush.
+            log=b'x'*65532+b'\n\x1b[3'+b'1m'+('对照 📎 0123456789 '+'红'*5).encode()+b'\x1b[0m<em>ok</em>\x1b['
+            loc('ansiFile').set_input_files({'name':'build.ansi','mimeType':'text/plain','buffer':log})
+            expect(loc('docTitle')).to_have_text('build.ansi')
+            expect(loc('docSummary')).to_contain_text('ANSI')
+            expect(loc('readRows em')).to_have_count(0)
+            expect(loc('readRows')).to_contain_text('ok</em>?[')
+            expect(loc('readRows .cell[data-style="2"]').first).to_have_text('对')
+            loc('query').fill('📎');click('next')
+            expect(loc('readRows .picked')).to_have_text('📎')
+            expect(loc('anchorInfo')).to_contain_text('偏移 3')
+            slider(t,'readerWidth',10)
+            expect(loc('readRows .picked')).to_have_attribute('data-style','2')
+            assert loc('readRows .cell[data-style="2"]').count()>12
+            click('sample')
+            ok('byte-split SGR file, styled pin across resize, literal tags and trailing incomplete control')
             payload='a\r\nb\r\n👩🏽‍💻\tX\x1b\x00\n<em>转义</em>'
             loc('file').set_input_files({'name':'中文 日志.txt','mimeType':'text/plain','buffer':payload.encode()})
             expect(loc('docTitle')).to_have_text('中文 日志.txt')
