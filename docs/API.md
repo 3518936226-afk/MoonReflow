@@ -25,6 +25,10 @@ rows = applyPatch(rows, view.read())
 console.log(rows.map(row => row.text))
 ```
 
+**丢帧不会自动报错。** 每次 `read()` 都会推进这个读取器的基线。漏掉一次更新，下一次补丁可能只改末行，首行文字或颜色会停留在旧值。最好等到实际绘制时再读一次，合并刷新请求即可。若已丢帧，请调用 `view.reset()`，再用 `applyPatch([], view.read())` 完整同步，同时放弃旧队列中的补丁。
+
+必须先读再异步绘制时，离线包里的 `lib/ordered-example.mjs` 提供本地回调示例。导入 `orderedReader`，以 `const q = orderedReader(log.styledReader())` 独占一个新建的读取器。若接手之前读过的读取器，先用 `q.reset()` 显示当前完整帧。每次 `const deliver = q.send()` 取走一个补丁，回调执行 `paint(deliver())`，绘制返回的只读行。普通文本可以改用 `log.reader()`。跳号时立即读取最新画面，旧回调只能返回已同步的行。最后一条消息丢失时没有后续序号可供检查，恢复显示时主动 `paint(q.reset())`。更换视图时取消旧队列。此示例要求同一进程内可访问原读取器，不能跨网络恢复。
+
 CLI 和 API 均从 0 编号。工作台的源行与滚动条从 1 编号。CLI 的退出码 0 表示成功，1 表示位置不存在，2 表示输入、参数或 I/O 错误。`--patches` 按输入块输出 NDJSON，分块方式会影响帧数。
 
 ## 精确目录与长行

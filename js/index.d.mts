@@ -62,6 +62,10 @@ export class StreamError extends Error {
 export function wrap(value: string, options?: Layout): Row[];
 export function columns(value: string, ambiguousWide?: boolean): number;
 export function boundaries(value: string): number[];
+/**
+ * Apply every patch from a single reader in order. Gaps are not detected.
+ * After a drop, reset that reader and apply its next patch to [].
+ */
 export function applyPatch<R extends Row>(previous: readonly R[], patch: Patch<R>): R[];
 export class Transcript {
   constructor(options?: Options);

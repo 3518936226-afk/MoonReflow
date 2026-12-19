@@ -2,8 +2,9 @@ import {strict as assert} from 'node:assert';
 import {test} from 'node:test';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-const {Transcript,StreamError,wrap,columns,boundaries,applyPatch,palette,styleId} = await import(
-  process.argv[2] ? pathToFileURL(resolve(process.argv[2])) : new URL('./index.mjs',import.meta.url));
+const entry=process.argv[2] ? pathToFileURL(resolve(process.argv[2])) : new URL('./index.mjs',import.meta.url);
+const {Transcript,StreamError,wrap,columns,boundaries,applyPatch,palette,styleId} = await import(entry);
+const {orderedReader} = await import(new URL('./ordered-example.mjs',entry));
 const bytes = s => new TextEncoder().encode(s);
 
 test('pin, resize, locate, search and exact seek preserve source identity',()=>{
@@ -177,4 +178,32 @@ test('palette, custom IDs and invalid arguments are explicit',()=>{
   a.append('\x1b');
   a.finish();
   assert.equal(a.source(0),'\x1b');
+});
+
+test('local callbacks resync at a gap and ignore callbacks queued before that sync',()=>{
+  for(const styled of [false,true]){
+    const v=new Transcript({width:8,height:3});
+    v.append('a\nb\nc');
+    const open=()=>orderedReader(styled?v.styledReader():v.reader());
+    const live=open(), delayed=open();
+    const expected=()=> (styled?v.styledFrame():v.frame()).rows;
+    const change=(line,text,id)=>assert.ok(styled?v.restyle(line,0,1,id):v.edit(line,0,1,text));
+    assert.deepEqual(live.send()(),expected());
+    assert.deepEqual(delayed.send()(),expected());
+    change(0,'X',7);
+    const late=delayed.send();
+    assert.deepEqual(live.send()(),expected());
+    change(2,'Z',9);
+    const gap=delayed.send();
+    change(1,'Y',5);
+    const queued=delayed.send();
+    assert.deepEqual(gap(),expected());
+    change(1,'B',1);
+    assert.deepEqual(delayed.send()(),expected());
+    for(const deliver of [late,queued,gap]) assert.deepEqual(deliver(),expected());
+    const stale=live.send();
+    v.append('\nd');
+    assert.deepEqual(live.reset(),expected());
+    assert.deepEqual(stale(),expected());
+  }
 });

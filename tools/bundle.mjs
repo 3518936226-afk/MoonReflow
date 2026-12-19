@@ -32,6 +32,7 @@ const license='/*! MoonReflow '+version+'\n'+notices.replaceAll('*/','* /')+'\n*
 const api=core+adapter;
 write('lib/index.mjs',license+api);
 write('lib/index.d.mts',read('js/index.d.mts'));
+write('lib/ordered-example.mjs',read('js/ordered-example.mjs'));
 write('moonreflow.mjs',read('bin/moonreflow.mjs').replace("'../js/index.mjs'","'./lib/index.mjs'"));
 for(const f of ['LICENSE','LICENSE-UNICODE','NOTICE-MOONBIT'])write(f,read(f));
 if(process.argv.includes('--lib-only'))process.exit(0);
