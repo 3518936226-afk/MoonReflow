@@ -163,7 +163,7 @@ progress{width:100%;accent-color:var(--blue);height:10px;margin:22px 0 16px}
  #demoReset .i{width:14px}#reader .actions{margin-left:0;gap:8px}
  .adjust{position:sticky;top:0;z-index:4;min-height:57px;background:white;border-radius:15px 15px 0 0;padding:0 12px}
  .adjust .filetitle{display:none}.slider{flex:1;font-size:13px;gap:8px}.slider output{font-size:14px}
- .adjust .slider input{flex:1;width:auto}.outline,.ghost{padding:0 12px;min-height:35px;font-size:13px}
+ .adjust .slider{min-width:0}.adjust .slider input{flex:1 1 0px;width:0;min-width:56px}.outline,.ghost{padding:0 12px;min-height:35px;font-size:13px}
  .pair{display:grid;grid-template-columns:100%;gap:10px;padding:12px;--rh:25px}
  .cap{padding:8px 11px}.cap h2,.active .cap h2{font-size:15px}
  .delta{font-size:12px;padding:4px 7px}.mini{display:none}

@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install -r tools/requirements-oracle.txt playwright==1.66.0
-          python -m playwright install --with-deps chromium --only-shell
+          python -m playwright install --with-deps chromium firefox webkit --only-shell
           mkdir -p work/typetools
           cp tools/typecheck/package*.json work/typetools/
           npm ci --prefix work/typetools --ignore-scripts --no-audit --no-fund
@@ -43,7 +43,8 @@ jobs:
       - name: Check core, consumers, browser, external models and cost invariants
         run: >-
           python -B tools/verify.py --exact --full --typecheck
-          --native stock --viewer --moonetui work/moonetui-cache --out work/ci
+          --native stock --viewer --extra-browser firefox --extra-browser webkit
+          --moonetui work/moonetui-cache --out work/ci
       - name: List stage outcomes
         if: always()
         shell: bash
@@ -51,3 +52,37 @@ jobs:
           if test -f work/ci/report.json; then
             python -c "import json; data=json.load(open('work/ci/report.json')); print(data['status']); print(data['tests']); print(*[(row['id'],row['status']) for row in data['stages']],sep='\n')"
           fi
+
+  windows-native:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      MOON_NO_TELEMETRY: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/work/cache/browsers
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14.4"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24.20.0"
+          package-manager-cache: false
+      - name: Install the pinned compiler and core
+        run: python -B tools/bootstrap.py --fetch
+      - name: Check the official Windows Native backend under MSVC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $discover = Join-Path "${env:ProgramFiles(x86)}" 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $discover -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC x64 toolchain unavailable' }
+          & (Join-Path $vs 'Common7\Tools\Launch-VsDevShell.ps1') -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          Set-Location -LiteralPath $env:GITHUB_WORKSPACE
+          Get-Command cl.exe
+          python -B tools/verify.py --exact --native stock --out work/native-ci

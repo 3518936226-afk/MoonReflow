@@ -155,6 +155,11 @@ def run(a):
             report['assets']['ColorLogs.html']={'sha256':sha(kit/'ColorLogs.html'),'bytes':(kit/'ColorLogs.html').stat().st_size}
             py('viewer','tools/viewer.py',kit/'MoonReflow.html','--out',out/'browser','--stress')
             report['browser']=read(out/'browser/report.json')
+        for engine in a.extra_browser:
+            if not a.viewer:raise ValueError('Use --viewer with --extra-browser')
+            name='browser-'+engine
+            py(name,'tools/viewer.py',kit/'MoonReflow.html','--out',out/name,'--stress','--engine',engine)
+            report.setdefault('otherBrowsers',{})[engine]=read(out/name/'report.json')
         if module_hash()!=report['module_sha256']:raise ValueError('Sources changed during verification')
         report['status']='PASS'
     except BaseException:
@@ -172,6 +177,7 @@ if __name__=='__main__':
     p.add_argument('--exact',action='store_true',help='require the original Node and Python patch versions')
     p.add_argument('--full',action='store_true',help='also run native, integration, external oracles, mutations and quick benchmarks')
     p.add_argument('--viewer',action='store_true',help='also run local headless Chromium tests')
+    p.add_argument('--extra-browser',action='append',choices=['firefox','webkit'],default=[],help='repeat the viewer suite with another installed engine')
     p.add_argument('--typecheck',action='store_true',help='also verify TypeScript contracts')
     p.add_argument('--bench',action='store_true',help='run all large benchmarks instead of the quick subset')
     run(p.parse_args())

@@ -5,16 +5,23 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'work/py'))
 from playwright.sync_api import sync_playwright, expect
 
-def start(pw):
+def start(pw, engine="chromium"):
     cache=ROOT/'work/cache/viewer'
     cache.mkdir(parents=True,exist_ok=True)
+    if engine=='firefox':
+        return pw.firefox.launch(headless=True, env={**os.environ,'MOZ_CRASHREPORTER_DISABLE':'1'},
+            firefox_user_prefs={'browser.cache.disk.enable':False,
+                                'app.update.auto':False,'datareporting.healthreport.uploadEnabled':False})
+    if engine=='webkit':
+        return pw.webkit.launch(headless=True)
+    if engine!='chromium':raise ValueError(engine)
     return pw.chromium.launch(headless=True,args=['--no-first-run','--no-default-browser-check','--disable-sync',
         '--disable-component-update','--disable-background-networking',
         '--disk-cache-dir='+str(cache/'disk'),'--crash-dumps-dir='+str(cache/'crash')])
 
 def visit(browser,file,errors,requests,width=1440,height=940,mobile=False):
     ctx=browser.new_context(viewport={'width':width,'height':height},
-      offline=True,locale='zh-CN',reduced_motion='reduce',has_touch=mobile,is_mobile=mobile)
+      offline=True,locale='zh-CN',reduced_motion='reduce',has_touch=mobile,is_mobile=(mobile and browser.browser_type.name!='firefox'))
     tab=ctx.new_page()
     tab.set_default_timeout(7000)
     tab.on('pageerror',lambda e:errors.append(str(e)[:220]))
@@ -41,6 +48,11 @@ def size_check(tab):
             assert rail['y']>=max(box['bottom'],follow['bottom']), (dims,box,rail)
     # Every letter of the sample is visible inside its own pane.
     if tab.locator('#compare').is_visible():
+        control,action,box=tab.evaluate("""()=>['#columns','#playTest','.adjust'].map(s=>{
+          const r=document.querySelector(s).getBoundingClientRect()
+          return {x:r.x,right:r.right,width:r.width}
+        })""")
+        assert control['width']>=56 and action['right']<=box['right']+1,(dims,control,action,box)
         for pane in ('newRows','oldRows'):
             overflow=tab.locator('#'+pane).evaluate("""el=>Math.max(0,...Array.from(el.querySelectorAll('.cell')).map(
               g=>g.getBoundingClientRect().right-el.getBoundingClientRect().right))""")
@@ -53,7 +65,7 @@ def slider(tab,selector,value):
     for _ in range(count):control.press('ArrowRight')
     assert int(control.input_value())==value
 
-def run(file,out,stress):
+def run(file,out,stress,engine='chromium'):
     out.mkdir(parents=True,exist_ok=True)
     errors=[];requests=[]
     report={'offline':True,'status':'RUNNING','checks':[],'devices':[]}
@@ -61,8 +73,9 @@ def run(file,out,stress):
         if errors or requests:raise AssertionError((errors[:3],requests[:3]))
         report['checks'].append(name);print('PASS',name,flush=True)
     with sync_playwright() as pw:
-        browser=start(pw)
-        report['chromium']=browser.version
+        browser=start(pw,engine)
+        report[engine]=browser.version
+        report['touchViewportOnly']=engine=='firefox'
         t=visit(browser,file,errors,requests)
         loc=lambda name:t.locator('#'+name)
         def click(name):loc(name).click()
@@ -212,6 +225,7 @@ if __name__=='__main__':
     ap.add_argument('html',type=Path)
     ap.add_argument('--out',type=Path,default=ROOT/'work/output/playwright')
     ap.add_argument('--stress',action='store_true')
+    ap.add_argument('--engine',choices=['chromium','firefox','webkit'],default='chromium')
     a=ap.parse_args()
-    result=run(a.html.resolve(),a.out,a.stress)
+    result=run(a.html.resolve(),a.out,a.stress,a.engine)
     (a.out/'report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
