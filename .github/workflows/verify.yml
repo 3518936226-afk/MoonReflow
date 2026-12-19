@@ -45,6 +45,8 @@ jobs:
           python -B tools/verify.py --exact --full --typecheck
           --native stock --viewer --extra-browser firefox --extra-browser webkit
           --moonetui work/moonetui-cache --out work/ci
+      - name: Rebuild both hosts with the stock Native backend and compare VT bytes
+        run: sh scripts/native-hosts.sh work/ci
       - name: List stage outcomes
         if: always()
         shell: bash
