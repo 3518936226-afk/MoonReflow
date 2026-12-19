@@ -1,0 +1,32 @@
+# A MoonetUI log that can be read while new output arrives
+
+[ReflowLog](log.mbt) is a MoonetUI 0.6.1 Widget. Keep the transcript in a MoonReflow `Viewport` and give the same instance to the widget. The host retains control of the input source, event loop and focus. This optional example has its own `moon.mod`. Installing the core does not pull in a TUI.
+
+## Run the comparison
+
+From the source checkout with the [pinned tools](../../docs/VERIFICATION.md), run the first command once with network access. The remaining commands run offline. Choose a fresh output directory each time.
+
+```sh
+python -B tools/moonetui.py --fetch
+python -B tools/moonetui.py --out work/widget
+python -B tools/replay.py work/widget work/TerminalReplay.html
+```
+
+Open the HTML file or examine `work/widget/xterm.json`. The [driver](demo/main.mbt) starts three MoonetUI applications using the real Headless driver. For each frame it checks `App.screen()` and feeds the emitted bytes to MoonetUI's VT grid. An [independent reader](../../tools/xterm.mjs) sends those bytes to xterm.js in seven-byte chunks and inspects the resulting cells. Both libraries and the optional dependency closure are [pinned](../../integration/moonetui/lock.json).
+
+| Experiment | What to check |
+|---|---|
+| Plain RichLog and plain ReflowLog | Write `abcdefghijkl` at width 12, then resize to 4. RichLog with `min_width=1` and `wrap=true` shows `abcd` with two empty rows. ReflowLog also shows `efgh` and `ijkl`. Each narrow frame used 56 bytes. |
+| Colored ReflowLog | Split an SGR sequence between packets. Pin the g, append two more lines, widen, recolor, edit, follow the end, page up, and finally evict the pin. The pinned append emits zero bytes. Changing just the color emits 44. |
+
+These observations apply to this sequence and configuration. They establish a difference in resize behavior and say nothing about which implementation is faster. See the [captured grids](../../evidence/0.3.0/moonetui/xterm.json).
+
+## Use the widget
+
+1. Include this adapter, MoonReflow and MoonetUI in a workspace. Use [moon.mod](moon.mod) and [moon.pkg](moon.pkg) for package names. The generated `work/widget/moon.work` is a complete local example.
+2. Choose `keep_lines` for your history. Create one `@ansi.Reader()` per input stream if it contains SGR. Call `push_to` with a source-line limit, handle rejection before accepting another packet, and call `finish_to` at EOF.
+3. Construct `@adapter.ReflowLog::new(view)` and mount it with `@app.leaf`. Call `ui.repaint(id)` after host writes. The widget uses the allocated size and viewport revision. If a palette callback changes independently, call `log.invalidate()` before requesting a repaint.
+4. A focused widget accepts arrow keys, PageUp, PageDown, Home and End. Wheel events move three rows. Ctrl and Alt combinations pass through. Host code can also use `view.find`, `view.pin` and `view.follow`.
+5. Inspect `fallback_spans()` if symbols differ across terminals. When a segment would change the host's measured width the widget may replace characters for display. The original text remains in the viewport.
+
+To back out, replace the widget leaf and retain your input stream. A viewport may already have evicted history, so keep original logs separately if you need lossless replay. The tests exercise an application with a headless driver. No upstream adoption or physical terminal session is implied.

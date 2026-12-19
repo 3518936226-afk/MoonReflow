@@ -1,62 +1,86 @@
-# 复现验收
+# 验证与复现 · 0.3.0
 
-本地完整运行通过 **40 个阶段**。[原始总报告](../evidence/0.2.0/report.json) 含运行环境、每阶段退出码与耗时、源码摘要、消费者输出、种子及每种操作的分布。最终补齐说明文件后的发行包另做消费者复检，ZIP 摘要以交付目录的 SHA256SUMS 为准。总报告内的本地打包摘要对应该轮运行时的文档快照。
+2026-12-19 本地候选版。[主报告](../evidence/0.3.0/report.json) 记录 Windows x64 的 49 个步骤，包含运行环境、阶段退出码、计时与产物摘要。另有 [同一库包的 Linux Native 运行](../evidence/0.3.0/linux-native.txt)。两套结果来自同一台电脑，不属于远程 CI 或第三方背书。
 
-## 最短路径
+## 选择一条路径
 
-已装锁定版 MoonBit 时，在源码根目录运行以下命令。快速检查需要 Node 22+、Python 3.12+，不下载依赖。`--sdk` 应指向包含 bin 的 SDK 根目录。使用已配置的 MOON_HOME 时可省略该选项。
+| 你手里有什么 | 怎么做 |
+|---|---|
+| 只有离线演示 | 直接打开 `MoonReflow.html` 或 `TerminalReplay.html`，按 [现场路线](DEMO.md) 试用 |
+| 只想试用 MoonBit | 解压 starter 包后在 `reader` 内运行 `moon run quick --target wasm-gc --frozen -d`，再运行 `moon run . --target wasm-gc --release --frozen -d`。保留同级的 `lib` 和根目录的 `moon.work` |
+| 完整源码和 Python | 在源码根目录运行 `python -B tools/audit.py`。只读核对当前库源码摘要、变异、终端记录和原始计时。可另传 `--kit` 和 `--archive` 检查解压后的离线目录和库 ZIP |
+| 完整源码和锁定的编译环境 | 下方快速检查编译实际代码。完整套件还会运行独立模型、宿主组件和浏览器 |
+
+请将源码解压到独立目录。在另一个仓库忽略的子目录中运行 `moon package` 可能退出成功但生成空包。`tools/consumer.py` 会显式拒绝，参见 [打包复验](BUG_JOURNAL.md#packaging)。重复执行时换一个空的输出路径，避免混入以前构建的文件。
+
+## 快速检查
+
+需要锁定的 MoonBit 工具链、Python 3.12+、Node 22+。已配置 MOON_HOME 时直接从源码根目录运行。也可给 `verify.py` 传入 `--sdk`，指向包含 bin 的 SDK 根目录。命令本身不下载依赖。
 
 ```sh
 moon test --target wasm-gc --frozen
-python -B tools/verify.py
+python -B tools/verify.py --out work/first
+python -B tools/starter.py --out work/first-starter.zip --check
 ```
 
-生成本机独立的 `work/verify-*/` 目录，包含每阶段日志、实际编译的离线包、测试消费者和报告。指定 `--out work/my-run` 时目录必须尚不存在。若需离线运行，先备好 SDK、编译器和所选附加套件。只要有一个阶段不符合预期，就返回非零状态。
-
-## 源码压缩包的路径
-
-请将源码解压到独立目录。若在其他仓库的被忽略子目录内执行，当前锁定版 `moon package` 可能成功退出却写出空 ZIP。此时 `tools/consumer.py` 会报错。对照检查 `git check-ignore -v README.md`，改在独立目录解压后重试。不要删除外层忽略规则。参见 [打包复验](BUG_JOURNAL.md#packaging)。
+`work/first/` 里有报告、逐阶段日志、打包的 JS、CLI、主阅读器和单独编译的下游消费者。`--check` 另将生成的 starter 解压到含中文和空格的路径，验证最小程序、完整消费者和超限回归。`moon package --frozen` 可以独立生成纯库 ZIP。
 
 ## Windows x64 完整复现
 
-使用 PowerShell 7，在新源码目录执行。请先安装 Python 3.14.4、Node 24.20.0（含 npm）和 GCC，原机使用 MinGW GCC 15.2.0。准备步骤会联网下载固定 SDK、core、Oracle 库、Chromium 和 TypeScript，安装范围限于项目 work 目录。请为测试和浏览器缓存预留磁盘空间。
+原机使用 PowerShell 7、Python 3.14.4、Node 24.20.0（含 npm）和 MinGW GCC 15.2.0。首次使用 `-Prepare` 联网将 [锁定的 SDK 和 core](../toolchain.lock.json)、参考库、浏览器、TypeScript、[可选宿主依赖及 xterm.js](../integration/moonetui/lock.json) 安装在项目 work 目录。后续去掉 `-Prepare`。多次完整运行会生成不同目录，注意预留磁盘。
 
 ```powershell
-./scripts/review.ps1 -Prepare -Full -Viewer -Typecheck -Exact -Bench
+./scripts/review.ps1 -Prepare -Full -Viewer -WebKit -MoonetUI -Typecheck -Exact -Bench -Native mingw
 ```
 
-后续重跑去掉 `-Prepare`。已备好环境时也可使用原始命令，替换 SDK 路径。
+也可以在准备好这些工具后使用直接命令。`--moonetui` 接受前一步下载并校验的缓存路径。本轮在独立缓存目录完成。`--viewer` 负责主界面和调色示例，和 `--moonetui` 同用才运行真实终端页面的浏览器测试。`--extra-browser` 可重复。Windows 的 Firefox 启动未成功，不计入通过项。
 
 ```sh
-python -B tools/verify.py --sdk work/sdk --full --exact --viewer --typecheck --bench
+python -B tools/verify.py --sdk work/sdk --exact --full --native mingw --typecheck --viewer --extra-browser webkit --bench --moonetui work/moonetui-cache --out work/release
 ```
 
-- `--full` 加入原生、OpenSeek、历史失败重放、6 组差分、人工变异和缩小版基准。`--bench` 启用全部大样本。运行时间受硬件和负载影响。
-- `--exact` 额外匹配 Node 和 Python 补丁版本。MoonBit 始终按 [锁文件](../toolchain.lock.json) 核对。Windows 使用 [同步 Native 适配](../tools/native_windows.py)，未经修改的 SDK 同步源文件与官方生成的代码连接，未编译需要 MSVC 的事件及线程运行时。`--native skip` 明确放弃此项。
-- Linux x64 准备命令和固定 Action 修订见 [工作流](../.github/workflows/verify.yml)。Ubuntu 作业使用 `--native stock`。本机仅检查了工作流结构和归档摘要，尚无 GitHub 执行记录。
+- `--full` 加入 Native、OpenSeek、历史失败重放、独立样式模型、6 组普通差分、人工变异和缩小版基准。另加 `--bench` 执行完整样本。`--exact` 额外匹配 Python 和 Node 补丁版本。
+- [Windows 同步 Native](../tools/native_windows.py) 使用官方生成的代码和同步运行时，未编译需要 MSVC 的事件及线程路径。可在配置 MSVC 的开发环境选择 `--native stock`。`--native skip` 会明确跳过。
+- [CI 配置](../.github/workflows/verify.yml) 固定 Linux 依赖与三种浏览器，另含可手动触发的 Windows 原版 Native 作业。工作流尚未在 GitHub 运行。
 
-## 通过到底代表什么
+## Linux x86_64
 
-| 检查 | 本次结果 | 可以排除的问题与边界 |
+[本机记录](../evidence/0.3.0/linux-native.json) 使用 QEMU 11.2.0 的 TCG 模拟、Debian 13.8 所选文件、Linux 6.12.117、GCC 14.2 和未改动的 MoonBit SDK 与 core。客户机以 RAM 文件系统启动，无共享盘和网络。传入库 ZIP 解压文件、源消费者、[两组宿主输入摘要](../evidence/0.3.0/linux-inputs.json) 对应的源文件和同一份测试脚本。本机用此方法检验代码，不用模拟器耗时作性能依据。镜像和系统二进制没有放入发行包。
+
+在普通 Linux 上用同版工具链可分别重跑。以下默认从全新目录开始。若已有 SDK 可按本机方式设置 MOON_HOME 并跳过引导步骤。`--fetch` 需要网络。第一个消费者命令会从模块 ZIP 创建独立工作区，`--native` 会在三个后端之外运行原版 Native。
+
+```sh
+python -B tools/bootstrap.py --fetch
+export MOON_HOME="$PWD/work/sdk"
+export PATH="$MOON_HOME/bin:$PATH"
+moon test --target native --frozen -d
+python -B tools/consumer.py --native --out work/native
+python -B tools/moonetui.py --fetch
+python -B tools/openseek.py --out work/hosts/openseek
+python -B tools/moonetui.py --out work/hosts/moonetui
+sh scripts/native-hosts.sh work/hosts
+```
+
+在 Linux 里，库本身 133 项通过，消费者输出逐行与 `expected.txt` 一致，下游降限测试通过。OpenSeek 18 项，MoonetUI 6 项，Native 与 JS 的 13 帧输入记录逐字节相等。OpenSeek 固定依赖含弃用语法与过长源码段的警告。首次把上游警告当错误会导致 [构建失败](../evidence/0.3.0/failures/native-upstream-warnings.txt)。按与 Wasm 相同的开关保留其诊断后重跑，未修改依赖。MoonetUI 的 moonbase 另有实验性 SIMD 依赖提示。
+
+## 检查了什么
+
+| 检查 | 实际结果 | 适用边界 |
 |---|---|---|
-| 格式、公开接口、Unicode 表 | 通过 | 独立目录重新生成接口、官方字形向量，核对 1,114,112 个码点属性 |
-| 4 种本地运行路径 | 每种 106 / 106 | 同一套断言在不同后端运行，不能相加成 424 个独立用例 |
-| [Unicode 17 边界](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) 与 [Emoji](../evidence/0.2.0/emoji.log) | 766 个断点样例，3,944 个完全限定序列 | 断点依据官方向量。两格是产品策略，Unicode 未承诺所有终端一致 |
-| [严格 UTF-8](../evidence/0.2.0/utf8.json) | 143,615 次检查 | 与 Node TextDecoder 的 fatal、ignoreBOM 模式对拍，覆盖全部标量值的分批输入、65,536 对字节的两种分片和 12,000 次随机输入 |
-| [行高及定位](../evidence/0.2.0/certificates.json) | 17,521 种宽度串，420,504 次秩查询，3,072 次跳转 | 有界穷举，另有数学证明，不能替代真实字形和历史序列测试 |
-| 分离消费者 | JS、Wasm-GC、Wasm 输出一致 | 输入拆开中文及 CRLF，固定后追加得到 0 个更新，改宽后仍选中「中-Z」，同时验证 rank=3、total=10 和跨行颜色 |
-| [OpenSeek](../integration/openseek/README.md) | 15 / 15，内含 697 组对照 | 仅比较双方约定相同的纯文本与宽度范围 |
-| [JS](../evidence/0.2.0/js-api.log) / [CLI](../evidence/0.2.0/cli.log) / TypeScript | 6 + 5 通过，类型检查通过 | 使用打包后的入口，另检查 [低层 ABI](../evidence/0.2.0/foreign.log) |
-| [浏览器](../evidence/0.2.0/browser/report.json) | 8 组旅程，6 种视口尺寸，0 个页面错误，0 次外部请求 | 包括导入失败保持旧文档、取消百万行生成、首尾定位，属于离线 Chromium 验证 |
+| 编译与公开面 | Windows 的 JS、Wasm-GC、Wasm、同步原生各 133 项。另做格式、公开接口与 1,114,112 码点的属性检查 | 同一组断言在多后端重跑不能相加当独立输入 |
+| [Unicode 17 断点](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) 和 [Emoji](../evidence/0.3.0/emoji.txt) | 766 个官方断点样本与 3,944 个完全限定序列 | 两格是本库的显示策略 |
+| [严格 UTF-8](../evidence/0.3.0/utf8.json) | 143,615 项对比 | 对照 Node TextDecoder 的 fatal 与 ignoreBOM 模式，含所有标量分批输入、65,536 对字节各两种分片和 12,000 个随机输入 |
+| [行高证明](../evidence/0.3.0/certificates.json) | 17,521 种宽度串，420,504 次秩查询，3,072 次逆查 | 有限穷举，和 [数学条件](ARCHITECTURE.md) 配合使用 |
+| [跨页环](../evidence/0.3.0/ring.json) | 保留 129、130、257 行，缓存 1 或 17 行。54 轮编辑、追加和旋转，59,608 次排名、49,288 次逆查，60 组热行续写 | 逐源行从头排版，和缓存目录做对照。共享基础折行逻辑 |
+| [暂停](../evidence/0.3.0/slices.json) 及 [绘制](../evidence/0.3.0/paint.json) | 25,757 次分片调用，4,420 次恢复跳转。另有 12,000 组显示与反查输入 | 包含缓存冲突、UTF-16、颜色和原文坐标往返 |
+| [打包消费者](../evidence/0.3.0/consumer/result.json) 和 [文档示例](../evidence/0.3.0/snippets/result.json) | 同一个 83 文件库 ZIP，外部合法读通过，非法构造与记录展开均被编译器拒绝。README、API 和 CLI 片段实际执行 | 本地导入，未通过包管理器发布 |
+| [JS](../evidence/0.3.0/js-api.txt)、[CLI](../evidence/0.3.0/cli.txt) 和类型检查 | 9 + 7 项通过，TypeScript strict 通过 | 使用打包后的公开入口 |
+| [OpenSeek](../integration/openseek/README.md) 和 [MoonetUI](../examples/moonetui/README.md) | OpenSeek 有 697 组局部纯文本对照。MoonetUI 的 [13 帧](../evidence/0.3.0/moonetui/xterm.json) 另交 xterm.js 重放 | 局部代码、真实组件和 Headless 驱动。没有外部采用 |
+| [Chromium](../evidence/0.3.0/browser/report.json) 和 [WebKit](../evidence/0.3.0/browser-webkit/report.json) | 主界面 9 组检查，另在 8 种宽度验证回放与人为改坏的记录，0 个页面错误、0 次外部请求 | 触摸视口模拟，未测移动真机。独立 [颜色示例](../evidence/0.3.0/palette/report.json) 在 Chromium 单独运行 |
 
-## 新增交互检查
+## 外部参考和反例
 
-- [paint](../evidence/0.2.0/paint.json) 对 12,000 个含随机标量的输入做显示宽度、分段边界、反查和命中往返。种子 731209。这是变形测试，与外部分词器验证分开。
-- [slices](../evidence/0.2.0/slices.json) 使用种子 61219，比较分片与按行目录。24,534 次调用、4,765 次就绪后跳转。两条路径共享基础排版器。
-- [样式对照](../style_oracle_test.mbt) 用逐字符稠密模型执行 240 次确定性单行 ASCII 随机操作，重放补丁并检查旧帧不变。多行和复杂字素另有固定用例。
-- [彩色示例](../evidence/0.2.0/palette/report.json) 在两个视口核对跨行颜色、逐标量与整段等价、点击坐标及不识别指令的处理。可单独运行 `python -B tools/colors.py out/local/ColorLogs.html --check work/palette/report.json`。
-
-## 找反例的方式
+[样式模型](../tools/style_oracle.py) 从原始字节开始，解码 UTF-8，维护稠密逐字符样式，独立排版和选取视窗，核对打包后 JS 库返回的帧和差分读者。种子 20261219，[1,000 条序列各 105 步](../evidence/0.3.0/styled.json)。其中 65,321 帧在固定阅读位置，14,730 帧经历淘汰，5,045 次非法输入，16,725 次超限。类别可以重叠。与下面的普通模型分开计数。
 
 [Python 参考模型](../tools/oracle.py) 每步从保留原文完整重建，与 [JS 驱动](../tools/probe.mjs) 执行的编译产物比较。参考分簇用 regex 2026.12.10，宽度用 wcwidth 0.9.6。参考宽度表是 Unicode 18，使用共享字符集，并明确为单个区域指示符指定一格。该模型可独立检查定位、截断、改宽和目录状态，不能据此宣称所有 Unicode 字符的终端行为相同。
 
@@ -77,4 +101,6 @@ python -B tools/oracle.py --profile partial --seed 88883 --cases 400 --steps 110
 python -B tools/mutate.py --out work/check-mutation.json
 ```
 
-[变异初次结果](../evidence/mutation-initial.json) 有 1 个存活。补充锚点高度收缩测试后，[本版 27 个变异](../evidence/0.2.0/mutation.json) 全被检出，恢复后的控制组通过。变异是人工设定，实际开发缺陷另见 [BUG_JOURNAL](BUG_JOURNAL.md)。
+[首轮变异记录](../evidence/0.3.0/failures/mutation-initial.json) 有一处无法编译和一个存活变异。修复测试缺口后，[37 个变异](../evidence/0.3.0/mutation.json) 均能编译且有实际失败，原始与恢复控制组都通过。它们是人工选择的缺陷，真实开发中发生的问题详见 [缺陷记录](BUG_JOURNAL.md)。
+
+[核对工具](../tools/audit.py) 用标准库重新计算三份改宽基线、两个版本的交互计时和九组宿主实验。它还能检查证据内部是否一致，不能鉴定记录来源，也不能代替在另一台机器实际运行。请用 [支持矩阵](SUPPORT_MATRIX.md) 区分本地通过、未验证和未实现。
