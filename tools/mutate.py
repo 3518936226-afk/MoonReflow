@@ -34,6 +34,16 @@ MUTANTS=[
  ('M25','styles.mbt','if separate {','if !separate {','misplace a zero-width display separator'),
  ('M26','ansi/parser.mbt','code - 82','code - 81','shift the bright palette'),
  ('M27','ansi/parser.mbt','val > 255','val > 256','admit palette index 256'),
+ ('M28','rank.mbt','(cells - 1) % w + k <= w','(cells - 1) % w + k <= w + 1','certify a row without its last wide-cell slack'),
+ ('M29','rank.mbt','self.put(self.next, next)','self.put(self.next, if next == code { next } else { code })','retain stale height after reflow'),
+ ('M30','slice.mbt','length >= 256 && printable_ascii(part)','length > 256 && printable_ascii(part)','miss the small plain-run threshold'),
+ ('M31','slice.mbt','c.id == line && c.index.project(self.policy)','c.id != line && c.index.project(self.policy)','reuse the wrong projected source in a direct-mapped cache'),
+ ('M32','viewport.mbt','!cursor.accept(run.text, cap)','!cursor.accept(run.text, cap + 1)','let a multi-run packet exceed its limit'),
+ ('M33','ansi/reader.mbt','let next = self.parser.snapshot()','let next = if chunk is Some(_) { self.parser } else { self.parser.snapshot() }','leak speculative SGR state across a rejection'),
+ ('M34','ansi/reader.mbt','let decoder = self.decoder.copy()','let decoder = self.decoder','count accepted UTF-8 bytes before source admission'),
+ ('M35','stream/decode.mbt','lo: self.lo,','lo: 128,','drop a restricted continuation range on copy'),
+ ('M36','styles.mbt','self.generation += 1L','self.generation += 0L','stale widget after style changes'),
+ ('M37','paint_host.mbt','if width == columns {','if width >= columns {','accept a host span wider than the painted row'),
 ]
 def run_tests(base,log):
     with log.open('wb') as output:
