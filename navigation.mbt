@@ -98,10 +98,15 @@ fn Viewport::retreat(self : Viewport, from : Cursor, rows : Int32) -> Cursor {
 }
 
 ///|
+fn Viewport::preferred_row(self : Viewport, a : Anchor) -> Int32 {
+  a.at.min(self.height - 1)
+}
+
+///|
 fn Viewport::top_for(self : Viewport, a : Anchor) -> Cursor {
   let line = a.line
   let row = self.index(line).locate(a.offset)
-  self.retreat({ line, row, }, a.at.min(self.height - 1))
+  self.retreat({ line, row, }, self.preferred_row(a))
 }
 
 ///|
@@ -147,10 +152,52 @@ fn Viewport::forward(self : Viewport, from : Cursor, rows : Int32) -> Cursor {
 }
 
 ///|
+fn Viewport::scroll_indexed(
+  self : Viewport,
+  d : Directory,
+  delta : Int32,
+) -> Unit {
+  let first = self.first_line()
+  let last = self.last_line()
+  let mut prefix = -1L
+  let from = self.frame_rank(d)
+  if self.focus is None || (self.focus is Some(anchor) && anchor.line == last) {
+    prefix = d.before(first, last)
+  }
+  let next = if delta < 0 {
+    (from + delta.to_int64()).max(0L)
+  } else {
+    if prefix < 0L {
+      prefix = d.before(first, last)
+    }
+    let total = prefix + self.index(last).count().to_int64()
+    let tail = (total - self.height.to_int64()).max(0L)
+    if delta.to_int64() >= tail - from {
+      self.follow()
+      return
+    }
+    from + delta.to_int64()
+  }
+  if next == from {
+    return
+  }
+  let dest = if prefix >= 0L && next >= prefix {
+    Cursor::{ line: last, row: (next - prefix).to_int(), }
+  } else {
+    d.select(first, next)
+  }
+  ignore(self.pin(line=dest.line, offset=self.index(dest.line).start(dest.row)))
+}
+
+///|
 /// Move by physical rows. Negative values read earlier output. Moving
 /// down to a full tail frame resumes follow mode. A zero delta is a no-op.
 pub fn Viewport::scroll(self : Viewport, delta : Int32) -> Unit {
   if delta == 0 || (self.is_following() && delta > 0) {
+    return
+  }
+  if self.directory is Some(d) && d.next == self.last_line() {
+    self.scroll_indexed(d, delta)
     return
   }
   let from = match self.focus {
