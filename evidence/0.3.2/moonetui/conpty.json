@@ -1,0 +1,367 @@
+{
+  "programSHA256": "e561214cf64e1c4978dd6018bdddcded7779598d588d0b596900d2b8480fb0e4",
+  "upstreamSHA256": "7d287271641bc6e677c0bc6865605f869aca419af8d1d41596722777cdaf9649",
+  "method": "Windows ConPTY via pywinpty 3.1.2, Node and @xterm/headless 6.0.0, 10 rows. Synthetic MoonetUI logs. No physical terminal or external users.",
+  "reference": "Same Screen::new with the original root and no added key guide. Enter at 36 columns has no effect.",
+  "sequence": [
+    "open",
+    "resize 36",
+    "Enter",
+    "Up",
+    "Down",
+    "resize 22",
+    "resize 80",
+    "Esc",
+    "/8412 Enter",
+    "Up",
+    "Enter",
+    "resize 36",
+    "resize 80",
+    "Enter",
+    "q"
+  ],
+  "before": [
+    {
+      "frame": "wide",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        " moonetui  logs                      api.log · 200 lines · 10 errors · tailing  ",
+        "────────────────────────────────────────────────────────────────────────────────",
+        "   195  18:06:28   WARN  backing off 4s                                        ▌",
+        "   196  18:06:30   INFO  checkpoint starting: time                             ▌",
+        "   197  18:06:32   INFO  POST /v1/checkout 201 84ms                            ▌",
+        "   198  18:06:34   WARN  upstream gave 503 for 3s                              ▌",
+        "   199  18:06:36   WARN  job 8414 failed: timeout                              ▏",
+        " ▎ 200  18:06:38   INFO  job 8412 sent in 240ms                                ▌",
+        "  1 info 104   2 warn 86   3 error 10    /   200 shown                          ",
+        "  1-3  levels   ↑↓  scroll   e  error   space  hold   /  filter   q  quit       "
+      ]
+    },
+    {
+      "frame": "narrow",
+      "width": 36,
+      "height": 10,
+      "grid": [
+        "api.log · 200 lines · 10 errors · ta",
+        "────────────────────────────────────",
+        "   195  18:06:28   WARN  backing o ▌",
+        "   196  18:06:30   INFO  checkpoin ▌",
+        "   197  18:06:32   INFO  POST /v1/ ▌",
+        "   198  18:06:34   WARN  upstream  ▌",
+        "   199  18:06:36   WARN  job 8414  ▏",
+        " ▎ 200  18:06:38   INFO  job 8412  ▌",
+        "  1 info 104   2 warn 86   3 error 1",
+        "  1-3  levels   ↑↓  scroll   e  erro"
+      ]
+    },
+    {
+      "frame": "enter",
+      "width": 36,
+      "height": 10,
+      "grid": [
+        "api.log · 200 lines · 10 errors · ta",
+        "────────────────────────────────────",
+        "   195  18:06:28   WARN  backing o ▌",
+        "   196  18:06:30   INFO  checkpoin ▌",
+        "   197  18:06:32   INFO  POST /v1/ ▌",
+        "   198  18:06:34   WARN  upstream  ▌",
+        "   199  18:06:36   WARN  job 8414  ▏",
+        " ▎ 200  18:06:38   INFO  job 8412  ▌",
+        "  1 info 104   2 warn 86   3 error 1",
+        "  1-3  levels   ↑↓  scroll   e  erro"
+      ]
+    },
+    {
+      "frame": "restore",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        " moonetui  logs                      api.log · 200 lines · 10 errors · tailing  ",
+        "────────────────────────────────────────────────────────────────────────────────",
+        "   195  18:06:28   WARN  backing off 4s                                        ▌",
+        "   196  18:06:30   INFO  checkpoint starting: time                             ▌",
+        "   197  18:06:32   INFO  POST /v1/checkout 201 84ms                            ▌",
+        "   198  18:06:34   WARN  upstream gave 503 for 3s                              ▌",
+        "   199  18:06:36   WARN  job 8414 failed: timeout                              ▏",
+        " ▎ 200  18:06:38   INFO  job 8412 sent in 240ms                                ▌",
+        "  1 info 104   2 warn 86   3 error 10    /   200 shown                          ",
+        "  1-3  levels   ↑↓  scroll   e  error   space  hold   /  filter   q  quit       "
+      ]
+    },
+    {
+      "frame": "quit",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "reader": [
+    {
+      "frame": "open",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        " moonetui  logs                      api.log · 200 lines · 10 errors · tailing  ",
+        "────────────────────────────────────────────────────────────────────────────────",
+        "   196  18:06:30   INFO  checkpoint starting: time                             ▌",
+        "   197  18:06:32   INFO  POST /v1/checkout 201 84ms                            ▌",
+        "   198  18:06:34   WARN  upstream gave 503 for 3s                              ▌",
+        "   199  18:06:36   WARN  job 8414 failed: timeout                              ▌",
+        " ▎ 200  18:06:38   INFO  job 8412 sent in 240ms                                ▌",
+        "  1 info 104   2 warn 86   3 error 10    /   200 shown                          ",
+        "  1-3  levels   ↑↓  scroll   e  error   space  hold   /  filter   q  quit       ",
+        "  Enter  read/back   q  quit                                                    "
+      ]
+    },
+    {
+      "frame": "narrow",
+      "width": 36,
+      "height": 10,
+      "grid": [
+        "api.log · 200 lines · 10 errors · ta",
+        "────────────────────────────────────",
+        "   196  18:06:30   INFO  checkpoin ▌",
+        "   197  18:06:32   INFO  POST /v1/ ▌",
+        "   198  18:06:34   WARN  upstream  ▌",
+        "   199  18:06:36   WARN  job 8414  ▌",
+        " ▎ 200  18:06:38   INFO  job 8412  ▌",
+        "  1 info 104   2 warn 86   3 error 1",
+        "  1-3  levels   ↑↓  scroll   e  erro",
+        "  Enter  read/back   q  quit        "
+      ]
+    },
+    {
+      "frame": "expand",
+      "width": 36,
+      "height": 10,
+      "grid": [
+        "ing: time                           ",
+        "  197 18:06:32 INFO POST /v1/checkou",
+        "t 201 84ms                          ",
+        "  198 18:06:34 WARN upstream gave 50",
+        "3 for 3s                            ",
+        "  199 18:06:36 WARN job 8414 failed:",
+        " timeout                            ",
+        "> 200 18:06:38 INFO job 8412 sent in",
+        " 240ms                              ",
+        "  Enter  read/back   q  quit        "
+      ]
+    },
+    {
+      "frame": "up",
+      "width": 36,
+      "height": 10,
+      "grid": [
+        "  196 18:06:30 INFO checkpoint start",
+        "ing: time                           ",
+        "  197 18:06:32 INFO POST /v1/checkou",
+        "t 201 84ms                          ",
+        "  198 18:06:34 WARN upstream gave 50",
+        "3 for 3s                            ",
+        "  199 18:06:36 WARN job 8414 failed:",
+        " timeout                            ",
+        "> 200 18:06:38 INFO job 8412 sent in",
+        "  Enter  read/back   q  quit        "
+      ]
+    },
+    {
+      "frame": "down",
+      "width": 36,
+      "height": 10,
+      "grid": [
+        "ing: time                           ",
+        "  197 18:06:32 INFO POST /v1/checkou",
+        "t 201 84ms                          ",
+        "  198 18:06:34 WARN upstream gave 50",
+        "3 for 3s                            ",
+        "  199 18:06:36 WARN job 8414 failed:",
+        " timeout                            ",
+        "> 200 18:06:38 INFO job 8412 sent in",
+        " 240ms                              ",
+        "  Enter  read/back   q  quit        "
+      ]
+    },
+    {
+      "frame": "tighter",
+      "width": 22,
+      "height": 10,
+      "grid": [
+        "  197 18:06:32 INFO PO",
+        "ST /v1/checkout 201 84",
+        "ms                    ",
+        "  198 18:06:34 WARN up",
+        "stream gave 503 for 3s",
+        "  199 18:06:36 WARN jo",
+        "b 8414 failed: timeout",
+        "> 200 18:06:38 INFO jo",
+        "b 8412 sent in 240ms  ",
+        "  Enter  read/back   q"
+      ]
+    },
+    {
+      "frame": "wider",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        "  192 18:06:22 WARN job 8414 failed: timeout                                    ",
+        "  193 18:06:24 INFO job 8412 sent in 240ms                                      ",
+        "  194 18:06:26 INFO cache warm, 4121 keys                                       ",
+        "  195 18:06:28 WARN backing off 4s                                              ",
+        "  196 18:06:30 INFO checkpoint starting: time                                   ",
+        "  197 18:06:32 INFO POST /v1/checkout 201 84ms                                  ",
+        "  198 18:06:34 WARN upstream gave 503 for 3s                                    ",
+        "  199 18:06:36 WARN job 8414 failed: timeout                                    ",
+        "> 200 18:06:38 INFO job 8412 sent in 240ms                                      ",
+        "  Enter  read/back   q  quit                                                    "
+      ]
+    },
+    {
+      "frame": "back",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        " moonetui  logs                      api.log · 200 lines · 10 errors · tailing  ",
+        "────────────────────────────────────────────────────────────────────────────────",
+        "   196  18:06:30   INFO  checkpoint starting: time                             ▌",
+        "   197  18:06:32   INFO  POST /v1/checkout 201 84ms                            ▌",
+        "   198  18:06:34   WARN  upstream gave 503 for 3s                              ▌",
+        "   199  18:06:36   WARN  job 8414 failed: timeout                              ▌",
+        " ▎ 200  18:06:38   INFO  job 8412 sent in 240ms                                ▌",
+        "  1 info 104   2 warn 86   3 error 10    /   200 shown                          ",
+        "  1-3  levels   ↑↓  scroll   e  error   space  hold   /  filter   q  quit       ",
+        "  Enter  read/back   q  quit                                                    "
+      ]
+    },
+    {
+      "frame": "filter",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        " moonetui  logs                         api.log · 200 lines · 10 errors · held  ",
+        "────────────────────────────────────────────────────────────────────────────────",
+        "   175  18:05:48   INFO  job 8412 sent in 240ms                                ▌",
+        "   186  18:06:10   INFO  job 8412 sent in 240ms                                ▌",
+        "   193  18:06:24   INFO  job 8412 sent in 240ms                                ▌",
+        " ▎ 200  18:06:38   INFO  job 8412 sent in 240ms                                ▌",
+        "                                                                               ▌",
+        "  1 info 104   2 warn 86   3 error 10    /8412   24 shown                       ",
+        "  1-3  levels   ↑↓  scroll   e  error   space  hold   /  filter   q  quit       ",
+        "  Enter  read/back   q  quit                                                    "
+      ]
+    },
+    {
+      "frame": "previous",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        " moonetui  logs                         api.log · 200 lines · 10 errors · held  ",
+        "────────────────────────────────────────────────────────────────────────────────",
+        "   168  18:05:34   INFO  job 8412 sent in 240ms                                ▌",
+        "   175  18:05:48   INFO  job 8412 sent in 240ms                                ▌",
+        "   186  18:06:10   INFO  job 8412 sent in 240ms                                ▌",
+        " ▎ 193  18:06:24   INFO  job 8412 sent in 240ms                                ▌",
+        "   200  18:06:38   INFO  job 8412 sent in 240ms                                ▌",
+        "  1 info 104   2 warn 86   3 error 10    /8412   24 shown                       ",
+        "  1-3  levels   ↑↓  scroll   e  error   space  hold   /  filter   q  quit       ",
+        "  Enter  read/back   q  quit                                                    "
+      ]
+    },
+    {
+      "frame": "enter-filter",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        "  136 18:04:30 WARN job 8412 sent in 240ms                                      ",
+        "  143 18:04:44 INFO job 8412 sent in 240ms                                      ",
+        "  150 18:04:58 INFO job 8412 sent in 240ms                                      ",
+        "  161 18:05:20 INFO job 8412 sent in 240ms                                      ",
+        "  168 18:05:34 INFO job 8412 sent in 240ms                                      ",
+        "  175 18:05:48 INFO job 8412 sent in 240ms                                      ",
+        "  186 18:06:10 INFO job 8412 sent in 240ms                                      ",
+        "> 193 18:06:24 INFO job 8412 sent in 240ms                                      ",
+        "  200 18:06:38 INFO job 8412 sent in 240ms                                      ",
+        "  Enter  read/back   q  quit                                                    "
+      ]
+    },
+    {
+      "frame": "narrow-filter",
+      "width": 36,
+      "height": 10,
+      "grid": [
+        " 240ms                              ",
+        "  168 18:05:34 INFO job 8412 sent in",
+        " 240ms                              ",
+        "  175 18:05:48 INFO job 8412 sent in",
+        " 240ms                              ",
+        "  186 18:06:10 INFO job 8412 sent in",
+        " 240ms                              ",
+        "> 193 18:06:24 INFO job 8412 sent in",
+        " 240ms                              ",
+        "  Enter  read/back   q  quit        "
+      ]
+    },
+    {
+      "frame": "wide-filter",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        "  136 18:04:30 WARN job 8412 sent in 240ms                                      ",
+        "  143 18:04:44 INFO job 8412 sent in 240ms                                      ",
+        "  150 18:04:58 INFO job 8412 sent in 240ms                                      ",
+        "  161 18:05:20 INFO job 8412 sent in 240ms                                      ",
+        "  168 18:05:34 INFO job 8412 sent in 240ms                                      ",
+        "  175 18:05:48 INFO job 8412 sent in 240ms                                      ",
+        "  186 18:06:10 INFO job 8412 sent in 240ms                                      ",
+        "> 193 18:06:24 INFO job 8412 sent in 240ms                                      ",
+        "  200 18:06:38 INFO job 8412 sent in 240ms                                      ",
+        "  Enter  read/back   q  quit                                                    "
+      ]
+    },
+    {
+      "frame": "close",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        " moonetui  logs                         api.log · 200 lines · 10 errors · held  ",
+        "────────────────────────────────────────────────────────────────────────────────",
+        "   168  18:05:34   INFO  job 8412 sent in 240ms                                ▌",
+        "   175  18:05:48   INFO  job 8412 sent in 240ms                                ▌",
+        "   186  18:06:10   INFO  job 8412 sent in 240ms                                ▌",
+        " ▎ 193  18:06:24   INFO  job 8412 sent in 240ms                                ▌",
+        "   200  18:06:38   INFO  job 8412 sent in 240ms                                ▌",
+        "  1 info 104   2 warn 86   3 error 10    /8412   24 shown                       ",
+        "  1-3  levels   ↑↓  scroll   e  error   space  hold   /  filter   q  quit       ",
+        "  Enter  read/back   q  quit                                                    "
+      ]
+    },
+    {
+      "frame": "quit",
+      "width": 80,
+      "height": 10,
+      "grid": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ]
+}

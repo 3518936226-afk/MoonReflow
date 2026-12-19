@@ -12,6 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from consumer import unpack, package_path
+from release_labels import version as release_version
 
 BASE_SHA = 'c613f7a2b86bc55a92e8ea83464e495859c8a7d7f2c716a83425edb281a93098'
 
@@ -34,7 +35,7 @@ def prepare(root, archive, version, width, repeats):
 
 
 def run(out, quick):
-    packages = {'0.3.0': ROOT/'bench/baseline/paint-030.zip', '0.3.1': package_path()}
+    packages = {'0.3.0': ROOT/'bench/baseline/paint-030.zip', release_version(): package_path()}
     if sha(packages['0.3.0']) != BASE_SHA:
         raise ValueError('Baseline package differs')
     work = ROOT/'work'
@@ -56,7 +57,7 @@ def run(out, quick):
                     raise ValueError(row)
                 if local != 'true':
                     raise ValueError('unexpected substitution: '+row)
-                if version == '0.3.1' and int(calls) > 259:
+                if version != '0.3.0' and int(calls) > 259:
                     raise ValueError('callback budget exceeded: '+row)
                 samples.append(dict(version=version, trial=trial, case=case, step=int(step), inner=int(inner),
                                     columns=int(columns), calls=int(calls), local=local == 'true', us=float(value)))

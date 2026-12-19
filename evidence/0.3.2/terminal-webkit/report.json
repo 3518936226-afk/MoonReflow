@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "engine": "webkit",
+  "version": "27.2",
+  "frames": 13,
+  "invalidTraceRejected": true,
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "widths": [
+    320,
+    390,
+    720,
+    760,
+    860,
+    960,
+    1280,
+    1366
+  ],
+  "htmlSHA256": "c783ba20dac29bb22c6dbf78cd280f6f83b23f5140080cfe7d1d49b8a527cde1"
+}

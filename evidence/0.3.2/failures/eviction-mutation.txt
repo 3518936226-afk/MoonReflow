@@ -1,0 +1,20 @@
+MoonBit 0.1.20261207, Windows x64, JavaScript
+moon test . cells stream ansi --target js --frozen -d
+M40 in tools/mutate.py sets self.evicted = false on a rejected pin.
+Input package SHA-256 e57b331ed85eb96a35a7256b61be8d2f059c0ea516a2b9131050046f3168a329
+navigation.mbt SHA-256 before mutation and after restore c025988a9827ffceb60e04fe192807502e02fcfa91b1cae1455169ef67f6f541
+navigation.mbt SHA-256 with M40 cc75f7fbac1fe32f40cbb2f0d29ce43a42f66439ba158a75c8e4168a91a9c68a
+Tests used with the same implementation (SHA-256, previous then updated)
+bound_test.mbt 5595a326417c62b23a83d7bea5aec66496281a8df676f58d2f6dcd39492d3dd3 860bdbc0146f5e419c8beecea418373f2435ea39584ce7da09e8c488d2e68410
+indexed_scroll_test.mbt 4074e4893f9ab033b1e17771e8513d34745a67397389a953536001adedb41883 dcdb035b4afc39b63ba7b26c4390e5ef374752d18676f86cede2af2fc7f088d7
+revision_test.mbt 8b5604a6662ce04784052fff753b91903cd22ebe10c535dc922c58c7ea83396c bdc2795e48dabc9d76ec54d4e074ef1c16a99cd22668cf4ab292cbd43a9163fd
+
+Old tests, rejected pin clears eviction
+Total tests: 141, passed: 141, failed: 0.
+
+New assertions, same mutation
+[3518936226-afk/moonreflow] test revision_test.mbt:47 ("repeat pin keeps a frame unless it acknowledges eviction") failed: revision_test.mbt:58:3-58:31@3518936226-afk/moonreflow FAILED: `false` is not true
+Total tests: 141, passed: 140, failed: 1.
+
+New assertions, implementation restored
+Total tests: 141, passed: 141, failed: 0.

@@ -25,6 +25,15 @@ row0 cols=6, units=5
 
 在 `reader` 子目录先运行 `moon run quick --target wasm-gc --frozen -d`。这个最小程序把“检查”固定在第二个可见行。然后打开 `reader/quick/main.mbt`，把模拟日志、搜索词和宽度改成自己的例子，重复运行。原来的主程序和测试可随时用于对照。
 
+试一下反查。在 `quick/main.mbt` 的 `resize` 后插入以下两行。运行后应打印 `1:6`，表示“检”仍对应原文第 1 行、UTF-16 偏移 6，均从零计。
+
+```moonbit
+  guard history.locate(line=pos.line, offset=pos.start) is Some(box) else { abort("off screen") }
+  if history.hit(row=box.row, column=box.column) is Some(a) { println("\{a.line}:\{a.offset}") }
+```
+
+锚点淘汰后可重复查询 `was_evicted()`，读取不清除标记。要停在接管的最老行，调用 `history.pin(line=history.first_line())` 并检查返回值。要回到末尾，用 `history.follow()`。成功固定、实际移到新位置或恢复跟随后，标记才会清除。
+
 ## 带入现有项目
 
 工作区根目录的 `moon.work` 只列出 `lib` 和 `reader`。库代码来自独立的 MoonBit 包，阅读器使用公开 API。接入现有应用时，保留自己的模块名，参考 `reader/moon.mod` 和 `reader/moon.pkg` 声明依赖和包导入，将 `lib` 加到自己的本地工作区。阅读 `lib/docs/API.md`、`lib/docs/LIMITATIONS.md` 和许可文件了解契约与边界。

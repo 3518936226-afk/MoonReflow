@@ -1,0 +1,15 @@
+✔ show the last rows, expanding tabs and neutralizing control characters (109.7621ms)
+✔ source line is zero-based, seek and match use separate coordinate systems (520.555ms)
+✔ invalid options, malformed input and truncated streams never produce a final frame (741.4819ms)
+✔ multiple binary writes produce replayable JSON-lines and an explicit EOF (142.1276ms)
+✔ self description and a real file input (419.7828ms)
+✔ ANSI output uses decoded coordinates, no terminal controls and explicit spans (448.7358ms)
+✔ ANSI patches include the final flush even when input ends in an escape (256.891ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2644.8674

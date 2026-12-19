@@ -1,0 +1,8 @@
+width=-1 viewport=1 max_col=0 all_3_adapters_ok
+width=0 viewport=1 max_col=0 all_3_adapters_ok
+width=1 viewport=1 max_col=0 all_3_adapters_ok
+width=8 viewport=8 max_col=7 all_3_adapters_ok
+width=1048576 viewport=1048576 max_col=1048575 all_3_adapters_ok
+width=1048577 viewport=1048576 max_col=1048575 all_3_adapters_ok
+width=2000000 viewport=1048576 max_col=1048575 all_3_adapters_ok
+Total tests: 20, passed: 20, failed: 0.

@@ -1,0 +1,22 @@
+{
+  "profile": "history",
+  "seed": 20261218,
+  "steps": 80,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "versions": [
+    "18.0.0"
+  ],
+  "policyOverrides": [
+    "one cell per lone regional indicator"
+  ],
+  "status": "PASS",
+  "cases": 1,
+  "events": 6,
+  "distribution": {
+    "append": 5,
+    "edit": 1
+  },
+  "corpusSHA256": "f327ee89e0e70ff5ce0cf6bee82c85839723c3e0fe28bbd76d5e9b6f36d7758f"
+}

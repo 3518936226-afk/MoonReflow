@@ -19,6 +19,7 @@ test "end-of-line pin remains with the last character as text continues" {
   let v = @moonreflow.Viewport(width=3, height=1)
   v.append("abc")
   assert_true(v.pin(line=0, offset=3))
+  @debug.assert_eq(v.locate(line=0, offset=3), None)
   v.append("d")
   @debug.assert_eq(v.rows()[0].text, "abc")
 }

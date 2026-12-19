@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "node": "v24.20.0",
+  "frames": 13,
+  "observed": [
+    {
+      "widget": "RichLog",
+      "event": "open",
+      "grid": [
+        "abcdefghijkl",
+        "            ",
+        "            "
+      ],
+      "accent": null,
+      "bytes": 142
+    },
+    {
+      "widget": "RichLog",
+      "event": "narrow",
+      "grid": [
+        "abcd",
+        "    ",
+        "    "
+      ],
+      "accent": null,
+      "bytes": 56
+    },
+    {
+      "widget": "ReflowLog (plain)",
+      "event": "open",
+      "grid": [
+        "abcdefghijkl",
+        "            ",
+        "            "
+      ],
+      "accent": null,
+      "bytes": 142
+    },
+    {
+      "widget": "ReflowLog (plain)",
+      "event": "narrow",
+      "grid": [
+        "abcd",
+        "efgh",
+        "ijkl"
+      ],
+      "accent": null,
+      "bytes": 56
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "open",
+      "grid": [
+        "abcdefghijkl",
+        "            ",
+        "            "
+      ],
+      "accent": {
+        "fg": 1,
+        "bold": true,
+        "x": 6,
+        "y": 0
+      },
+      "bytes": 159
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "narrow",
+      "grid": [
+        "abcd",
+        "efgh",
+        "ijkl"
+      ],
+      "accent": {
+        "fg": 1,
+        "bold": true,
+        "x": 2,
+        "y": 1
+      },
+      "bytes": 73
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "pinned append",
+      "grid": [
+        "abcd",
+        "efgh",
+        "ijkl"
+      ],
+      "accent": {
+        "fg": 1,
+        "bold": true,
+        "x": 2,
+        "y": 1
+      },
+      "bytes": 0
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "widen",
+      "grid": [
+        "abcdef",
+        "ghijkl",
+        "NEXT  "
+      ],
+      "accent": {
+        "fg": 1,
+        "bold": true,
+        "x": 0,
+        "y": 1
+      },
+      "bytes": 79
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "recolor",
+      "grid": [
+        "abcdef",
+        "ghijkl",
+        "NEXT  "
+      ],
+      "accent": {
+        "fg": 2,
+        "bold": false,
+        "x": 0,
+        "y": 1
+      },
+      "bytes": 44
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "edit",
+      "grid": [
+        "QRcdef",
+        "ghijkl",
+        "NEXT  "
+      ],
+      "accent": {
+        "fg": 2,
+        "bold": false,
+        "x": 0,
+        "y": 1
+      },
+      "bytes": 34
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "end",
+      "grid": [
+        "ghijkl",
+        "NEXT  ",
+        "TAIL  "
+      ],
+      "accent": {
+        "fg": 2,
+        "bold": false,
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 70
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "page up",
+      "grid": [
+        "QRcdef",
+        "ghijkl",
+        "NEXT  "
+      ],
+      "accent": {
+        "fg": 2,
+        "bold": false,
+        "x": 0,
+        "y": 1
+      },
+      "bytes": 70
+    },
+    {
+      "widget": "ReflowLog",
+      "event": "evict",
+      "grid": [
+        "NEXT  ",
+        "TAIL  ",
+        "中文Z "
+      ],
+      "accent": null,
+      "bytes": 63
+    }
+  ]
+}

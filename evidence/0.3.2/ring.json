@@ -1,0 +1,68 @@
+{
+  "continuations": 60,
+  "status": "PASS",
+  "node": "v24.20.0",
+  "groups": [
+    {
+      "capacity": 129,
+      "cache": 1,
+      "rounds": 9,
+      "seeks": 6111,
+      "rankChecks": 7401,
+      "edits": 27,
+      "rotations": 8
+    },
+    {
+      "capacity": 129,
+      "cache": 17,
+      "rounds": 9,
+      "seeks": 6111,
+      "rankChecks": 7401,
+      "edits": 27,
+      "rotations": 8
+    },
+    {
+      "capacity": 130,
+      "cache": 1,
+      "rounds": 9,
+      "seeks": 6177,
+      "rankChecks": 7477,
+      "edits": 27,
+      "rotations": 8
+    },
+    {
+      "capacity": 130,
+      "cache": 17,
+      "rounds": 9,
+      "seeks": 6177,
+      "rankChecks": 7477,
+      "edits": 27,
+      "rotations": 8
+    },
+    {
+      "capacity": 257,
+      "cache": 1,
+      "rounds": 9,
+      "seeks": 12356,
+      "rankChecks": 14926,
+      "edits": 27,
+      "rotations": 8
+    },
+    {
+      "capacity": 257,
+      "cache": 17,
+      "rounds": 9,
+      "seeks": 12356,
+      "rankChecks": 14926,
+      "edits": 27,
+      "rotations": 8
+    }
+  ],
+  "semanticSHA256": "a683d8d72ae940da7d214bc99ba9a8bcaafc2bae6cce556be92d488391dec4ea",
+  "librarySHA256": "91ec4e9cd5c39b57bafa604c40a09c4e8ad2801ac709fc1b66c520d425e8e8a2",
+  "rankChecks": 59608,
+  "edits": 162,
+  "rotations": 48,
+  "rounds": 54,
+  "seeks": 49288
+}

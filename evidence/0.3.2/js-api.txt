@@ -1,0 +1,19 @@
+✔ pin, resize, locate, search and exact seek preserve source identity (6.7651ms)
+✔ bytes and text may mix only between scalars, with rollback on a line limit (1.3384ms)
+✔ JS host never approximates a coordinate or accepts broken UTF-16 (0.315ms)
+✔ two live readers replay independently, including a lost-frame reset (8.4613ms)
+✔ policy helpers include wide ambiguous characters and no terminal actions (0.8085ms)
+✔ cooperative indexing includes the tail and withholds partial ranks (42.0709ms)
+✔ SGR is opt-in and changes only the styled frame contract (6.1639ms)
+✔ mixed string and byte ingestion preserve parser state, rollback and finish (0.8814ms)
+✔ palette, custom IDs and invalid arguments are explicit (3.9602ms)
+✔ local callbacks resync at a gap and ignore callbacks queued before that sync (3.5978ms)
+✔ edit enforces maxLineUnits against true source length when source is overridden (0.3154ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.5586

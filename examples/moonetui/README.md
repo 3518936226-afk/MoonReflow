@@ -27,11 +27,11 @@ Open the HTML file or examine `work/widget/xterm.json`. The [driver](demo/main.m
 | Plain RichLog and plain ReflowLog | Write `abcdefghijkl` at width 12, then resize to 4. RichLog with `min_width=1` and `wrap=true` shows `abcd` with two empty rows. ReflowLog also shows `efgh` and `ijkl`. Each narrow frame used 56 bytes. |
 | Colored ReflowLog | Split an SGR sequence between packets. Pin the g, append two more lines, widen, recolor, edit, follow the end, page up, and finally evict the pin. The pinned append emits zero bytes. Changing just the color emits 44. |
 
-These observations apply to this sequence and configuration. They establish a difference in resize behavior and say nothing about which implementation is faster. See the [captured grids](../../evidence/0.3.1/moonetui/xterm.json).
+These observations apply to this sequence and configuration. They establish a difference in resize behavior and say nothing about which implementation is faster. See the [captured grids](../../evidence/0.3.2/moonetui/xterm.json).
 
 ## Can RichLog show the same three rows?
 
-Yes. In a [separate MoonetUI-only module](../richlog/main.mbt), restoring the original width reveals all 12 characters. Clearing and rewriting at width 4 produces three complete rows. Expanding again leaves three stored strips. Clearing and rewriting at width 12 restores one strip. [All six observations](../../evidence/0.3.1/richlog.json) agree on JS, Wasm-GC and Wasm. Use this option when the host already keeps its own source and can rebuild on resize.
+Yes. In a [separate MoonetUI-only module](../richlog/main.mbt), restoring the original width reveals all 12 characters. Clearing and rewriting at width 4 produces three complete rows. Expanding again leaves three stored strips. Clearing and rewriting at width 12 restores one strip. [All six observations](../../evidence/0.3.2/richlog.json) agree on JS, Wasm-GC and Wasm. Use this option when the host already keeps its own source and can rebuild on resize.
 
 ## Use the widget
 

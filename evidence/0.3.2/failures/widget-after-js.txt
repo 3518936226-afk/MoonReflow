@@ -1,0 +1,4 @@
+initial=1 cached=1 Down+End+ScrollDown=1 repaint=0 same_revision=true
+second_Home_changes_revision=false
+Total tests: 9, passed: 9, failed: 0.
+Warning: Package `moonbitstack/moonbase/internal` depends on experimental package `moonbitlang/core/simd`. Set `options("allow-experimental-packages": ["moonbitlang/core/simd"])` in the importing package's moon.pkg to acknowledge this dependency.

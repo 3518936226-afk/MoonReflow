@@ -8,19 +8,22 @@ import tempfile
 
 from audit import audit
 from contracts import ROOT
+from release_labels import version
 
 
 PROBES = [
     ('richlog.json', b'"strips": 3', b'"strips": 2'),
+    ('edit.json', b'"script":"', b'"script":"wrong'),
     ('build-log.json', b'"chunkBytes": 7', b'"chunkBytes": 8'),
-    ('first/paint-host.json', b'"calls": 1048577', b'"calls": 1048576'),
-    ('release-labels.txt', b'0.3.1', b'0.3.0'),
+    ('repeat/paint-host.json', b'"calls": 1048577', b'"calls": 1048576'),
+    ('release-labels.txt', version().encode(), b'0.3.0'),
     ('paired.json', b'"calls": 38', b'"calls": 39'),
     ('paint-host.json', b'"calls": 1048577', b'"calls": 1048576'),
     ('host-rejection.json', b'"executed": true', b'"executed": false'),
     ('ring.json', b'"rounds": 9', b'"rounds": 8'),
     ('bench-fit/summary.json', b'"resize_ms": ', b'"resize_ms": 99'),
     ('bench-interactive/current-1.json', b'"sha256": "', b'"sha256": "incorrect'),
+    ('moonetui/conpty.json', b'> 193 18:06:24', b'> 192 18:06:24'),
     ('moonetui/js.ndjson', b'abcdefghijkl', b'abcdefghijkz'),
     ('mutation.json', b'"status": "killed"', b'"status": "survived"'),
     ('linux-native.txt', b'END-MOONREFLOW code=0', b'END-MOONREFLOW code=9'),
@@ -61,6 +64,6 @@ if __name__ == '__main__':
     work.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='audit-controls-', dir=work) as tmp:
         copy = Path(tmp) / 'records'
-        shutil.copytree(ROOT / 'evidence/0.3.1', copy)
+        shutil.copytree(ROOT / 'evidence' / version(), copy)
         results = control(copy)
         print('PASS', len(results), 'negative controls')

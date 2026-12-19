@@ -4,6 +4,7 @@ from pathlib import Path
 from bootstrap import prepare,LOCK,ROOT,WORK
 from contracts import module_hash
 from consumer import package_path
+from release_labels import version as release_version
 
 def read(path):return json.loads(path.read_bytes())
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -55,7 +56,7 @@ def run(a):
     def tests(target):
         log=stage('test-'+target,'moon','test','--target',target,'--frozen','-d')
         m=re.search(r'Total tests: (\d+), passed: (\d+), failed: (\d+)',log)
-        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<140:raise ValueError(log[-500:])
+        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<141:raise ValueError(log[-500:])
         report['tests'][target]=int(m[1])
     try:
         version=stage('version','moon','version','--all')
@@ -98,7 +99,9 @@ def run(a):
         report['ring']=read(out/'ring.json')
         if report['ring']['librarySHA256']!=sha(kit/'lib/index.mjs'):
             raise ValueError('Ring checks used a different JS build')
-        report['assets']={k:{'sha256':sha(kit/k),'bytes':(kit/k).stat().st_size} for k in ['MoonReflow.html','lib/index.mjs','moonreflow.mjs','sample.ansi']}
+        report['assets']={k:{'sha256':sha(kit/k),'bytes':(kit/k).stat().st_size} for k in [
+            'MoonReflow.html','lib/index.mjs','lib/index.d.mts','lib/ordered-example.mjs',
+            'moonreflow.mjs','sample.ansi','THIRD_PARTY_NOTICES.md']}
         if a.typecheck:
             compiler=WORK/'typetools/node_modules/typescript/bin/tsc'
             if not compiler.exists():raise ValueError('Prepare work/typetools first. See docs/VERIFICATION.md')
@@ -132,9 +135,9 @@ def run(a):
         if a.full:
             host=out/'openseek'
             raw=py('openseek','tools/openseek.py','--out',host)
-            if not re.search(r'Total tests: 18, passed: 18, failed: 0',raw):
+            if not re.search(r'Total tests: 19, passed: 19, failed: 0',raw):
                 raise ValueError('Review OpenSeek test count')
-            report['openseek']={'passed':18,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
+            report['openseek']={'passed':19,'comparison_cases':697,'commit':read(ROOT/'integration/openseek/lock.json')['commit']}
             if a.moonetui:
                 py('host-rejection','tools/host_rejection.py',out)
                 report['hostRejection']=read(out/'host-rejection.json')
@@ -176,7 +179,7 @@ def run(a):
             py('bench-host','bench/host.py','--out',out/'host.json','--repeats',3 if a.bench else 1,timeout=1200)
             py('bench-paint-host','bench/paint_host.py','--out',out/'paint-host.json',
                *([] if a.bench else ['--quick']),timeout=900)
-            if read(out/'paint-host.json')['packages']['0.3.1']!=report['consumer']['moduleSHA256']:
+            if read(out/'paint-host.json')['packages'][release_version()]!=report['consumer']['moduleSHA256']:
                 raise ValueError('Host benchmark package differs from consumer')
         if a.viewer:
             py('palette','tools/colors.py',kit/'ColorLogs.html','--check',out/'palette/report.json')

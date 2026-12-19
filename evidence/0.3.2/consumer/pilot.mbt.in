@@ -1,0 +1,36 @@
+///|
+fn main {
+  let v = @flow.Viewport(width=12, height=3, keep_lines=4)
+  v.append("任务 🐉 42\nbuild 中文 FAIL")
+  guard v.find("FAIL") is Some(m) else { abort("missing FAIL") }
+  guard v.source(m.line) is Some(orig) else { abort("missing source") }
+  if !v.pin(line=m.line, offset=m.start, at=1) { abort("pin failed") }
+  v.append("\n补充 A\n补充 B")
+  v.resize(width=7, height=3)
+  guard v.locate(line=m.line, offset=m.start) is Some(box) else { abort("not visible") }
+  guard v.hit(row=box.row, column=box.column) is Some(hit) else { abort("hit failed") }
+  if hit.line != m.line || hit.offset != m.start || box.start != m.start {
+    abort("anchor mismatch")
+  }
+  let again = v.find("FAIL", line=hit.line, offset=hit.offset, max_lines=1)
+  if again != Some(m) || v.source(hit.line) != Some(orig) { abort("text changed") }
+  let row = v.rows()[box.row.to_int()]
+  if row.line != hit.line || row.start > hit.offset || hit.offset >= row.end {
+    abort("row mismatch")
+  }
+  println("kept line=\{hit.line} row=\{box.row} col=\{box.column}: \{row.text}")
+  v.append("\n重试 1\n重试 2")
+  let rev = v.revision()
+  let evicted = v.was_evicted()
+  println("reads=\{evicted},\{v.was_evicted()} unchanged=\{rev == v.revision()}")
+  if !v.was_evicted() || rev != v.revision() {abort("a read changed eviction")}
+  if !evicted { abort("expected eviction") }
+  v.follow()
+  println("after follow=\{v.was_evicted()}")
+  if v.was_evicted() {abort("flag not cleared")}
+  if !v.is_following() { abort("follow failed") }
+  println("evicted=\{evicted} last_line=\{v.last_line()}")
+  for r in v.rows() {
+    println(r.text)
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "moduleSHA256": "2df8357e802cf2d870584549684c1eb72f4fb941aae351e9071cdceccbc5bbca",
+  "starterSHA256": "c2b1ec0eeb219ce19266522e59dfdbb4f165d4182e18d857f2b639108bc666b7",
+  "sourceSHA256": "83f2db132b43f80dc2caf1eafee1861051e094e1a8043bdea038fa42fb465cac",
+  "outputs": {
+    "pilot": {
+      "wasm-gc": [
+        "kept line=1 row=1 col=5: 中文 FA",
+        "evicted=true last_line=5",
+        "补充 B",
+        "重试 1",
+        "重试 2"
+      ],
+      "js": [
+        "kept line=1 row=1 col=5: 中文 FA",
+        "evicted=true last_line=5",
+        "补充 B",
+        "重试 1",
+        "重试 2"
+      ],
+      "wasm": [
+        "kept line=1 row=1 col=5: 中文 FA",
+        "evicted=true last_line=5",
+        "补充 B",
+        "重试 1",
+        "重试 2"
+      ]
+    },
+    "repeat": {
+      "wasm-gc": [
+        "kept line=1 row=1 col=5: 中文 FA",
+        "reads=true,true unchanged=true",
+        "after follow=false",
+        "evicted=true last_line=5",
+        "补充 B",
+        "重试 1",
+        "重试 2"
+      ],
+      "js": [
+        "kept line=1 row=1 col=5: 中文 FA",
+        "reads=true,true unchanged=true",
+        "after follow=false",
+        "evicted=true last_line=5",
+        "补充 B",
+        "重试 1",
+        "重试 2"
+      ],
+      "wasm": [
+        "kept line=1 row=1 col=5: 中文 FA",
+        "reads=true,true unchanged=true",
+        "after follow=false",
+        "evicted=true last_line=5",
+        "补充 B",
+        "重试 1",
+        "重试 2"
+      ]
+    }
+  }
+}

@@ -14,6 +14,7 @@ import tempfile
 
 import host_rejection
 from consumer import ROOT
+from release_labels import version as release_version
 
 WIDGET = r'''///|
 test "reject oversize and passive widget input before changing the view" {
@@ -66,7 +67,7 @@ def test(app, name, legacy):
                        cwd=app, encoding='utf8', capture_output=True, timeout=240)
     raw = p.stdout + '\n' + p.stderr
     summary = re.search(r'Total tests: (\d+), passed: (\d+), failed: (\d+)', raw)
-    target = ((8, 6, 2) if legacy else (9, 9, 0)) if name == 'widget' else (
+    target = ((8, 6, 2) if legacy else (10, 10, 0)) if name == 'widget' else (
         (1, 0, 1) if legacy else (1, 1, 0))
     if (not summary or (p.returncode != 0) != legacy
             or tuple(map(int, summary.groups())) != target):
@@ -134,7 +135,7 @@ if __name__ == '__main__':
     work.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='pair-', dir=work) as scratch:
         results = {}
-        for version, source in [('0.3.0', a.previous), ('0.3.1', a.current)]:
+        for version, source in [('0.3.0', a.previous), (release_version(), a.current)]:
             print('Running', version, '(expected failures)' if version == '0.3.0' else '')
             results[version] = run(source.resolve(), version, Path(scratch)/version)
         results['probes'] = {k: hashlib.sha256(v.encode()).hexdigest()

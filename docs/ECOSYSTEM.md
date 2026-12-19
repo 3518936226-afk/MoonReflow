@@ -29,9 +29,9 @@ python -B tools/registry.py --repo work/registry --out work/registry-snapshot.js
 
 ## 在真实组件里能看到什么
 
-给 MoonetUI 0.6.1 的 `RichLog(min_width=1, wrap=true)` 写入 `abcdefghijkl`，初始宽度 12，再把同一窗口改成 4 列、3 行。原组件显示 `abcd` 和两行空白。换成 ReflowLog 后，后两行分别显示 `efgh` 和 `ijkl`。两者缩窄时各写出 56 字节。两组对比都使用纯文本。另一个彩色用例固定 g 后追加，终端输出为 0 字节，保留 g 再换色的输出为 44 字节。可查看 [实际终端输出](../evidence/0.3.1/moonetui/js.ndjson) 和 [独立 xterm.js 解读](../evidence/0.3.1/moonetui/xterm.json)。
+给 MoonetUI 0.6.1 的 `RichLog(min_width=1, wrap=true)` 写入 `abcdefghijkl`，初始宽度 12，再把同一窗口改成 4 列、3 行。原组件显示 `abcd` 和两行空白。换成 ReflowLog 后，后两行分别显示 `efgh` 和 `ijkl`。两者缩窄时各写出 56 字节。两组对比都使用纯文本。另一个彩色用例固定 g 后追加，终端输出为 0 字节，保留 g 再换色的输出为 44 字节。可查看 [实际终端输出](../evidence/0.3.2/moonetui/js.ndjson) 和 [独立 xterm.js 解读](../evidence/0.3.2/moonetui/xterm.json)。
 
-**原组件也能得到三行。** 另建了[单独的上游示例](../examples/richlog/main.mbt)，工作区不包含 MoonReflow。缩窄后恢复 12 列，完整文字重新出现。若调用方保留原文，清空 RichLog 并在 4 列重新写入，三行显示与 ReflowLog 相同。再放宽到 12 列，仍是窄时的三行。清空并按 12 列重写才能在这条操作路径上合回一行。三个后端的 [六步记录](../evidence/0.3.1/richlog.json) 相同。
+**原组件也能得到三行。** 另建了[单独的上游示例](../examples/richlog/main.mbt)，工作区不包含 MoonReflow。缩窄后恢复 12 列，完整文字重新出现。若调用方保留原文，清空 RichLog 并在 4 列重新写入，三行显示与 ReflowLog 相同。再放宽到 12 列，仍是窄时的三行。清空并按 12 列重写才能在这条操作路径上合回一行。三个后端的 [六步记录](../evidence/0.3.2/richlog.json) 相同。
 
 区别在于谁负责保存内容与重新折行。只要求固定宽度或已经自行维护显示缓冲区的应用可以继续使用 RichLog。需要跨宽度回看并锚定源位置时，ReflowLog 能省下调用方重建并恢复位置的工作。这个对照没有测出用时优势，也没有发现原组件丢失了原文。
 
@@ -48,3 +48,7 @@ python -B tools/registry.py --repo work/registry --out work/registry-snapshot.js
 第一候选是有历史回看的 MoonBit 对话客户端。只追加一行、宽度固定、只看最后一屏时，手写滚动方案更快。需要回看、搜索、改宽和正确处理跨包字符时，消费者可以复用一个 Viewport、一个 Decoder 和按需的差分读取器。宿主仍要决定保留、渲染、样式失效和文件权限。
 
 [OpenSeek 局部集成](../integration/openseek/README.md) 和 MoonetUI 应用回放均为本地验证，真实上游采用、独立开发者安装时长、减少多少维护成本均未知。首轮外部验证建议记录开始到首屏的时间、适配代码、最难懂的接口、一个真实故障是否复现以及两周后是否继续保留依赖。外部联系与公开提交须经项目所有者授权。
+
+## 从组件对照走到一个可操作的上游示例
+
+固定 [MoonetUI 0.6.1 的 logs 示例](https://github.com/moonbitstack/moonetui/tree/0a1f67c535a1b45ed4f5f2655f33d8c3825a9d88/src/examples/logs)。保留生成的 200 条记录与原组件的筛选、光标和选择状态。36 列时原列表保留时间和级别，但看不到第 200 条的耗时。按 Enter 切入 [局部适配](../examples/moonetui/README.md)，可读到 240ms，返回后继续操作原列表。[伪终端记录](../evidence/0.3.2/moonetui/conpty.json) 可比对原程序和本地版本。这个入口适合希望同时保留表格密度和完整消息的应用。只看摘要或现有详情页已足够时，直接保留原组件即可。没有修改上游仓库，也没有据此认定真实采用。

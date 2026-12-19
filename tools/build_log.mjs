@@ -18,7 +18,7 @@ const check = (ok, what) => { if (!ok) throw Error(what); };
 const data = readFileSync(log);
 const text = new TextDecoder('utf-8', {fatal: true}).decode(data);
 const lines = text.split(/\r\n?|\n/);
-const summary = 'Total tests: 18, passed: 18, failed: 0.';
+const summary = 'Total tests: 19, passed: 19, failed: 0.';
 const index = lines.findIndex(line => line.includes(summary));
 check(index > 0 && lines.filter(line => line.includes(summary)).length === 1, 'Expected the OpenSeek test summary once');
 const widths = [80, 27, 13, 7, 40];
@@ -76,7 +76,7 @@ for (const size of [1, 7, 97]) {
   }
   streaming.push({chunkBytes:size, checks});
 }
-const result = {status:'PASS', module:sha(lib), cli:sha(cli), bytes:data.length, sourceLine:index,
+const result = {status:'PASS', module:sha(lib), cli:sha(cli), logSHA256:sha(log), bytes:data.length, sourceLine:index,
   summary, results, streaming};
 writeFileSync(output, JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log('PASS file and pipe at', widths.length, 'widths,', streaming.reduce((s,r)=>s+r.checks,0), 'patch checks');

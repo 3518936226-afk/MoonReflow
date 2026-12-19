@@ -1,0 +1,15 @@
+Running 0.3.0 (expected failures)
+MoonetUI FAIL
+[3518936226-afk/moonreflow_moonetui] test width_probe/incompatible_wbtest.mbt:2 ("declining a painted span blanks only its own line") failed: Error
+    at Option::unwrap
+    at ReflowLog::build_row
+Total tests: 1, passed: 0, failed: 1.
+OpenSeek FAIL
+[moonbitlang/openseek_tui] test tui/reflow/width_probe/incompatible_wbtest.mbt:2 ("an incompatible host never shifts a later span or another row") failed: Error
+    at @moonbitlang/core/option.Option::unwrap[@moonbitlang/core/builtin.Entry[Int, (() -> Unit raise @moonbitlang/core/error.Error, String)]]
+    at @moonbitlang/openseek_tui/tui/reflow/width_probe.prepare
+Total tests: 1, passed: 0, failed: 1.
+Running 0.3.2
+MoonetUI PASS
+OpenSeek PASS
+PASS reproduced old failures and checked both current hosts

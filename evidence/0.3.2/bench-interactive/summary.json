@@ -1,0 +1,499 @@
+{
+  "status": "PASS",
+  "previous": "4957720db05f377223ab38125f6b1e17587e9ff1",
+  "current": "c1be32033cc24dd5e093cf465c9dc2c3b6769e176ec1e9a3a006939b46c098a3",
+  "profile": "full",
+  "unit": "milliseconds",
+  "processesPerVersion": 5,
+  "groups": {
+    "hitLocate-h24-cache512": {
+      "digest": "b462c394261e594fd7824cefa414221addc0d28fc3cf197f89f0eadaefe7a482",
+      "previous": {
+        "work": {
+          "pairs": 25
+        },
+        "first": {
+          "pairs": {
+            "n": 5,
+            "p50": 3.9794,
+            "p95": 4.2268
+          }
+        },
+        "measured": {
+          "pairs": {
+            "n": 45,
+            "p50": 0.8487,
+            "p95": 1.199
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "pairs": 25
+        },
+        "first": {
+          "pairs": {
+            "n": 5,
+            "p50": 4.194,
+            "p95": 4.3333
+          }
+        },
+        "measured": {
+          "pairs": {
+            "n": 45,
+            "p50": 0.8115,
+            "p95": 1.1959
+          }
+        }
+      }
+    },
+    "hitLocate-h24-cache8": {
+      "digest": "b462c394261e594fd7824cefa414221addc0d28fc3cf197f89f0eadaefe7a482",
+      "previous": {
+        "work": {
+          "pairs": 25
+        },
+        "first": {
+          "pairs": {
+            "n": 5,
+            "p50": 0.5066,
+            "p95": 0.7296
+          }
+        },
+        "measured": {
+          "pairs": {
+            "n": 45,
+            "p50": 0.3666,
+            "p95": 0.5891
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "pairs": 25
+        },
+        "first": {
+          "pairs": {
+            "n": 5,
+            "p50": 0.534,
+            "p95": 0.7522
+          }
+        },
+        "measured": {
+          "pairs": {
+            "n": 45,
+            "p50": 0.3755,
+            "p95": 0.645
+          }
+        }
+      }
+    },
+    "hitLocate-h5000-cache512": {
+      "digest": "519b9f2a03ed14e9876e4895661786b02da8dba13b0163ad935b94becd75633a",
+      "previous": {
+        "work": {
+          "pairs": 25
+        },
+        "first": {
+          "pairs": {
+            "n": 5,
+            "p50": 0.3048,
+            "p95": 0.3204
+          }
+        },
+        "measured": {
+          "pairs": {
+            "n": 45,
+            "p50": 0.3043,
+            "p95": 0.4577
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "pairs": 25
+        },
+        "first": {
+          "pairs": {
+            "n": 5,
+            "p50": 0.3194,
+            "p95": 0.3538
+          }
+        },
+        "measured": {
+          "pairs": {
+            "n": 45,
+            "p50": 0.2863,
+            "p95": 0.4427
+          }
+        }
+      }
+    },
+    "hitLocate-h5000-cache8": {
+      "digest": "519b9f2a03ed14e9876e4895661786b02da8dba13b0163ad935b94becd75633a",
+      "previous": {
+        "work": {
+          "pairs": 25
+        },
+        "first": {
+          "pairs": {
+            "n": 5,
+            "p50": 0.2739,
+            "p95": 0.2863
+          }
+        },
+        "measured": {
+          "pairs": {
+            "n": 45,
+            "p50": 0.2654,
+            "p95": 0.3509
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "pairs": 25
+        },
+        "first": {
+          "pairs": {
+            "n": 5,
+            "p50": 0.2866,
+            "p95": 0.4207
+          }
+        },
+        "measured": {
+          "pairs": {
+            "n": 45,
+            "p50": 0.2701,
+            "p95": 0.3647
+          }
+        }
+      }
+    },
+    "scroll-200000": {
+      "digest": "5d069e40e8506e53977bb8eae7d7e19f3ea766baf6842765fb38dfdbaf4d6f6f",
+      "previous": {
+        "work": {
+          "buildsWithFrame": 3,
+          "unitsWithFrame": 3
+        },
+        "first": {
+          "scroll": {
+            "n": 5,
+            "p50": 0.1909,
+            "p95": 0.2147
+          }
+        },
+        "measured": {
+          "scroll": {
+            "n": 45,
+            "p50": 0.0207,
+            "p95": 0.0322
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "buildsWithFrame": 3,
+          "unitsWithFrame": 3
+        },
+        "first": {
+          "scroll": {
+            "n": 5,
+            "p50": 0.2295,
+            "p95": 0.2818
+          }
+        },
+        "measured": {
+          "scroll": {
+            "n": 45,
+            "p50": 0.0236,
+            "p95": 0.0393
+          }
+        }
+      }
+    },
+    "ascii-sliced": {
+      "digest": "a8b244aa80e2c6f36547348be9c04d2a32e91ca06f73bb8d6d5b21e4d3015305",
+      "previous": {
+        "work": {
+          "firstCalls": 65,
+          "resizeCalls": 65,
+          "buildsWithFrame": 1,
+          "unitsWithFrame": 262144,
+          "sourceUnits": 262144
+        },
+        "first": {
+          "first": {
+            "n": 5,
+            "p50": 5.6592,
+            "p95": 6.1525
+          },
+          "resize": {
+            "n": 5,
+            "p50": 4.9842,
+            "p95": 5.7833
+          }
+        },
+        "measured": {
+          "first": {
+            "n": 45,
+            "p50": 3.984,
+            "p95": 4.4573
+          },
+          "resize": {
+            "n": 45,
+            "p50": 3.9674,
+            "p95": 4.375
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "firstCalls": 65,
+          "resizeCalls": 1,
+          "buildsWithFrame": 0,
+          "unitsWithFrame": 0,
+          "sourceUnits": 262144
+        },
+        "first": {
+          "first": {
+            "n": 5,
+            "p50": 1.193,
+            "p95": 1.6338
+          },
+          "resize": {
+            "n": 5,
+            "p50": 0.0938,
+            "p95": 0.0993
+          }
+        },
+        "measured": {
+          "first": {
+            "n": 45,
+            "p50": 0.5362,
+            "p95": 0.7266
+          },
+          "resize": {
+            "n": 45,
+            "p50": 0.0042,
+            "p95": 0.0172
+          }
+        }
+      }
+    },
+    "ascii-whole": {
+      "digest": "a8b244aa80e2c6f36547348be9c04d2a32e91ca06f73bb8d6d5b21e4d3015305",
+      "previous": {
+        "work": {
+          "firstCalls": 1,
+          "resizeCalls": 1,
+          "buildsWithFrame": 0,
+          "unitsWithFrame": 0,
+          "sourceUnits": 262144
+        },
+        "first": {
+          "first": {
+            "n": 5,
+            "p50": 1.0536,
+            "p95": 1.2175
+          },
+          "resize": {
+            "n": 5,
+            "p50": 0.0121,
+            "p95": 0.0133
+          }
+        },
+        "measured": {
+          "first": {
+            "n": 45,
+            "p50": 0.4737,
+            "p95": 0.5783
+          },
+          "resize": {
+            "n": 45,
+            "p50": 0.0012,
+            "p95": 0.0038
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "firstCalls": 1,
+          "resizeCalls": 1,
+          "buildsWithFrame": 0,
+          "unitsWithFrame": 0,
+          "sourceUnits": 262144
+        },
+        "first": {
+          "first": {
+            "n": 5,
+            "p50": 0.4524,
+            "p95": 0.699
+          },
+          "resize": {
+            "n": 5,
+            "p50": 0.0042,
+            "p95": 0.0064
+          }
+        },
+        "measured": {
+          "first": {
+            "n": 45,
+            "p50": 0.3962,
+            "p95": 0.5536
+          },
+          "resize": {
+            "n": 45,
+            "p50": 0.0013,
+            "p95": 0.0043
+          }
+        }
+      }
+    },
+    "mixed-sliced": {
+      "digest": "00c2e060e6fca1de5a5574d24729a70d6c45a0dd6bda9ccfd6b5af66f3940dab",
+      "previous": {
+        "work": {
+          "firstCalls": 65,
+          "resizeCalls": 65,
+          "buildsWithFrame": 1,
+          "unitsWithFrame": 262146,
+          "sourceUnits": 262146
+        },
+        "first": {
+          "first": {
+            "n": 5,
+            "p50": 5.9592,
+            "p95": 6.0318
+          },
+          "resize": {
+            "n": 5,
+            "p50": 4.2339,
+            "p95": 4.9633
+          }
+        },
+        "measured": {
+          "first": {
+            "n": 45,
+            "p50": 3.9327,
+            "p95": 4.4444
+          },
+          "resize": {
+            "n": 45,
+            "p50": 3.9917,
+            "p95": 4.3069
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "firstCalls": 65,
+          "resizeCalls": 65,
+          "buildsWithFrame": 1,
+          "unitsWithFrame": 262146,
+          "sourceUnits": 262146
+        },
+        "first": {
+          "first": {
+            "n": 5,
+            "p50": 6.0284,
+            "p95": 7.4409
+          },
+          "resize": {
+            "n": 5,
+            "p50": 5.3053,
+            "p95": 5.9523
+          }
+        },
+        "measured": {
+          "first": {
+            "n": 45,
+            "p50": 3.9253,
+            "p95": 4.2686
+          },
+          "resize": {
+            "n": 45,
+            "p50": 3.9257,
+            "p95": 4.2964
+          }
+        }
+      }
+    },
+    "mixed-whole": {
+      "digest": "00c2e060e6fca1de5a5574d24729a70d6c45a0dd6bda9ccfd6b5af66f3940dab",
+      "previous": {
+        "work": {
+          "firstCalls": 1,
+          "resizeCalls": 1,
+          "buildsWithFrame": 1,
+          "unitsWithFrame": 262146,
+          "sourceUnits": 262146
+        },
+        "first": {
+          "first": {
+            "n": 5,
+            "p50": 3.9692,
+            "p95": 4.276
+          },
+          "resize": {
+            "n": 5,
+            "p50": 7.381,
+            "p95": 7.5285
+          }
+        },
+        "measured": {
+          "first": {
+            "n": 45,
+            "p50": 4.0567,
+            "p95": 4.4037
+          },
+          "resize": {
+            "n": 45,
+            "p50": 5.1127,
+            "p95": 5.8289
+          }
+        }
+      },
+      "current": {
+        "work": {
+          "firstCalls": 1,
+          "resizeCalls": 1,
+          "buildsWithFrame": 1,
+          "unitsWithFrame": 262146,
+          "sourceUnits": 262146
+        },
+        "first": {
+          "first": {
+            "n": 5,
+            "p50": 3.9026,
+            "p95": 4.028
+          },
+          "resize": {
+            "n": 5,
+            "p50": 7.7571,
+            "p95": 8.4955
+          }
+        },
+        "measured": {
+          "first": {
+            "n": 45,
+            "p50": 4.1009,
+            "p95": 4.3878
+          },
+          "resize": {
+            "n": 45,
+            "p50": 5.0792,
+            "p95": 5.7967
+          }
+        }
+      }
+    }
+  },
+  "hashes": {
+    "previous": "b81fba1575b3d117baf054f1a3e922a5d79a67ffe448f7691d2d1a0fb597ffbb",
+    "current": "91ec4e9cd5c39b57bafa604c40a09c4e8ad2801ac709fc1b66c520d425e8e8a2"
+  },
+  "warmupFollowingFirst": 3,
+  "measuredPerProcess": 9
+}

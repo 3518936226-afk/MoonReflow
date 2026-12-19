@@ -4,13 +4,15 @@
 
 MoonReflow 是给终端应用、日志阅读器和对话界面用的 MoonBit 库。把阅读位置固定到源行和字素，继续接收新内容，改宽后仍能找到同一个字。读完历史再回到最新一行。宿主拥有文本区域和绘制时机。
 
-**0.3.1 本地候选版** · Apache-2.0 · 核心无第三方运行依赖 · 尚未发布到 Mooncakes
+**0.3.2 本地候选版** · Apache-2.0 · 核心无第三方运行依赖 · 尚未发布到 Mooncakes
 
 ## 一分钟体验
 
 离线包中打开 `MoonReflow.html`。先看 48 列缩到 36 列时的 🌘，左边按屏幕行保留位置，标记下移 3 行，右边按源位置保留，标记留在原行。点选另一个字再拖动滑块，两边都由同一引擎绘制。
 
 在“日志阅读器”中试试 **导入彩色日志**，查找一段跨行的中文，缩窄窗口后点“追加一行”。也可用内置百万行样本跳到第 500,000 行，建好索引后拉动滚动条。文件留在本机，更正只在内存生效。独立的 `ColorLogs.html` 展示同一条彩色记录按不同边界分包再合并的结果。
+
+安装了 Node.js 22 或更新版本时，在离线包目录运行 `node ReadLogs.cjs`。把终端缩到 36 列，最后一条消息只剩 `job 8412`。按 Enter 查看完整时间、级别和消息，能读到 `sent in 240ms`。按 Esc 返回，拉宽窗口，输入 `/8412` 并按 Enter 筛选。方向键选择记录，Enter 再次展开。按 q 退出。这里使用上游 MoonetUI 示例生成的 200 条记录。
 
 在离线包中打开 `TerminalReplay.html`，浏览器会把相同测试下两种组件实际发出的终端字节交给独立的 xterm.js。先切换 12 列与 4 列比较，再检查固定阅读位置时的追加、换色和淘汰。
 
@@ -25,7 +27,7 @@ python -B tools/consumer.py --out work/first-consumer
 
 第二条命令先打包，再在独立的 `moon.work` 编译 `examples/consumer`。示例把“错”的三个字节拆成两包，检查超限退回后能原包重试。三个后端都应打印 `CI 错# / 4:ok`。再次运行请换一个空目录，或省略 `--out`。
 
-**只有库 ZIP 时**，在同一目录下将库解压成 `lib/`，把自己的模块放在 `reader/`。新建 `moon.work` 写入 `members = ["./lib", "./reader"]`。在调用方 `moon.mod` 的 `import` 中加入 `"3518936226-afk/moonreflow@0.3.1"`，在 `moon.pkg` 的 `import` 中加入 `"3518936226-afk/moonreflow" @flow`。在 `reader/` 下运行 `moon run . --target wasm-gc --frozen`。
+**只有库 ZIP 时**，在同一目录下将库解压成 `lib/`，把自己的模块放在 `reader/`。新建 `moon.work` 写入 `members = ["./lib", "./reader"]`。在调用方 `moon.mod` 的 `import` 中加入 `"3518936226-afk/moonreflow@0.3.2"`，在 `moon.pkg` 的 `import` 中加入 `"3518936226-afk/moonreflow" @flow`。在 `reader/` 下运行 `moon run . --target wasm-gc --frozen`。
 
 ```moonbit
 fn main {
@@ -68,4 +70,4 @@ node out/local/moonreflow.mjs --ansi --json out/local/sample.ansi
 
 [API 约定](docs/API.md) · [架构与行高证明](docs/ARCHITECTURE.md) · [已知限制](docs/LIMITATIONS.md) · [变更](CHANGELOG.md) · [来源与许可](THIRD_PARTY_NOTICES.md)
 
-完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.3.1/`。两套宿主均属本地接入验证，尚无可核验的第三方采用或远程 CI 结果。
+完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.3.2/`。两套宿主均属本地接入验证，尚无可核验的第三方采用或远程 CI 结果。

@@ -46,6 +46,7 @@ MUTANTS=[
  ('M37','paint_host.mbt','if width == columns {','if width >= columns {','accept a host span wider than the painted row'),
  ('M38','paint_host.mbt','left: max_probes,','left: max_probes.max(256),','ignore a small explicit host budget'),
  ('M39','paint_host.mbt','last_break.0 > 0','last_break.0 > len','lose the prefix before a giant last cluster'),
+ ('M40','navigation.mbt','at < 0 {\n    return false','at < 0 {\n    self.evicted = false\n    return false','clear eviction on a rejected pin'),
 ]
 def run_tests(base,log):
     with log.open('wb') as output:

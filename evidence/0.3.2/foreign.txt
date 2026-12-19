@@ -1,0 +1,6 @@
+["split surrogate before commit",true]
+["NaN cannot mutate text or corrupt measured height",true]
+["fractional cell and line",true]
+["all foreign coordinate calls reject non-Int32",true]
+["well-formed strings and bytes only",true]
+["styled calls validate scalar text, signed IDs and transaction parameters",true]
