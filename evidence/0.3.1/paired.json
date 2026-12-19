@@ -1,0 +1,70 @@
+{
+  "0.3.0": {
+    "calls": 1048577,
+    "events": {
+      "oversize": {
+        "consumed": true,
+        "repainted": true,
+        "changed": true
+      },
+      "passive": {
+        "consumed": false,
+        "repainted": false,
+        "changed": true
+      }
+    },
+    "incompatible": {
+      "status": "FAIL",
+      "moonetui": {
+        "passed": false,
+        "target": "js",
+        "exit": 2,
+        "executed": true,
+        "testSHA256": "79b5b3bbf5e03b7cf3ead9490eababac4da7d551488d62bd1978599a6c6034af"
+      },
+      "openseek": {
+        "passed": false,
+        "target": "wasm",
+        "exit": 2,
+        "executed": true,
+        "testSHA256": "cdb91b4b239a9a90fff1324ec7463f95be64c1b57a37bad121c795cbbf45320c"
+      }
+    }
+  },
+  "0.3.1": {
+    "calls": 38,
+    "events": {
+      "oversize": {
+        "consumed": false,
+        "repainted": false,
+        "changed": false
+      },
+      "passive": {
+        "consumed": false,
+        "repainted": false,
+        "changed": false
+      }
+    },
+    "incompatible": {
+      "status": "PASS",
+      "moonetui": {
+        "passed": true,
+        "target": "js",
+        "exit": 0,
+        "executed": true,
+        "testSHA256": "79b5b3bbf5e03b7cf3ead9490eababac4da7d551488d62bd1978599a6c6034af"
+      },
+      "openseek": {
+        "passed": true,
+        "target": "wasm",
+        "exit": 0,
+        "executed": true,
+        "testSHA256": "cdb91b4b239a9a90fff1324ec7463f95be64c1b57a37bad121c795cbbf45320c"
+      }
+    }
+  },
+  "probes": {
+    "input": "2bda7baf58c2bb15f74511333114e37aff29fde0bf4c49d2dedb995ac5c156c1",
+    "width": "c29324d0cd42a608bf5bba313998ce0d8797d46fd4b11664d77b9c72e6d89680"
+  }
+}

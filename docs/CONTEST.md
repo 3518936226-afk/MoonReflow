@@ -14,14 +14,14 @@
 
 [往期四项各 25 分的公开页面](https://github.com/moonbitlang/Hackathon2026/blob/8b41a668576c9a32ba92ffba7d9f575285883e34/src/App.tsx#L774-L782) 对应首季。本期最终权重未获得同等明确的确认。下面沿用旧尺度做严格的内部模拟，评分不代表官方判断或获奖概率。公开资格单独审查。
 
-| 维度 | 0.3.0 暂评 | 可现场核对 | 主要扣分理由 |
+| 维度 | 0.3.1 暂评 | 可现场核对 | 主要扣分理由 |
 |---|---:|---|---|
 | 工程深度与实现强度 | 21 / 25 | [两个真实宿主](ECOSYSTEM.md)、[独立消费者](../examples/consumer/main.mbt)、彩色读取器与回放 | Windows 官方完整 Native 未通过验证。宿主和移动设备覆盖有限 |
-| 技术贡献与攻关 | 21 / 25 | [行高充分条件](ARCHITECTURE.md)、[同输入三版实验](BENCHMARK.md)、[跨页和热行](../evidence/0.3.0/ring.json) | 含制表符的记录仍会全扫，极长行取帧和高频更正会阻塞 |
-| 生态增量 | 13 / 25 | [真实组件缩窄](../evidence/0.3.0/moonetui/xterm.json)、[OpenSeek](../integration/openseek/README.md) 和 [注册表索引](../evidence/ecosystem/registry-03.json) | 两套本地接入可以复查。缺少独立安装、实际用户和上游长期维护 |
-| 开发与验证能力 | 23 / 25 | [真实失败](BUG_JOURNAL.md)、[独立模型和变异](VERIFICATION.md)、[原版 Linux 运行](../evidence/0.3.0/linux-native.txt) | 线上 CI、独立机器和真实终端矩阵尚缺 |
+| 技术贡献与攻关 | 21 / 25 | [行高充分条件](ARCHITECTURE.md)、[同输入三版实验](BENCHMARK.md)、[跨页和热行](../evidence/0.3.1/ring.json) | 含制表符的记录仍会全扫，极长行取帧和高频更正会阻塞 |
+| 生态增量 | 13 / 25 | [真实组件缩窄](../evidence/0.3.1/moonetui/xterm.json)、[OpenSeek](../integration/openseek/README.md) 和 [注册表索引](../evidence/ecosystem/registry-03.json) | 两套本地接入可以复查。缺少独立安装、实际用户和上游长期维护 |
+| 开发与验证能力 | 23 / 25 | [真实失败](BUG_JOURNAL.md)、[独立模型和变异](VERIFICATION.md)、[原版 Linux 运行](../evidence/0.3.1/linux-native.txt) | 线上 CI、独立机器和真实终端矩阵尚缺 |
 
-合计 **78 / 100**。这是开发方按可见技术成果作的内部估计。0.2.0 同口径为 71。增加的分数来自可实测的改宽收益、跨宿主色彩与位置、外部样式模型及原版 Native 反馈。没有增加外部使用人数。若资格不满足，技术分无法补救。
+合计 **78 / 100**。这是开发方按可见技术成果作的内部估计。0.2.0 同口径为 71，0.3.0 为 78。0.3.1 修复组件输入和测宽失败路径，未新增独立采用，维持原分。增加的分数来自可实测的改宽收益、跨宿主色彩与位置、外部样式模型及原版 Native 反馈。没有增加外部使用人数。若资格不满足，技术分无法补救。
 
 ## 公开前需要的决定
 

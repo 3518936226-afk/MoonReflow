@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "module": "1429a1c7845f1eaefe154555f40c18a22e5a6ce861bbe0fd41a5aa0192e4fbf9",
+  "cli": "37c873123a28f5ea2a6704d23843ffe2ce8331f6eff0dcfe7347e518dda1154f",
+  "bytes": 3442,
+  "sourceLine": 56,
+  "summary": "Total tests: 18, passed: 18, failed: 0.",
+  "results": [
+    {
+      "width": 80,
+      "summaryRows": 1
+    },
+    {
+      "width": 27,
+      "summaryRows": 2
+    },
+    {
+      "width": 13,
+      "summaryRows": 3
+    },
+    {
+      "width": 7,
+      "summaryRows": 6
+    },
+    {
+      "width": 40,
+      "summaryRows": 1
+    }
+  ],
+  "streaming": [
+    {
+      "chunkBytes": 1,
+      "checks": 3448
+    },
+    {
+      "chunkBytes": 7,
+      "checks": 498
+    },
+    {
+      "chunkBytes": 97,
+      "checks": 42
+    }
+  ]
+}

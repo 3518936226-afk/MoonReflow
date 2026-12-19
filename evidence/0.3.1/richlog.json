@@ -1,0 +1,199 @@
+{
+  "upstream": {
+    "version": "0.6.1",
+    "sha256": "822bec31f9fd0a0cfd801d85bcd8242beba5e2ca0c7adfd81c4abef98148623d"
+  },
+  "source": {
+    "moon.pkg": "1fffc36cd2b571e7b5c8827eaa1d8c01bdaa0222d3c50ae2928bef8257409bbf",
+    "moon.mod": "ab918a0d907c450afaf484d33c61bb1d71fbeb998c0153003c88e8369be51b89",
+    "main.mbt": "1f226b405256e44ad0eeeb8676c2429b3fb94a7637564a1f4944677f0802ddc8"
+  },
+  "targets": {
+    "js": [
+      {
+        "event": "write-wide",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      },
+      {
+        "event": "shrink",
+        "width": 4,
+        "strips": 1,
+        "rows": [
+          "abcd",
+          "    ",
+          "    "
+        ]
+      },
+      {
+        "event": "restore",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      },
+      {
+        "event": "rewrite-narrow",
+        "width": 4,
+        "strips": 3,
+        "rows": [
+          "abcd",
+          "efgh",
+          "ijkl"
+        ]
+      },
+      {
+        "event": "expand",
+        "width": 12,
+        "strips": 3,
+        "rows": [
+          "abcd        ",
+          "efgh        ",
+          "ijkl        "
+        ]
+      },
+      {
+        "event": "rewrite-wide",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      }
+    ],
+    "wasm-gc": [
+      {
+        "event": "write-wide",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      },
+      {
+        "event": "shrink",
+        "width": 4,
+        "strips": 1,
+        "rows": [
+          "abcd",
+          "    ",
+          "    "
+        ]
+      },
+      {
+        "event": "restore",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      },
+      {
+        "event": "rewrite-narrow",
+        "width": 4,
+        "strips": 3,
+        "rows": [
+          "abcd",
+          "efgh",
+          "ijkl"
+        ]
+      },
+      {
+        "event": "expand",
+        "width": 12,
+        "strips": 3,
+        "rows": [
+          "abcd        ",
+          "efgh        ",
+          "ijkl        "
+        ]
+      },
+      {
+        "event": "rewrite-wide",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      }
+    ],
+    "wasm": [
+      {
+        "event": "write-wide",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      },
+      {
+        "event": "shrink",
+        "width": 4,
+        "strips": 1,
+        "rows": [
+          "abcd",
+          "    ",
+          "    "
+        ]
+      },
+      {
+        "event": "restore",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      },
+      {
+        "event": "rewrite-narrow",
+        "width": 4,
+        "strips": 3,
+        "rows": [
+          "abcd",
+          "efgh",
+          "ijkl"
+        ]
+      },
+      {
+        "event": "expand",
+        "width": 12,
+        "strips": 3,
+        "rows": [
+          "abcd        ",
+          "efgh        ",
+          "ijkl        "
+        ]
+      },
+      {
+        "event": "rewrite-wide",
+        "width": 12,
+        "strips": 1,
+        "rows": [
+          "abcdefghijkl",
+          "            ",
+          "            "
+        ]
+      }
+    ]
+  }
+}

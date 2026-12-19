@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "engine": "chromium",
+  "version": "160.0.8195.19",
+  "frames": 13,
+  "invalidTraceRejected": true,
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "widths": [
+    320,
+    390,
+    720,
+    760,
+    860,
+    960,
+    1280,
+    1366
+  ],
+  "htmlSHA256": "bfcf7809dab15bed58ec991b2480f18a70fee4563195780835516f14ba0995af"
+}

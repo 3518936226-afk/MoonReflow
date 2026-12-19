@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev built with gcc 16.2.0 (Rev3, Built by MSYS2 project)",
+    "codec": "h264",
+    "pix_fmt": "yuv420p(progressive)",
+    "fps": 25.0,
+    "source_size": [
+      1728,
+      972
+    ],
+    "size": [
+      1728,
+      972
+    ],
+    "rotate": 0,
+    "duration": 76.96000000000001
+  },
+  "shots": [
+    {
+      "file": "view-000.png",
+      "duration": 3.8,
+      "chapter": 1,
+      "text": "先看同一段记录。记住第 10 行的月亮，左右两边都在屏幕第 5 行。"
+    },
+    {
+      "file": "view-001.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-002.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-003.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-004.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-005.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-006.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-007.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-008.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-009.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-010.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-011.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-012.png",
+      "duration": 0.16,
+      "chapter": 1,
+      "text": "把窗口从 48 列缩到 36 列，观察同一个字形。"
+    },
+    {
+      "file": "view-013.png",
+      "duration": 4.4,
+      "chapter": 1,
+      "text": "左边按屏幕行号恢复，标记下移 3 行。右边按原文定位，标记仍在第 5 行。"
+    },
+    {
+      "file": "view-014.png",
+      "duration": 1.4,
+      "chapter": 2,
+      "text": "带着刚才的位置打开阅读器。"
+    },
+    {
+      "file": "view-015.png",
+      "duration": 1.7,
+      "chapter": 2,
+      "text": "阅读历史时，后台还会有新消息。"
+    },
+    {
+      "file": "view-016.png",
+      "duration": 0.44,
+      "chapter": 2,
+      "text": "连续追加 4 条记录，检查右边的更新计数。"
+    },
+    {
+      "file": "view-017.png",
+      "duration": 0.44,
+      "chapter": 2,
+      "text": "连续追加 4 条记录，检查右边的更新计数。"
+    },
+    {
+      "file": "view-018.png",
+      "duration": 0.44,
+      "chapter": 2,
+      "text": "连续追加 4 条记录，检查右边的更新计数。"
+    },
+    {
+      "file": "view-019.png",
+      "duration": 0.44,
+      "chapter": 2,
+      "text": "连续追加 4 条记录，检查右边的更新计数。"
+    },
+    {
+      "file": "view-020.png",
+      "duration": 3.4,
+      "chapter": 2,
+      "text": "原文在增长，可见内容保持不变。本次需要传输的屏幕行数为 0。"
+    },
+    {
+      "file": "view-021.png",
+      "duration": 2.7,
+      "chapter": 2,
+      "text": "点击「跟随最新」，再回到正在写入的末尾。"
+    },
+    {
+      "file": "view-022.png",
+      "duration": 1.6,
+      "chapter": 3,
+      "text": "搜索「微光」，从屏幕上的字回到原文位置。"
+    },
+    {
+      "file": "view-023.png",
+      "duration": 3,
+      "chapter": 3,
+      "text": "找到源行和 UTF-16 偏移。列宽改变后，仍能回到这个字。"
+    },
+    {
+      "file": "view-024.png",
+      "duration": 0.52,
+      "chapter": 3,
+      "text": "逐步扩大列宽，检查同一处标记。"
+    },
+    {
+      "file": "view-025.png",
+      "duration": 0.52,
+      "chapter": 3,
+      "text": "逐步扩大列宽，检查同一处标记。"
+    },
+    {
+      "file": "view-026.png",
+      "duration": 0.52,
+      "chapter": 3,
+      "text": "逐步扩大列宽，检查同一处标记。"
+    },
+    {
+      "file": "view-027.png",
+      "duration": 2.4,
+      "chapter": 3,
+      "text": "命中位置与当前屏幕坐标分开保存，换行后重新计算。"
+    },
+    {
+      "file": "view-028.png",
+      "duration": 3.2,
+      "chapter": 3,
+      "text": "导入彩色构建日志，搜索只匹配正文。颜色指令不占列。"
+    },
+    {
+      "file": "view-029.png",
+      "duration": 2.8,
+      "chapter": 3,
+      "text": "继续缩窄窗口，原文位置和颜色仍然对应。"
+    },
+    {
+      "file": "view-030.png",
+      "duration": 3,
+      "chapter": 4,
+      "text": "接下来在本机生成一百万行模拟日志。录屏已剪辑，不用于计时。"
+    },
+    {
+      "file": "view-031.png",
+      "duration": 3.2,
+      "chapter": 4,
+      "text": "只显示最后一屏时，暂时不用给一百万行逐行排版。"
+    },
+    {
+      "file": "view-032.png",
+      "duration": 1.8,
+      "chapter": 4,
+      "text": "按源行号直接跳到第 500,000 行。"
+    },
+    {
+      "file": "view-033.png",
+      "duration": 2.5,
+      "chapter": 4,
+      "text": "此时全局滚动目录尚未建立。"
+    },
+    {
+      "file": "view-034.png",
+      "duration": 3,
+      "chapter": 5,
+      "text": "需要按折行后的屏幕行跳转时，再分批建立精确目录。"
+    },
+    {
+      "file": "view-035.png",
+      "duration": 1.9,
+      "chapter": 5,
+      "text": "按 End 定位到最后一行。"
+    },
+    {
+      "file": "view-036.png",
+      "duration": 1.9,
+      "chapter": 5,
+      "text": "按 Home 返回第一行。"
+    },
+    {
+      "file": "view-037.png",
+      "duration": 3.3,
+      "chapter": 6,
+      "text": "同一行文字，交给 MoonetUI 的两个组件，各写入一次。"
+    },
+    {
+      "file": "view-038.png",
+      "duration": 4.3,
+      "chapter": 6,
+      "text": "终端缩到 4 列。左边只看到 abcd，右边还能看全 12 个字母。"
+    },
+    {
+      "file": "view-039.png",
+      "duration": 3.9,
+      "chapter": 6,
+      "text": "固定在 g 后追加两行。独立终端解析器收到的重绘输出为 0 字节。"
+    },
+    {
+      "file": "view-040.png",
+      "duration": 2.6,
+      "chapter": 6,
+      "text": "扩大窗口，红色的 g 仍在第二行。"
+    },
+    {
+      "file": "view-041.png",
+      "duration": 2.7,
+      "chapter": 6,
+      "text": "原文保持不变，只把 g 和 h 改成绿色。"
+    },
+    {
+      "file": "view-042.png",
+      "duration": 3.4,
+      "chapter": 6,
+      "text": "历史达到保留上限，最旧记录被淘汰。中文依然按双格显示。"
+    },
+    {
+      "file": "view-043.png",
+      "duration": 3.8,
+      "chapter": 6,
+      "text": "在 TerminalReplay.html 中逐步查看实测记录，核对终端收到的字节。"
+    }
+  ],
+  "movieSHA256": "dc8a1a8ee4084dd9a13803caefc3fdbe78f4ed3a91e4f2a435df27cced66342c",
+  "bytes": 2598612,
+  "html": "6b2f4d8d425d7cf7db62038b5fda8e6aa5255048d5b0b882db14b78040bd6cf7",
+  "replay": "bfcf7809dab15bed58ec991b2480f18a70fee4563195780835516f14ba0995af"
+}

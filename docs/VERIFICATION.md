@@ -1,6 +1,6 @@
-# 验证与复现 · 0.3.0
+# 验证与复现 · 0.3.1
 
-2026-12-19 本地候选版。[主报告](../evidence/0.3.0/report.json) 记录 Windows x64 的 49 个步骤，包含运行环境、阶段退出码、计时与产物摘要。另有 [同一库包的 Linux Native 运行](../evidence/0.3.0/linux-native.txt)。两套结果来自同一台电脑，不属于远程 CI 或第三方背书。
+2026-12-19 本地候选版。[主报告](../evidence/0.3.1/report.json) 记录 Windows x64 的 52 个步骤，包含运行环境、阶段退出码、计时与产物摘要。另有 [同一库包的 Linux Native 运行](../evidence/0.3.1/linux-native.txt)。两套结果来自同一台电脑，不属于远程 CI 或第三方背书。
 
 ## 选择一条路径
 
@@ -45,7 +45,7 @@ python -B tools/verify.py --sdk work/sdk --exact --full --native mingw --typeche
 
 ## Linux x86_64
 
-[本机记录](../evidence/0.3.0/linux-native.json) 使用 QEMU 11.2.0 的 TCG 模拟、Debian 13.8 所选文件、Linux 6.12.117、GCC 14.2 和未改动的 MoonBit SDK 与 core。客户机以 RAM 文件系统启动，无共享盘和网络。传入库 ZIP 解压文件、源消费者、[两组宿主输入摘要](../evidence/0.3.0/linux-inputs.json) 对应的源文件和同一份测试脚本。本机用此方法检验代码，不用模拟器耗时作性能依据。镜像和系统二进制没有放入发行包。
+[本机记录](../evidence/0.3.1/linux-native.json) 使用 QEMU 11.2.0 的 TCG 模拟、Debian 13.8 所选文件、Linux 6.12.117、GCC 14.2 和未改动的 MoonBit SDK 与 core。客户机以 RAM 文件系统启动，无共享盘和网络。传入库 ZIP 解压文件、源消费者、[两组宿主输入摘要](../evidence/0.3.1/linux-inputs.json) 对应的源文件和同一份测试脚本。本机用此方法检验代码，不用模拟器耗时作性能依据。镜像和系统二进制没有放入发行包。
 
 在普通 Linux 上用同版工具链可分别重跑。以下默认从全新目录开始。若已有 SDK 可按本机方式设置 MOON_HOME 并跳过引导步骤。`--fetch` 需要网络。第一个消费者命令会从模块 ZIP 创建独立工作区，`--native` 会在三个后端之外运行原版 Native。
 
@@ -61,26 +61,26 @@ python -B tools/moonetui.py --out work/hosts/moonetui
 sh scripts/native-hosts.sh work/hosts
 ```
 
-在 Linux 里，库本身 133 项通过，消费者输出逐行与 `expected.txt` 一致，下游降限测试通过。OpenSeek 18 项，MoonetUI 6 项，Native 与 JS 的 13 帧输入记录逐字节相等。OpenSeek 固定依赖含弃用语法与过长源码段的警告。首次把上游警告当错误会导致 [构建失败](../evidence/0.3.0/failures/native-upstream-warnings.txt)。按与 Wasm 相同的开关保留其诊断后重跑，未修改依赖。MoonetUI 的 moonbase 另有实验性 SIMD 依赖提示。
+在 Linux 里，库本身 140 项通过，消费者输出逐行与 `expected.txt` 一致，下游降限测试通过。OpenSeek 18 项，MoonetUI 7 项，Native 与 JS 的 13 帧输入记录逐字节相等。OpenSeek 固定依赖含弃用语法与过长源码段的警告。首次把上游警告当错误会导致 [构建失败](../evidence/0.3.0/failures/native-upstream-warnings.txt)。按与 Wasm 相同的开关保留其诊断后重跑，未修改依赖。MoonetUI 的 moonbase 另有实验性 SIMD 依赖提示。
 
 ## 检查了什么
 
 | 检查 | 实际结果 | 适用边界 |
 |---|---|---|
-| 编译与公开面 | Windows 的 JS、Wasm-GC、Wasm、同步原生各 133 项。另做格式、公开接口与 1,114,112 码点的属性检查 | 同一组断言在多后端重跑不能相加当独立输入 |
-| [Unicode 17 断点](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) 和 [Emoji](../evidence/0.3.0/emoji.txt) | 766 个官方断点样本与 3,944 个完全限定序列 | 两格是本库的显示策略 |
-| [严格 UTF-8](../evidence/0.3.0/utf8.json) | 143,615 项对比 | 对照 Node TextDecoder 的 fatal 与 ignoreBOM 模式，含所有标量分批输入、65,536 对字节各两种分片和 12,000 个随机输入 |
-| [行高证明](../evidence/0.3.0/certificates.json) | 17,521 种宽度串，420,504 次秩查询，3,072 次逆查 | 有限穷举，和 [数学条件](ARCHITECTURE.md) 配合使用 |
-| [跨页环](../evidence/0.3.0/ring.json) | 保留 129、130、257 行，缓存 1 或 17 行。54 轮编辑、追加和旋转，59,608 次排名、49,288 次逆查，60 组热行续写 | 逐源行从头排版，和缓存目录做对照。共享基础折行逻辑 |
-| [暂停](../evidence/0.3.0/slices.json) 及 [绘制](../evidence/0.3.0/paint.json) | 25,757 次分片调用，4,420 次恢复跳转。另有 12,000 组显示与反查输入 | 包含缓存冲突、UTF-16、颜色和原文坐标往返 |
-| [打包消费者](../evidence/0.3.0/consumer/result.json) 和 [文档示例](../evidence/0.3.0/snippets/result.json) | 同一个 83 文件库 ZIP，外部合法读通过，非法构造与记录展开均被编译器拒绝。README、API 和 CLI 片段实际执行 | 本地导入，未通过包管理器发布 |
-| [JS](../evidence/0.3.0/js-api.txt)、[CLI](../evidence/0.3.0/cli.txt) 和类型检查 | 9 + 7 项通过，TypeScript strict 通过 | 使用打包后的公开入口 |
-| [OpenSeek](../integration/openseek/README.md) 和 [MoonetUI](../examples/moonetui/README.md) | OpenSeek 有 697 组局部纯文本对照。MoonetUI 的 [13 帧](../evidence/0.3.0/moonetui/xterm.json) 另交 xterm.js 重放 | 局部代码、真实组件和 Headless 驱动。没有外部采用 |
-| [Chromium](../evidence/0.3.0/browser/report.json) 和 [WebKit](../evidence/0.3.0/browser-webkit/report.json) | 主界面 9 组检查，另在 8 种宽度验证回放与人为改坏的记录，0 个页面错误、0 次外部请求 | 触摸视口模拟，未测移动真机。独立 [颜色示例](../evidence/0.3.0/palette/report.json) 在 Chromium 单独运行 |
+| 编译与公开面 | Windows 的 JS、Wasm-GC、Wasm、同步原生各 140 项。另做格式、公开接口与 1,114,112 码点的属性检查 | 同一组断言在多后端重跑不能相加当独立输入 |
+| [Unicode 17 断点](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) 和 [Emoji](../evidence/0.3.1/emoji.txt) | 766 个官方断点样本与 3,944 个完全限定序列 | 两格是本库的显示策略 |
+| [严格 UTF-8](../evidence/0.3.1/utf8.json) | 143,615 项对比 | 对照 Node TextDecoder 的 fatal 与 ignoreBOM 模式，含所有标量分批输入、65,536 对字节各两种分片和 12,000 个随机输入 |
+| [行高证明](../evidence/0.3.1/certificates.json) | 17,521 种宽度串，420,504 次秩查询，3,072 次逆查 | 有限穷举，和 [数学条件](ARCHITECTURE.md) 配合使用 |
+| [跨页环](../evidence/0.3.1/ring.json) | 保留 129、130、257 行，缓存 1 或 17 行。54 轮编辑、追加和旋转，59,608 次排名、49,288 次逆查，60 组热行续写 | 逐源行从头排版，和缓存目录做对照。共享基础折行逻辑 |
+| [暂停](../evidence/0.3.1/slices.json) 及 [绘制](../evidence/0.3.1/paint.json) | 25,757 次分片调用，4,420 次恢复跳转。另有 12,000 组显示与反查输入 | 包含缓存冲突、UTF-16、颜色和原文坐标往返 |
+| [打包消费者](../evidence/0.3.1/consumer/result.json) 和 [文档示例](../evidence/0.3.1/snippets/result.json) | 同一个 84 文件库 ZIP，外部合法读通过，非法构造与记录展开均被编译器拒绝。README、API 和 CLI 片段实际执行 | 本地导入，未通过包管理器发布 |
+| [JS](../evidence/0.3.1/js-api.txt)、[CLI](../evidence/0.3.1/cli.txt) 和类型检查 | 9 + 7 项通过，TypeScript strict 通过 | 使用打包后的公开入口。[版本一致性](../tools/release_labels.py) 另核对三个页面、库注释及命令行输出 |
+| [OpenSeek](../integration/openseek/README.md) 和 [MoonetUI](../examples/moonetui/README.md) | OpenSeek 有 697 组局部纯文本对照。MoonetUI 的 [13 帧](../evidence/0.3.1/moonetui/xterm.json) 另交 xterm.js 重放 | 局部代码、真实组件和 Headless 驱动。没有外部采用 |
+| [Chromium](../evidence/0.3.1/browser/report.json) 和 [WebKit](../evidence/0.3.1/browser-webkit/report.json) | 主界面 9 组检查，另在 8 种宽度验证回放与人为改坏的记录，0 个页面错误、0 次外部请求 | 触摸视口模拟，未测移动真机。独立 [颜色示例](../evidence/0.3.1/palette/report.json) 在 Chromium 单独运行 |
 
 ## 外部参考和反例
 
-[样式模型](../tools/style_oracle.py) 从原始字节开始，解码 UTF-8，维护稠密逐字符样式，独立排版和选取视窗，核对打包后 JS 库返回的帧和差分读者。种子 20261219，[1,000 条序列各 105 步](../evidence/0.3.0/styled.json)。其中 65,321 帧在固定阅读位置，14,730 帧经历淘汰，5,045 次非法输入，16,725 次超限。类别可以重叠。与下面的普通模型分开计数。
+[样式模型](../tools/style_oracle.py) 从原始字节开始，解码 UTF-8，维护稠密逐字符样式，独立排版和选取视窗，核对打包后 JS 库返回的帧和差分读者。种子 20261219，[1,000 条序列各 105 步](../evidence/0.3.1/styled.json)。其中 65,321 帧在固定阅读位置，14,730 帧经历淘汰，5,045 次非法输入，16,725 次超限。类别可以重叠。与下面的普通模型分开计数。
 
 [Python 参考模型](../tools/oracle.py) 每步从保留原文完整重建，与 [JS 驱动](../tools/probe.mjs) 执行的编译产物比较。参考分簇用 regex 2026.12.10，宽度用 wcwidth 0.9.6。参考宽度表是 Unicode 18，使用共享字符集，并明确为单个区域指示符指定一格。该模型可独立检查定位、截断、改宽和目录状态，不能据此宣称所有 Unicode 字符的终端行为相同。
 
@@ -101,6 +101,36 @@ python -B tools/oracle.py --profile partial --seed 88883 --cases 400 --steps 110
 python -B tools/mutate.py --out work/check-mutation.json
 ```
 
-[首轮变异记录](../evidence/0.3.0/failures/mutation-initial.json) 有一处无法编译和一个存活变异。修复测试缺口后，[37 个变异](../evidence/0.3.0/mutation.json) 均能编译且有实际失败，原始与恢复控制组都通过。它们是人工选择的缺陷，真实开发中发生的问题详见 [缺陷记录](BUG_JOURNAL.md)。
+[0.3.0 的首轮变异记录](../evidence/0.3.0/failures/mutation-initial.json) 有一处无法编译和一个存活变异。修复测试缺口后，[39 个变异](../evidence/0.3.1/mutation.json) 均能编译且有实际失败，原始与恢复控制组都通过。它们是人工选择的缺陷，真实开发中发生的问题详见 [缺陷记录](BUG_JOURNAL.md)。
 
-[核对工具](../tools/audit.py) 用标准库重新计算三份改宽基线、两个版本的交互计时和九组宿主实验。它还能检查证据内部是否一致，不能鉴定记录来源，也不能代替在另一台机器实际运行。请用 [支持矩阵](SUPPORT_MATRIX.md) 区分本地通过、未验证和未实现。
+[核对工具](../tools/audit.py) 用标准库重新计算三份改宽基线、两个版本的交互计时、九组 OpenSeek 实验和两版宿主测宽实验的 288 条原始样本。它还能检查证据内部是否一致，不能鉴定记录来源，也不能代替在另一台机器实际运行。请用 [支持矩阵](SUPPORT_MATRIX.md) 区分本地通过、未验证和未实现。
+
+## 复现 0.3.1 的三项评审发现
+
+使用 [0.3.0 和 0.3.1 对照脚本](../tools/compare_hosts.py) 需要两份可信的本地构建目录。在各自版本中用同一套工具链完成上面的完整验证，均带上 `--moonetui`。在 0.3.1 源码根目录执行下列命令，按实际位置替换两份验证目录。
+
+```sh
+python -B tools/compare_hosts.py ../MoonReflow-0.3.0/work/release work/release --out work/pair.json
+```
+
+脚本复制两个已准备好的宿主工作区，在临时副本中测量一次百万列渲染，向组件送入超大尺寸和无需处理的按键，再运行 [宿主拒绝占位符实验](../tools/host_rejection.py)。旧版要出现指定失败，新版要消除它们，编译错误和未执行的测试都不算复现。双版本对照单独运行，不计入 52 步单版本验证。查看 [同一组输入的输出](../evidence/0.3.1/paired.json)。
+
+当前版也可以直接执行 `python -B tools/host_rejection.py work/release`。它把适配器的测量结果对 `ok` 以外的字符串人为增加一列，覆盖问号也不合宽的分支。宿主上游代码保持原状。该测试是人工故障注入，不能说明固定版本的两个终端实际会将问号测错。
+
+## 用真实构建记录试读
+
+[试读脚本](../tools/build_log.mjs) 消费完整验证生成的 OpenSeek 编译输出。开启 `--ansi`，在 80、27、13、7、40 列下比较 CLI 文件和标准输入，用 ASCII 切片独立计算每行应该出现的摘要文字、源范围和格数。把相同字节交给分发的 JS 库，以 1、7、97 字节为一包推进，每次应用局部补丁并对照全帧，最后固定同一行并依次改宽。
+
+```sh
+node tools/build_log.mjs work/release work/log-trial.json
+```
+
+[本轮记录](../evidence/0.3.1/build-log.json) 的 3,442 字节日志里，测试摘要在源行 56（从零计）。三种分包共检查 3,988 次补丁。文件与管道是两种输入方式。补丁和全帧共享排版器，这部分属于内部一致性检查。测试由本项目开发者在本机执行。路径长度、警告和工具链差异会改变字节数和行号，不用本文的绝对数字做通过条件。交付只含聚合记录，不附带本机编译原文。
+
+## 单独检验原版 RichLog 的可行替代方案
+
+准备好上文的 MoonetUI 缓存后，执行 `python -B tools/richlog.py --cache work/moonetui-cache --out work/richlog.json`。工具在独立工作区装入固定上游模块和 [仅依赖 MoonetUI 的小程序](../examples/richlog/moon.mod)。检查自身格式后才加入上游模块。对照直接用 `Widget.render_line`，不经过 MoonReflow 和终端驱动。与两套完整 App 的相交步骤可比对可见文本。重写前后不比较 VT 字节数。仓库中的 [记录](../evidence/0.3.1/richlog.json) 由 `tools/audit.py` 重算并交叉检查。
+
+## 验证记录本身的负例
+
+运行 `python -B tools/audit_controls.py`。工具在临时目录复制证据，逐个改动 14 处已知字段或字节，要求每次都被拒绝。每次改动后恢复原文，末尾再次核对未改动记录。覆盖项包括上游组件、编译日志、两轮计时、终端字节、版本及原生退出码。[本轮拒绝原因](../evidence/0.3.1/audit-controls.json) 可供比对。这只能发现选定的不一致，不能鉴定记录的产生者。测试在源码构建流程之外单独执行。

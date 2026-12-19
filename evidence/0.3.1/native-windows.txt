@@ -1,0 +1,7 @@
+Finished. moon: no work to do
+stream.blackbox_test.c 5 passed
+moonreflow.whitebox_test.c 11 passed
+moonreflow.blackbox_test.c 79 passed
+cells.blackbox_test.c 26 passed
+ansi.blackbox_test.c 19 passed
+Native (MinGW synchronous subset): 140

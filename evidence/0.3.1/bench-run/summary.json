@@ -1,0 +1,163 @@
+{
+  "baseline": "fe9f14ea7ba84a2be484bfc0ecfd1bb51eb542c8",
+  "revision": "114c25fa09d220b86616251ea0ccc83140f6afff16cd12891c200075a7ef624c",
+  "runs": 5,
+  "lines": {
+    "ascii": {
+      "frames_sha256": "b0abeae33543a4fc5fb935536c6fdbdaa2a046447fb5681c3803d555c1aebf72",
+      "base": {
+        "first_ms": 49.574,
+        "first_resize_ms": 40.564,
+        "resize_p50_ms": 34.549,
+        "resize_p95_ms": 38.143,
+        "append_p50_ms": 0.166,
+        "first_heap_bytes": 7226128,
+        "steady_heap_bytes": 7327872,
+        "peak_rss_KiB": 59940
+      },
+      "current": {
+        "first_ms": 21.123,
+        "first_resize_ms": 0.701,
+        "resize_p50_ms": 0.211,
+        "resize_p95_ms": 0.627,
+        "append_p50_ms": 0.165,
+        "first_heap_bytes": 7154216,
+        "steady_heap_bytes": 7323216,
+        "peak_rss_KiB": 54172
+      }
+    },
+    "mixed": {
+      "frames_sha256": "7837eb161f7df34972b9197b5b0a0560a7526f0775fef3b861ed4372f10659e4",
+      "base": {
+        "first_ms": 32.582,
+        "first_resize_ms": 23.907,
+        "resize_p50_ms": 21.002,
+        "resize_p95_ms": 22.152,
+        "append_p50_ms": 0.209,
+        "first_heap_bytes": 8533512,
+        "steady_heap_bytes": 8426984,
+        "peak_rss_KiB": 64300
+      },
+      "current": {
+        "first_ms": 36.539,
+        "first_resize_ms": 42.517,
+        "resize_p50_ms": 0.526,
+        "resize_p95_ms": 1.15,
+        "append_p50_ms": 0.271,
+        "first_heap_bytes": 8763480,
+        "steady_heap_bytes": 15262112,
+        "peak_rss_KiB": 66624
+      }
+    }
+  },
+  "scale": {
+    "small": {
+      "lines": 1000,
+      "units": 53999,
+      "ingest_ms": 3.345,
+      "generation_ms": 0.41,
+      "wall_to_frame_ms": 13.165,
+      "first_frame_ms": 7.289,
+      "index_ms": 6.093,
+      "physicalRows": 1000,
+      "ingest_Munits_s": 16.143,
+      "cold_stats": {
+        "units": 1484,
+        "builds": 28
+      },
+      "pin_and_frame": {
+        "p50_ms": 0.137,
+        "p95_ms": 0.379
+      },
+      "resize_and_frame": {
+        "p50_ms": 0.134,
+        "p95_ms": 0.323
+      },
+      "same_frame": {
+        "p50_ms": 0.077,
+        "p95_ms": 0.328
+      },
+      "seek_and_frame": {
+        "p50_ms": 0.165,
+        "p95_ms": 0.355
+      },
+      "indexed_peak_KiB": 59768,
+      "retained_heap_bytes": 6368488,
+      "indexed_heap_bytes": 6824336
+    },
+    "medium": {
+      "lines": 100000,
+      "units": 5399999,
+      "ingest_ms": 45.655,
+      "generation_ms": 35.355,
+      "wall_to_frame_ms": 88.142,
+      "first_frame_ms": 5.892,
+      "index_ms": 224.511,
+      "physicalRows": 100000,
+      "ingest_Munits_s": 118.278,
+      "cold_stats": {
+        "units": 1484,
+        "builds": 28
+      },
+      "pin_and_frame": {
+        "p50_ms": 0.14,
+        "p95_ms": 0.381
+      },
+      "resize_and_frame": {
+        "p50_ms": 0.137,
+        "p95_ms": 0.292
+      },
+      "same_frame": {
+        "p50_ms": 0.085,
+        "p95_ms": 0.217
+      },
+      "seek_and_frame": {
+        "p50_ms": 0.187,
+        "p95_ms": 0.354
+      },
+      "indexed_peak_KiB": 101564,
+      "retained_heap_bytes": 21288512,
+      "indexed_heap_bytes": 22839152
+    },
+    "million": {
+      "lines": 1000000,
+      "units": 53999999,
+      "ingest_ms": 408.572,
+      "generation_ms": 256.993,
+      "wall_to_frame_ms": 674.955,
+      "first_frame_ms": 8.681,
+      "index_ms": 2279.684,
+      "physicalRows": 1000000,
+      "ingest_Munits_s": 132.168,
+      "cold_stats": {
+        "units": 1484,
+        "builds": 28
+      },
+      "pin_and_frame": {
+        "p50_ms": 0.126,
+        "p95_ms": 0.499
+      },
+      "resize_and_frame": {
+        "p50_ms": 0.123,
+        "p95_ms": 0.299
+      },
+      "same_frame": {
+        "p50_ms": 0.068,
+        "p95_ms": 0.174
+      },
+      "seek_and_frame": {
+        "p50_ms": 0.185,
+        "p95_ms": 0.39
+      },
+      "indexed_peak_KiB": 347264,
+      "retained_heap_bytes": 154664184,
+      "indexed_heap_bytes": 164154648
+    },
+    "retention": {
+      "atPeak": 24912920,
+      "after": 6148968
+    }
+  },
+  "status": "PASS",
+  "profile": "full"
+}

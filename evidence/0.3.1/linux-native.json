@@ -1,0 +1,62 @@
+{
+  "runner": "mingw-w64-ucrt-x86_64-qemu-11.2.0-1-any.pkg.tar.zst",
+  "runnerPackageSHA256": "caee131308d9d18c943088ba883c34a86aadd06414e96c1ffc27c1c0dc4af885",
+  "cpu": "TCG max, 2 vCPUs, 2048 MiB RAM, no network, no persistent disks or shared drives",
+  "os": "Debian 13.8 components in a temporary initramfs",
+  "architecture": "x86_64",
+  "kernel": "https://deb.debian.org/debian/dists/stable/main/installer-amd64/current/images/netboot/debian-installer/amd64/linux",
+  "kernelSHA256": "14159c607ad9762133db41e479dafecde1d6a5fe715a8d65d292a3262e4b6bed",
+  "signedInReleaseSHA256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+  "packageIndexSHA256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+  "verifiedReleaseSigners": [
+    "4CB50190207B4758A3F73A796ED0E7B82643E131",
+    "B8E5F13176D2A7A75220028078DBA3BC47EF2265",
+    "41587F7DB8C774BCCF131416762F67A0B2C39DE4"
+  ],
+  "packages": {
+    "binutils-common": "002da5d23f8757dee97a2c0a40e0e1d4d85a43da094488ee2ee7068d4d3691f9",
+    "binutils-x86-64-linux-gnu": "e6741ce95ff0f7a131c8d9faa3528ccbbc453078bbc62a97da81340ed7462c53",
+    "binutils": "6bc08c02539ba53b5e748142397144c499f9b20b5fa9bb56431545db124addeb",
+    "busybox-static": "598a3fd92bdafc34cd81196b2952ad36e910e47a4ecf162f8ce5e8e262598e53",
+    "cpp-14-x86-64-linux-gnu": "ef274b5379f5f97fc71619d39ecc84d039d3e184570d207b909c90afaa5d79e0",
+    "gcc-14-x86-64-linux-gnu": "a17ef039f1ba482051c3efb5c2c24070002e60dd0bd09fd456ec31481a11b725",
+    "gcc-14": "21500408b5019d8d29f70ce58488e2eea469a1adb4b5fd7db45e819b5efcac4e",
+    "gcc-x86-64-linux-gnu": "04c28c2760b0094b3d7758154ac095303dd00599b63ebad4086a325b607308b7",
+    "gcc": "eee65c41a441c57c05f754ced1b9d093956966a1c7da9938c3ec00d3dc2f905d",
+    "libatomic1": "212b399aae2f7299203d261a57e49372e09565a9a5ea971905f94a3960366c05",
+    "libbinutils": "4f4664c8a8f0ad0c8631c39fab02e3d8d86ccc6f4436a1d59f059dbcb0492679",
+    "libc6-dev": "858f4d477cc39324f3c6582cdebcf38928fb385bb17b40518c77a7dccd296428",
+    "libc6": "b59b0625cd1a791375d40dab23a4d5d3d0641e3d0a773501becdc3725b7f99cf",
+    "libcc1-0": "2d587e3bfba4aec701946b7ba0c1640b97b6d8dd0a34ba1c70ae85261ecedefa",
+    "libctf-nobfd0": "e280b2be3db6e584500e865c251605b95c346767d87ccb2524e44992048fc657",
+    "libctf0": "120cafcd93132a276fa92a8fb4cf39b23d14e5a3e348f4f5580638d71ca95ac5",
+    "libgcc-14-dev": "ca6f2d36d96b19b3eb71405b0b80134d8c89380b02204a2512e5c58ceb090628",
+    "libgcc-s1": "3c71917b490d1a17aed43196a2787a256ecf060526cdb20216a74bedc061b150",
+    "libgmp10": "d0d0265eb01770f17afd0f7c8c0622f80479dcfbbe13653a0debeec61464e622",
+    "libgomp1": "72b7a1a33c48f3195efeb044111b34ae684b1e640bb6495c832443b798601cd5",
+    "libisl23": "ac8518042e81c00de1effb72bba7e88ac4ecd488f7ea8b9e3ebc63159cb53b35",
+    "libitm1": "febdb3c528cde1a3abe952e17a1d3cfa7ccaca5b6f506d983d34385dad199490",
+    "libjansson4": "60707a62fe6c1228c3389b12a13ca4efd76defc5532473e547a29e99cf7d2a6e",
+    "libmpc3": "2af0a5c128e03694a41c0b011bd8a958b7297436cdb3a15ddad7866dae8c300b",
+    "libmpfr6": "75dddce11dabc7fc543712c33dc27b7f2ee66a111763eb5eac654d010b42cd92",
+    "libsframe1": "38f625dfdc582717029ac3a3e97c51d994ec2e7a0e9b230c6b44e40d1276311f",
+    "libstdc++6": "ab1fa05837aa7a92aae748fd07a18a35f7d18bb4a71c4724fe2bbf0e32089de0",
+    "libzstd1": "2f6a2aeacfc925eba8b00ac9139bc4bfccf8cacb09eb93de067074b26948eef9",
+    "linux-libc-dev": "8b4848725a2705e5b1612f2135c44300716690ba762368ab87df127e9a5ed416",
+    "zlib1g": "8c27c342230503b73dfde629642c3b352e87b554e06d60cf58772f236a305ceb"
+  },
+  "compiler": {
+    "sdk": {
+      "url": "https://cli.moonbitlang.com/binaries/1.0.0-rc2%2Bca74ebe6d/moonbit-linux-x86_64.tar.gz",
+      "sha256": "bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca"
+    },
+    "core": {
+      "url": "https://cli.moonbitlang.com/cores/core-1.0.0-rc2%2Bca74ebe6d.tar.gz",
+      "sha256": "34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64"
+    }
+  },
+  "hostScriptSHA256": "30464b4002a2060f9fb609629d20bbe9686f97f492b6b7056590d91dd89bf66e",
+  "rawLogSHA256": "406a9f43aeb1adade0e6a963cd8711fcfc4b8460c5628e732d2c85698ff6a050",
+  "logSHA256": "4617802ba6056e69a63c71abecd7af7a351c12700d00e58db9aae32e9184e67a",
+  "normalized": "Removed serial CR and trailing whitespace. Native test times are not used as performance results."
+}

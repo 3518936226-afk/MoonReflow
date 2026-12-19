@@ -1,0 +1,43 @@
+{
+  "offline": true,
+  "status": "PASS",
+  "checks": [
+    "same cluster, measured drift",
+    "multiple widths and repinning",
+    "anchored append and separate live switch",
+    "keyboard, lookup, seek and invalidation",
+    "byte-split SGR file, styled pin across resize, literal tags and trailing incomplete control",
+    "UTF-8 import, neutralized controls, literal markup, atomic rejection",
+    "grapheme hit and atomic line edit",
+    "million-line cancellation, first view, exact indexing and both endpoints",
+    "five additional viewport sizes, keyboard and touch contexts"
+  ],
+  "devices": [
+    [
+      1280,
+      720
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      720
+    ]
+  ],
+  "webkit": "27.2",
+  "touchViewportOnly": false,
+  "live_sample": "本机生成并写入 1,000,000 行用时 915 ms，含界面让出时间。可以直接跳到源行 500,000。",
+  "live_index": "目录已就绪。本轮构建耗时 3797.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
+  "page_errors": 0,
+  "external_requests": 0
+}

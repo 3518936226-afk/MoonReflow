@@ -1,0 +1,58 @@
+[
+  {
+    "path": "richlog.json",
+    "reason": "Evidence mismatch: RichLog baseline and rewrite"
+  },
+  {
+    "path": "build-log.json",
+    "reason": "Evidence mismatch: build log chunks"
+  },
+  {
+    "path": "first/paint-host.json",
+    "reason": "Evidence mismatch: ('sparse', '0.3.0', 'paint latency')"
+  },
+  {
+    "path": "release-labels.txt",
+    "reason": "Evidence mismatch: release labels"
+  },
+  {
+    "path": "paired.json",
+    "reason": "Evidence mismatch: ('sparse repair', '0.3.1')"
+  },
+  {
+    "path": "paint-host.json",
+    "reason": "Evidence mismatch: ('sparse', '0.3.0', 'paint latency')"
+  },
+  {
+    "path": "host-rejection.json",
+    "reason": "Evidence mismatch: host rejection"
+  },
+  {
+    "path": "ring.json",
+    "reason": "Evidence mismatch: ring records"
+  },
+  {
+    "path": "bench-fit/summary.json",
+    "reason": "Evidence mismatch: ('flat', 'base')"
+  },
+  {
+    "path": "bench-interactive/current-1.json",
+    "reason": "Evidence mismatch: current"
+  },
+  {
+    "path": "moonetui/js.ndjson",
+    "reason": "Evidence mismatch: VT trace"
+  },
+  {
+    "path": "mutation.json",
+    "reason": "Evidence mismatch: mutations"
+  },
+  {
+    "path": "linux-native.txt",
+    "reason": "Evidence mismatch: END-MOONREFLOW code=0"
+  },
+  {
+    "path": "terminal-chromium/report.json",
+    "reason": "Evidence mismatch: chromium"
+  }
+]

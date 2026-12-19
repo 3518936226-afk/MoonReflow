@@ -1,0 +1,2 @@
+[3518936226-afk/moonreflow] test paint_host_test.mbt:87 ("one repair remembers short repeats but a later renderer gets its own measurements") failed: paint_host_test.mbt:96:3-96:50@3518936226-afk/moonreflow FAILED: `false` is not true
+Total tests: 140, passed: 139, failed: 1.

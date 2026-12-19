@@ -1,4 +1,4 @@
-"""Check the internal consistency of the 0.3.0 evidence without executing a bundle."""
+"""Check the internal consistency of the 0.3.1 evidence without executing a bundle."""
 import argparse
 import hashlib
 import json
@@ -71,7 +71,69 @@ def benchmark(read, core, js):
     print('PASS directory 3 versions x 6 profiles, interaction 2 x 9, OpenSeek 9')
     for name in ('churn', 'tabs', 'boundary'):
         row = fit['profiles'][name]
-        print(f"  {name} 0.2.0 -> 0.3.0 p50 ms: {row['previous']['resize_ms']} -> {row['current']['resize_ms']}")
+        print(f"  {name} 0.2.0 -> 0.3.1 p50 ms: {row['previous']['resize_ms']} -> {row['current']['resize_ms']}")
+
+
+def paint_benchmark(read, package):
+    data = read('paint-host.json')
+    baseline = ROOT / 'bench/baseline/paint-030.zip'
+    check(data['packages'] == {'0.3.0': sha(baseline), '0.3.1': package} and
+          data['processes'] == 4 and data['warmups'] == 2 and data['repeats'] == 7
+          and data['status'] == 'PASS', 'paint inputs')
+    cases = {'agree': (1048576, 256, 1), 'small': (6, 256, 7),
+             'sparse': (1048576, 1, 1048577), 'dense': (4095, 1, 2732)}
+    check(set(data['groups']) == set(cases) and len(data['samples']) == 288, 'paint groups')
+    for name, (columns, inner, previous) in cases.items():
+        for version in data['packages']:
+            samples = [s for s in data['samples'] if s['case'] == name and s['version'] == version]
+            keys = {(s['trial'], s['step']) for s in samples}
+            check(len(samples) == 36 and keys == {(t, i) for t in range(4) for i in range(9)},
+                  (name, version, 'paint series'))
+            calls = samples[0]['calls']
+            check(all(s['columns'] == columns and s['inner'] == inner and s['calls'] == calls
+                      and s['local'] is True and math.isfinite(s['us']) and s['us'] >= 0 for s in samples),
+                  (name, version, 'paint result'))
+            check(calls == previous if version == '0.3.0' else 1 <= calls <= min(259, previous),
+                  (name, version, 'paint budget'))
+            observed = sorted(s['us'] for s in samples if s['step'] >= 2)
+            expected = dict(n=28, calls=calls, local=True, p50=statistics.median(observed),
+                            p95=observed[math.ceil(.95*len(observed))-1])
+            check(data['groups'][name][version] == expected, (name, version, 'paint latency'))
+    print('PASS host paint 288 raw samples, including warmups')
+
+
+def host_checks(read, report):
+    from host_rejection import TUI, SEEK
+    failure = read('host-rejection.json')
+    check(failure == report['hostRejection'] and failure['status'] == 'PASS', 'host rejection')
+    for name, case, target in [('moonetui', TUI, 'js'), ('openseek', SEEK, 'wasm')]:
+        check(failure[name] == dict(passed=True, target=target, exit=0, executed=True,
+              testSHA256=hashlib.sha256(case.encode()).hexdigest()), (name, 'incompatible host'))
+    from compare_hosts import WIDGET, WIDE
+    pair = read('paired.json')
+    check(pair['probes'] == {k: hashlib.sha256(v.encode()).hexdigest()
+                            for k, v in [('input', WIDGET), ('width', WIDE)]}, 'host probes')
+    for version in ('0.3.0', '0.3.1'):
+        old = version == '0.3.0'
+        row = pair[version]
+        check(row['calls'] == (1048577 if old else 38), ('sparse repair', version))
+        check(row['events'] == dict(oversize=dict(consumed=old, repainted=old, changed=old),
+              passive=dict(consumed=False, repainted=False, changed=old)), (version, 'passive input'))
+        expected = json.loads(json.dumps(failure))
+        if old:
+            expected['status'] = 'FAIL'
+            for name in ('moonetui', 'openseek'):
+                expected[name].update(passed=False, exit=2)
+        check(row['incompatible'] == expected, (version, 'host fallback'))
+    ring = read('ring.json')
+    check(ring == report['ring'] and ring['status'] == 'PASS' and ring['continuations'] == 60,
+          'ring records')
+    for metric, value in dict(rounds=54, rankChecks=59608, seeks=49288, edits=162, rotations=48).items():
+        check(value == ring[metric] == sum(g[metric] for g in ring['groups']), metric)
+    targets = report['moonetui']['targets']
+    check(set(targets) == {'js', 'wasm-gc', 'wasm'} and all(t['tests'] == 7 for t in targets.values())
+          and report['moonetui'] == read('moonetui/result.json'), 'widget targets')
+    print('PASS host rejection, widget tests and ring totals')
 
 
 def audit(base, kit=None, archive=None):
@@ -82,8 +144,8 @@ def audit(base, kit=None, archive=None):
     check(report['status'] == 'PASS' and report['module_sha256'] == module_hash(), 'source')
     check(len({s['id'] for s in stages}) == len(stages) and
           all(s['status'] == 'PASS' and s['exit'] == 0 for s in stages), 'stages')
-    check(set(report['tests'].values()) == {133}, 'core totals')
-    check(len(stages) == 49 and {'ring', 'mutations', 'terminal-webkit', 'packaged-consumer'}
+    check(set(report['tests'].values()) == {140}, 'core totals')
+    check(len(stages) == 52 and {'release-labels', 'host-rejection', 'bench-paint-host', 'ring', 'mutations', 'terminal-webkit', 'packaged-consumer'}
           <= {s['id'] for s in stages}, 'release stages')
     check(report['consumer']['readerSHA256'] == sha(ROOT / 'examples/consumer/main.mbt'),
           'standalone reader')
@@ -109,14 +171,30 @@ def audit(base, kit=None, archive=None):
           styled['status'] == 'PASS' and styled == report['styled'], 'color events')
     m = read('mutation.json')
     check(m['control'] == m['restored'] and m['control']['status'] == 'passed'
-          and len(m['mutants']) == 37 and all(item['status'] == 'killed'
-          and item['total'] == 133 and item['failed'] > 0 for item in m['mutants']), 'mutations')
-    print('PASS 671690 history events, 105000 styled events, 37 mutation witnesses')
+          and len(m['mutants']) == 39 and all(item['status'] == 'killed'
+          and item['total'] == 140 and item['failed'] > 0 for item in m['mutants']), 'mutations')
+    print('PASS 671690 history events, 105000 styled events, 39 mutation witnesses')
+    reference = read('richlog.json')
+    for name in ('main.mbt', 'moon.mod', 'moon.pkg'):
+        check(reference['source'][name] == sha(ROOT/'examples/richlog'/name), name)
+    check(reference['upstream'] == report['moonetui']['moonetui'] and
+          set(reference['targets']) == {'js', 'wasm-gc', 'wasm'}, 'RichLog origin')
+    wide = ['abcdefghijkl', ' '*12, ' '*12]
+    narrow = ['abcd', 'efgh', 'ijkl']
+    control = [
+        ('write-wide', 12, 1, wide), ('shrink', 4, 1, ['abcd', ' '*4, ' '*4]),
+        ('restore', 12, 1, wide), ('rewrite-narrow', 4, 3, narrow),
+        ('expand', 12, 3, [s.ljust(12) for s in narrow]), ('rewrite-wide', 12, 1, wide),
+    ]
+    expected = [dict(event=e, width=w, strips=n, rows=r) for e, w, n, r in control]
+    check(all(v == expected for v in reference['targets'].values()), 'RichLog baseline and rewrite')
     trace = base / 'moonetui/js.ndjson'
     entries = [json.loads(line) for line in trace.read_bytes().splitlines()]
     observed = read('moonetui/xterm.json')['observed']
     check(len(entries) == len(observed) == 13 and
           all(t['trace'] == sha(trace) for t in report['moonetui']['targets'].values()), 'VT trace')
+    check(entries[1]['rows'] == expected[1]['rows'] and entries[3]['rows'] == expected[3]['rows'],
+          'component versus full-app results')
     for src, dest in zip(entries, observed):
         check(src['rows'] == dest['grid'] and src['event'] == dest['event']
               and src['widget'] == dest['widget'] and len(src['stream'].encode()) == dest['bytes'],
@@ -128,23 +206,51 @@ def audit(base, kit=None, archive=None):
     print('PASS 13 VT frames, browser records and negative control')
     if (base / 'linux-native.txt').is_file() or (base / 'linux-native.json').is_file():
         metadata = read('linux-native.json')
+        inputs = read('linux-inputs.json')
+        check(inputs['moonetui/js.ndjson'] == sha(trace), 'Linux trace input')
+        for src in (ROOT / 'integration/openseek').glob('*.mbt.in'):
+            check(inputs['openseek/openseek_tui/tui/reflow/' + src.stem] == sha(src), src.name)
+        adapter = ROOT / 'examples/moonetui'
+        for src in (adapter / 'log.mbt', adapter / 'checks/widget_test.mbt'):
+            check(inputs['moonetui/adapter/' + src.relative_to(adapter).as_posix()] == sha(src),
+                  src.name)
         log = (base / 'linux-native.txt').read_text('utf8')
         for pattern in ['package-sha256 ' + lib, 'reader-sha256 ' + report['consumer']['readerSHA256'],
                         'limits-sha256 ' + sha(ROOT / 'examples/consumer/checks/reader_limits_test.mbt'),
                         'host-files-manifest-sha256 ' + sha(base / 'linux-inputs.json'),
                         sha(trace) + '  ../native.ndjson', 'END-MOONREFLOW code=0']:
             check(pattern in log, pattern)
-        for count in (133, 1, 18, 6):
+        for count in (140, 1, 18, 7):
             check(f'Total tests: {count}, passed: {count}, failed: 0.' in log, count)
         check(metadata['logSHA256'] == sha(base / 'linux-native.txt'), 'Linux serial log')
         print('PASS Linux package, reader, host inputs and native trace')
+    else:
+        raise ValueError('Evidence mismatch: missing Linux records')
+    trial = read('build-log.json')
+    count = trial['bytes']
+    check(trial['status'] == 'PASS' and trial['module'] == js and
+          trial['cli'] == report['assets']['moonreflow.mjs']['sha256'] and
+          trial['summary'] == 'Total tests: 18, passed: 18, failed: 0.' and
+          trial['sourceLine'] > 0 and count > len(trial['summary']), 'compiled log')
+    widths = [80, 27, 13, 7, 40]
+    check(trial['results'] == [dict(width=w, summaryRows=math.ceil(len(trial['summary'])/w))
+                               for w in widths], 'build log wrapping')
+    check(trial['streaming'] == [dict(chunkBytes=n, checks=math.ceil(count/n)+1+len(widths))
+                                 for n in (1, 7, 97)], 'build log chunks')
+    host_checks(read, report)
+    paint_benchmark(read, lib)
+    paint_benchmark(lambda rel: read('first/' + rel), lib)
+    from release_labels import version
+    labels = (base / 'release-labels.txt').read_text('utf8').split()
+    check(labels == ['PASS', version(), 'MoonReflow.html', 'lib/index.mjs', 'ColorLogs.html',
+                     'TerminalReplay.html', '--help', '--version'], 'release labels')
     benchmark(read, report['module_sha256'], js)
     print('Only stored records were checked. Use tools/verify.py to execute the tests.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--evidence', type=Path, default=ROOT / 'evidence/0.3.0')
+    parser.add_argument('--evidence', type=Path, default=ROOT / 'evidence/0.3.1')
     parser.add_argument('--kit', type=Path)
     parser.add_argument('--archive', type=Path)
     args = parser.parse_args()

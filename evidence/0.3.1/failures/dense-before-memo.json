@@ -1,0 +1,520 @@
+{
+  "status": "PASS",
+  "target": "js release",
+  "unit": "microseconds per call",
+  "processes": 1,
+  "packages": {
+    "0.3.0": "c613f7a2b86bc55a92e8ea83464e495859c8a7d7f2c716a83425edb281a93098",
+    "0.3.1": "77d1b4fc8c4751f83a0a884393ff091429ac99573aabb71af234ba4331ab8749"
+  },
+  "warmups": 2,
+  "repeats": 3,
+  "groups": {
+    "agree": {
+      "0.3.0": {
+        "calls": 1,
+        "local": true,
+        "n": 3,
+        "p50": 0.1121093750000024,
+        "p95": 0.17890624999999938
+      },
+      "0.3.1": {
+        "calls": 1,
+        "local": true,
+        "n": 3,
+        "p50": 0.09101562499999605,
+        "p95": 0.11835937500001559
+      }
+    },
+    "small": {
+      "0.3.0": {
+        "calls": 7,
+        "local": true,
+        "n": 3,
+        "p50": 0.9074218749999807,
+        "p95": 1.172656249999987
+      },
+      "0.3.1": {
+        "calls": 7,
+        "local": true,
+        "n": 3,
+        "p50": 1.1097656250000087,
+        "p95": 1.9476562500000127
+      }
+    },
+    "sparse": {
+      "0.3.0": {
+        "calls": 16385,
+        "local": true,
+        "n": 3,
+        "p50": 2064.7999999999984,
+        "p95": 2744.099999999996
+      },
+      "0.3.1": {
+        "calls": 58,
+        "local": true,
+        "n": 3,
+        "p50": 648.4000000000094,
+        "p95": 869.2000000000064
+      }
+    },
+    "dense": {
+      "0.3.0": {
+        "calls": 2732,
+        "local": true,
+        "n": 3,
+        "p50": 530.9000000000026,
+        "p95": 1207.3000000000036
+      },
+      "0.3.1": {
+        "calls": 258,
+        "local": false,
+        "n": 3,
+        "p50": 289.0000000000015,
+        "p95": 479.3999999999983
+      }
+    }
+  },
+  "samples": [
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "agree",
+      "step": 0,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 1.6992187500000089
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "agree",
+      "step": 1,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.3093750000000006
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "agree",
+      "step": 2,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.17890624999999938
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "agree",
+      "step": 3,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.10507812500001878
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "agree",
+      "step": 4,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.1121093750000024
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "small",
+      "step": 0,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 9.81718749999999
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "small",
+      "step": 1,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 6.6085937500000025
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "small",
+      "step": 2,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 0.9074218749999807
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "small",
+      "step": 3,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 0.7945312500000079
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "small",
+      "step": 4,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 1.172656249999987
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "sparse",
+      "step": 0,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 16385,
+      "local": true,
+      "us": 6326.4
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "sparse",
+      "step": 1,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 16385,
+      "local": true,
+      "us": 2221.2999999999993
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "sparse",
+      "step": 2,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 16385,
+      "local": true,
+      "us": 2744.099999999996
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "sparse",
+      "step": 3,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 16385,
+      "local": true,
+      "us": 2064.7999999999984
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "sparse",
+      "step": 4,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 16385,
+      "local": true,
+      "us": 1735.1000000000026
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "dense",
+      "step": 0,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 2732,
+      "local": true,
+      "us": 366.9999999999902
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "dense",
+      "step": 1,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 2732,
+      "local": true,
+      "us": 297.10000000000036
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "dense",
+      "step": 2,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 2732,
+      "local": true,
+      "us": 1207.3000000000036
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "dense",
+      "step": 3,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 2732,
+      "local": true,
+      "us": 243.39999999999407
+    },
+    {
+      "version": "0.3.0",
+      "trial": 0,
+      "case": "dense",
+      "step": 4,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 2732,
+      "local": true,
+      "us": 530.9000000000026
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "agree",
+      "step": 0,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.8566406250000158
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "agree",
+      "step": 1,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.4187499999999955
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "agree",
+      "step": 2,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.09101562499999605
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "agree",
+      "step": 3,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.11835937500001559
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "agree",
+      "step": 4,
+      "inner": 256,
+      "columns": 16384,
+      "calls": 1,
+      "local": true,
+      "us": 0.08476562500001061
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "small",
+      "step": 0,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 9.446484374999981
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "small",
+      "step": 1,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 4.83515625
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "small",
+      "step": 2,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 1.9476562500000127
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "small",
+      "step": 3,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 0.8628906250000012
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "small",
+      "step": 4,
+      "inner": 256,
+      "columns": 6,
+      "calls": 7,
+      "local": true,
+      "us": 1.1097656250000087
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "sparse",
+      "step": 0,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 58,
+      "local": true,
+      "us": 2389.5000000000055
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "sparse",
+      "step": 1,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 58,
+      "local": true,
+      "us": 1430.0000000000068
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "sparse",
+      "step": 2,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 58,
+      "local": true,
+      "us": 648.4000000000094
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "sparse",
+      "step": 3,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 58,
+      "local": true,
+      "us": 525.8999999999929
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "sparse",
+      "step": 4,
+      "inner": 1,
+      "columns": 16384,
+      "calls": 58,
+      "local": true,
+      "us": 869.2000000000064
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "dense",
+      "step": 0,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 258,
+      "local": false,
+      "us": 297.10000000000036
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "dense",
+      "step": 1,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 258,
+      "local": false,
+      "us": 228.3000000000044
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "dense",
+      "step": 2,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 258,
+      "local": false,
+      "us": 289.0000000000015
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "dense",
+      "step": 3,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 258,
+      "local": false,
+      "us": 224.99999999999432
+    },
+    {
+      "version": "0.3.1",
+      "trial": 0,
+      "case": "dense",
+      "step": 4,
+      "inner": 1,
+      "columns": 4095,
+      "calls": 258,
+      "local": false,
+      "us": 479.3999999999983
+    }
+  ]
+}

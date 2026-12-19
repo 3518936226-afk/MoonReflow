@@ -1,0 +1,29 @@
+{
+  "profile": "projection",
+  "seed": 71314,
+  "steps": 42,
+  "python": "3.14.4",
+  "regex": "2026.12.10",
+  "wcwidth": "0.9.6",
+  "versions": [
+    "18.0.0"
+  ],
+  "policyOverrides": [
+    "one cell per lone regional indicator"
+  ],
+  "status": "PASS",
+  "cases": 120,
+  "events": 5040,
+  "distribution": {
+    "append": 691,
+    "resize": 1158,
+    "scroll": 458,
+    "hit": 438,
+    "pin": 455,
+    "follow": 445,
+    "seek": 510,
+    "rank": 444,
+    "total": 441
+  },
+  "corpusSHA256": "f4ccaeb3c38cad3a68fc1707e71df02e778d06c938e1ff09cf5d4ddb82a3b6f7"
+}

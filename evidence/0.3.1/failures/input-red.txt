@@ -1,0 +1,7 @@
+Warning: Package `moonbitstack/moonbase/internal` depends on experimental package `moonbitlang/core/simd`. Set `options("allow-experimental-packages": ["moonbitlang/core/simd"])` in the importing package's moon.pkg to acknowledge this dependency.
+oversize consumed=true repainted=true changed=true
+passive consumed=false repainted=false changed=true
+[3518936226-afk/moonreflow_moonetui] test checks/widget_test.mbt:125 ("invalid sizes and ignored inputs preserve viewport state until a valid action arrives") failed: checks/widget_test.mbt:140:3-140:60@3518936226-afk/moonreflow_moonetui FAILED: `true` is not false
+[3518936226-afk/moonreflow_moonetui] test checks/state_test.mbt:2 ("reject oversize and passive widget input before changing the view") failed: checks/state_test.mbt:11:3-11:25@3518936226-afk/moonreflow_moonetui FAILED: `true` is not false
+[3518936226-afk/moonreflow_moonetui] test checks/state_test.mbt:16 ("a pass-through key cannot change layout") failed: checks/state_test.mbt:25:3-25:61@3518936226-afk/moonreflow_moonetui FAILED: `false` is not true
+Total tests: 9, passed: 6, failed: 3.

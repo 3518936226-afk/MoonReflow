@@ -1,0 +1,922 @@
+{
+  "status": "PASS",
+  "module_sha256": "114c25fa09d220b86616251ea0ccc83140f6afff16cd12891c200075a7ef624c",
+  "profile": "full",
+  "environment": {
+    "os": "Windows",
+    "arch": "",
+    "python": "3.14.4",
+    "moon": "0.1.20261207",
+    "moonc": "1.0.0-rc2+ca74ebe6d",
+    "node": "24.20.0",
+    "gcc": "15.2.0"
+  },
+  "native": "mingw",
+  "stages": [
+    {
+      "id": "version",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.219
+    },
+    {
+      "id": "node",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.106
+    },
+    {
+      "id": "format",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.435
+    },
+    {
+      "id": "unicode",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.568
+    },
+    {
+      "id": "contracts",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.678
+    },
+    {
+      "id": "test-js",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.617
+    },
+    {
+      "id": "test-wasm-gc",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.495
+    },
+    {
+      "id": "test-wasm",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.041
+    },
+    {
+      "id": "gcc",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.084
+    },
+    {
+      "id": "native-windows",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 81.522
+    },
+    {
+      "id": "bridge",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.769
+    },
+    {
+      "id": "emoji",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.212
+    },
+    {
+      "id": "utf8",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 3.369
+    },
+    {
+      "id": "foreign",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.232
+    },
+    {
+      "id": "certificates",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.798
+    },
+    {
+      "id": "slices",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.933
+    },
+    {
+      "id": "paint",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.017
+    },
+    {
+      "id": "transport",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.495
+    },
+    {
+      "id": "standalone",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.198
+    },
+    {
+      "id": "js-api",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.308
+    },
+    {
+      "id": "cli",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 4.485
+    },
+    {
+      "id": "ring",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.868
+    },
+    {
+      "id": "tsc-version",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.303
+    },
+    {
+      "id": "typecheck",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 1.554
+    },
+    {
+      "id": "packaged-consumer",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 11.537
+    },
+    {
+      "id": "doc-examples",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.195
+    },
+    {
+      "id": "moonetui",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 36.197
+    },
+    {
+      "id": "terminal-replay",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.314
+    },
+    {
+      "id": "terminal-chromium",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 4.156
+    },
+    {
+      "id": "terminal-webkit",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 6.286
+    },
+    {
+      "id": "openseek",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.588
+    },
+    {
+      "id": "host-rejection",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 3.057
+    },
+    {
+      "id": "styled-oracle",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 34.194
+    },
+    {
+      "id": "replay-source-before",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.512
+    },
+    {
+      "id": "replay-interrupted-cr",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.452
+    },
+    {
+      "id": "replay-partial",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.491
+    },
+    {
+      "id": "oracle-history",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 28.889
+    },
+    {
+      "id": "oracle-scroll",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 19.471
+    },
+    {
+      "id": "oracle-projection",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 7.797
+    },
+    {
+      "id": "oracle-directory",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 76.926
+    },
+    {
+      "id": "oracle-partial",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 33.462
+    },
+    {
+      "id": "oracle-alternate",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 23.415
+    },
+    {
+      "id": "mutations",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 182.301
+    },
+    {
+      "id": "bench-run",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 26.144
+    },
+    {
+      "id": "bench-fit",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 94.688
+    },
+    {
+      "id": "bench-interactive",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 14.039
+    },
+    {
+      "id": "bench-host",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 27.872
+    },
+    {
+      "id": "bench-paint-host",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 15.143
+    },
+    {
+      "id": "palette",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 5.012
+    },
+    {
+      "id": "viewer",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 13.403
+    },
+    {
+      "id": "browser-webkit",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 18.868
+    },
+    {
+      "id": "release-labels",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.517
+    }
+  ],
+  "tests": {
+    "js": 140,
+    "wasm-gc": 140,
+    "wasm": 140,
+    "native-windows-synchronous": 140
+  },
+  "viewer": true,
+  "typecheck": true,
+  "benchmarks": "full",
+  "emoji": 3944,
+  "decoder": 143615,
+  "ranks": 420504,
+  "slices": {
+    "status": "PASS",
+    "seed": 61219,
+    "calls": 25757,
+    "finished": 4420,
+    "seeks": 4420
+  },
+  "paint": {
+    "status": "PASS",
+    "seed": 731209,
+    "cases": 12000,
+    "rows": 31743,
+    "boxes": 108357,
+    "cells": 126580
+  },
+  "ring": {
+    "continuations": 60,
+    "status": "PASS",
+    "node": "v24.20.0",
+    "groups": [
+      {
+        "capacity": 129,
+        "cache": 1,
+        "rounds": 9,
+        "seeks": 6111,
+        "rankChecks": 7401,
+        "edits": 27,
+        "rotations": 8
+      },
+      {
+        "capacity": 129,
+        "cache": 17,
+        "rounds": 9,
+        "seeks": 6111,
+        "rankChecks": 7401,
+        "edits": 27,
+        "rotations": 8
+      },
+      {
+        "capacity": 130,
+        "cache": 1,
+        "rounds": 9,
+        "seeks": 6177,
+        "rankChecks": 7477,
+        "edits": 27,
+        "rotations": 8
+      },
+      {
+        "capacity": 130,
+        "cache": 17,
+        "rounds": 9,
+        "seeks": 6177,
+        "rankChecks": 7477,
+        "edits": 27,
+        "rotations": 8
+      },
+      {
+        "capacity": 257,
+        "cache": 1,
+        "rounds": 9,
+        "seeks": 12356,
+        "rankChecks": 14926,
+        "edits": 27,
+        "rotations": 8
+      },
+      {
+        "capacity": 257,
+        "cache": 17,
+        "rounds": 9,
+        "seeks": 12356,
+        "rankChecks": 14926,
+        "edits": 27,
+        "rotations": 8
+      }
+    ],
+    "semanticSHA256": "a683d8d72ae940da7d214bc99ba9a8bcaafc2bae6cce556be92d488391dec4ea",
+    "librarySHA256": "1429a1c7845f1eaefe154555f40c18a22e5a6ce861bbe0fd41a5aa0192e4fbf9",
+    "rankChecks": 59608,
+    "edits": 162,
+    "rotations": 48,
+    "rounds": 54,
+    "seeks": 49288
+  },
+  "assets": {
+    "MoonReflow.html": {
+      "sha256": "6b2f4d8d425d7cf7db62038b5fda8e6aa5255048d5b0b882db14b78040bd6cf7",
+      "bytes": 423343
+    },
+    "lib/index.mjs": {
+      "sha256": "1429a1c7845f1eaefe154555f40c18a22e5a6ce861bbe0fd41a5aa0192e4fbf9",
+      "bytes": 373167
+    },
+    "moonreflow.mjs": {
+      "sha256": "37c873123a28f5ea2a6704d23843ffe2ce8331f6eff0dcfe7347e518dda1154f",
+      "bytes": 4958
+    },
+    "sample.ansi": {
+      "sha256": "28c4652e7be4b74b3f2d30af2c79f7aefe44b4823dd377aa7ee0193871396456",
+      "bytes": 474
+    },
+    "TerminalReplay.html": {
+      "sha256": "bfcf7809dab15bed58ec991b2480f18a70fee4563195780835516f14ba0995af",
+      "bytes": 218450
+    },
+    "ColorLogs.html": {
+      "sha256": "bd8165c81b504eb69d95dbc77b5a9b6e4cd423c6d589b4c172cecb62773f6e93",
+      "bytes": 244761
+    }
+  },
+  "consumer": {
+    "status": "PASS",
+    "moduleFiles": 84,
+    "moduleBytes": 118444,
+    "moduleSHA256": "c5add4d9307d1fd302f0c8fc09e7dfc59a5f3fee294d29ed25b4ef447c11ee2b",
+    "readerSHA256": "a5cac7334f6e8fabc324eecc1105bbfa0403027b78af00588d589756b451a08c",
+    "results": {
+      "js": [
+        "ABC中-Z",
+        "held updates=0",
+        "中-Z",
+        "rank=3, total=10",
+        "CI 错# / 4:ok",
+        "row0 cols=6, units=5"
+      ],
+      "wasm-gc": [
+        "ABC中-Z",
+        "held updates=0",
+        "中-Z",
+        "rank=3, total=10",
+        "CI 错# / 4:ok",
+        "row0 cols=6, units=5"
+      ],
+      "wasm": [
+        "ABC中-Z",
+        "held updates=0",
+        "中-Z",
+        "rank=3, total=10",
+        "CI 错# / 4:ok",
+        "row0 cols=6, units=5"
+      ]
+    },
+    "paletteAPI": {
+      "control": "accepted",
+      "literal": "read-only (4036)",
+      "spread": "read-only (4036)"
+    },
+    "limitChecks": {
+      "js": 1,
+      "wasm-gc": 1,
+      "wasm": 1
+    }
+  },
+  "examples": {
+    "status": "PASS",
+    "moduleFiles": 84,
+    "moduleBytes": 118444,
+    "moduleSHA256": "c5add4d9307d1fd302f0c8fc09e7dfc59a5f3fee294d29ed25b4ef447c11ee2b",
+    "results": {
+      "moonbit": [
+        "0",
+        "中-Z"
+      ],
+      "js-0": [
+        "[ '日志', '看这里 ', '👩🏽‍💻' ]"
+      ],
+      "js-1": [
+        "[ 'CI 错#', '4:ok' ]",
+        "{ fg: 1, bold: false }"
+      ],
+      "cli": [
+        "[检查]  固定在「观测点 24」后缩窄窗口，检查锚点。",
+        "[错误]  src/upload.mbt:31  模拟远端超时，请重试",
+        "        ↳ 已保留 3 个未发送的片段       重试次数 1",
+        "[完成]  重试成功，继续跟随最新记录。"
+      ],
+      "json": 7
+    },
+    "readmeSHA256": "e67e80ff4e66d196c8fe576ebe6dc0f079cb4c8468ba88b8ca74fecf0e3e2599",
+    "bundleSHA256": "1429a1c7845f1eaefe154555f40c18a22e5a6ce861bbe0fd41a5aa0192e4fbf9"
+  },
+  "moonetui": {
+    "moduleSHA256": "c5add4d9307d1fd302f0c8fc09e7dfc59a5f3fee294d29ed25b4ef447c11ee2b",
+    "registry": "b303432a88aae87433e03fcb8309f7daa28d07f7",
+    "officialPackages": 26,
+    "moonetui": {
+      "version": "0.6.1",
+      "sha256": "822bec31f9fd0a0cfd801d85bcd8242beba5e2ca0c7adfd81c4abef98148623d"
+    },
+    "xterm": "6.0.0",
+    "targets": {
+      "js": {
+        "tests": 7,
+        "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+      },
+      "wasm-gc": {
+        "tests": 7,
+        "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+      },
+      "wasm": {
+        "tests": 7,
+        "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+      }
+    },
+    "frames": 13,
+    "status": "PASS",
+    "warnings": [
+      "Warning: Package `moonbitstack/moonbase/internal` depends on experimental package `moonbitlang/core/simd`. Set `options(\"allow-experimental-packages\": [\"moonbitlang/core/simd\"])` in the importing package's moon.pkg to acknowledge this dependency."
+    ]
+  },
+  "replay": {
+    "chromium": {
+      "status": "PASS",
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "frames": 13,
+      "invalidTraceRejected": true,
+      "externalRequests": 0,
+      "pageErrors": 0,
+      "widths": [
+        320,
+        390,
+        720,
+        760,
+        860,
+        960,
+        1280,
+        1366
+      ],
+      "htmlSHA256": "bfcf7809dab15bed58ec991b2480f18a70fee4563195780835516f14ba0995af"
+    },
+    "webkit": {
+      "status": "PASS",
+      "engine": "webkit",
+      "version": "27.2",
+      "frames": 13,
+      "invalidTraceRejected": true,
+      "externalRequests": 0,
+      "pageErrors": 0,
+      "widths": [
+        320,
+        390,
+        720,
+        760,
+        860,
+        960,
+        1280,
+        1366
+      ],
+      "htmlSHA256": "bfcf7809dab15bed58ec991b2480f18a70fee4563195780835516f14ba0995af"
+    }
+  },
+  "openseek": {
+    "passed": 18,
+    "comparison_cases": 697,
+    "commit": "9b5f058a1642527a545d9e676281800f63c2ddab"
+  },
+  "hostRejection": {
+    "status": "PASS",
+    "moonetui": {
+      "passed": true,
+      "target": "js",
+      "exit": 0,
+      "executed": true,
+      "testSHA256": "79b5b3bbf5e03b7cf3ead9490eababac4da7d551488d62bd1978599a6c6034af"
+    },
+    "openseek": {
+      "passed": true,
+      "target": "wasm",
+      "exit": 0,
+      "executed": true,
+      "testSHA256": "cdb91b4b239a9a90fff1324ec7463f95be64c1b57a37bad121c795cbbf45320c"
+    }
+  },
+  "styled": {
+    "status": "PASS",
+    "seed": 20261219,
+    "steps": 105,
+    "cases": 1000,
+    "events": 105000,
+    "python": "3.14.4",
+    "regex": "2026.12.10",
+    "wcwidth": "0.9.6",
+    "moduleSHA256": "1429a1c7845f1eaefe154555f40c18a22e5a6ce861bbe0fd41a5aa0192e4fbf9",
+    "distribution": {
+      "restyle": 7250,
+      "push": 57573,
+      "edit": 6441,
+      "append": 8883,
+      "resize": 5052,
+      "finish": 4455,
+      "scroll": 2971,
+      "reset": 734,
+      "pin": 4367,
+      "hit": 2161,
+      "seek": 1446,
+      "slice": 2179,
+      "follow": 1488
+    },
+    "coverage": {
+      "evictedFrames": 14730,
+      "pinnedFrames": 65321,
+      "restyleAccepted": 6381,
+      "invalid": 5045,
+      "editAccepted": 4880,
+      "multicolorFrames": 62366,
+      "substitutedWithZWSP": 37679,
+      "limit": 16725,
+      "truncated": 1652
+    },
+    "corpusSHA256": "2c5e9940a381e5f8fd6faf9851d618df4fd85f188b6065c655dbf32f737392a4"
+  },
+  "oracles": [
+    {
+      "profile": "history",
+      "seed": 20261218,
+      "steps": 120,
+      "python": "3.14.4",
+      "regex": "2026.12.10",
+      "wcwidth": "0.9.6",
+      "versions": [
+        "18.0.0"
+      ],
+      "policyOverrides": [
+        "one cell per lone regional indicator"
+      ],
+      "status": "PASS",
+      "cases": 2500,
+      "events": 300000,
+      "distribution": {
+        "hit": 13354,
+        "append": 146845,
+        "resize": 35387,
+        "scroll": 29046,
+        "pin": 26437,
+        "source": 8939,
+        "follow": 13553,
+        "edit": 15587,
+        "bounded": 10852
+      },
+      "corpusSHA256": "0a3a2c486fe6a10256ba016aec001345fb6a18cb39354a9495c427c6a3a0932f"
+    },
+    {
+      "profile": "history",
+      "seed": 38839,
+      "steps": 160,
+      "python": "3.14.4",
+      "regex": "2026.12.10",
+      "wcwidth": "0.9.6",
+      "versions": [
+        "18.0.0"
+      ],
+      "policyOverrides": [
+        "one cell per lone regional indicator"
+      ],
+      "status": "PASS",
+      "cases": 1200,
+      "events": 192000,
+      "distribution": {
+        "append": 93957,
+        "scroll": 18582,
+        "pin": 16825,
+        "source": 5585,
+        "resize": 22957,
+        "follow": 8557,
+        "hit": 8456,
+        "bounded": 7150,
+        "edit": 9931
+      },
+      "corpusSHA256": "2025818e67b1edfe495c697f96861e865b060b0c7daf42c407e4b8cfa6b46c28"
+    },
+    {
+      "profile": "projection",
+      "seed": 71314,
+      "steps": 42,
+      "python": "3.14.4",
+      "regex": "2026.12.10",
+      "wcwidth": "0.9.6",
+      "versions": [
+        "18.0.0"
+      ],
+      "policyOverrides": [
+        "one cell per lone regional indicator"
+      ],
+      "status": "PASS",
+      "cases": 120,
+      "events": 5040,
+      "distribution": {
+        "append": 691,
+        "resize": 1158,
+        "scroll": 458,
+        "hit": 438,
+        "pin": 455,
+        "follow": 445,
+        "seek": 510,
+        "rank": 444,
+        "total": 441
+      },
+      "corpusSHA256": "f4ccaeb3c38cad3a68fc1707e71df02e778d06c938e1ff09cf5d4ddb82a3b6f7"
+    },
+    {
+      "profile": "directory",
+      "seed": 130062,
+      "steps": 120,
+      "python": "3.14.4",
+      "regex": "2026.12.10",
+      "wcwidth": "0.9.6",
+      "versions": [
+        "18.0.0"
+      ],
+      "policyOverrides": [
+        "one cell per lone regional indicator"
+      ],
+      "status": "PASS",
+      "cases": 800,
+      "events": 96000,
+      "distribution": {
+        "append": 19899,
+        "total": 10218,
+        "rank": 18904,
+        "resize": 9346,
+        "edit": 9442,
+        "seek": 18832,
+        "scroll": 9359
+      },
+      "corpusSHA256": "b0b3a2ac25a9f59dfc0519030437c3be60b3e2323d5351484a78c035cf85402e"
+    },
+    {
+      "profile": "partial",
+      "seed": 88883,
+      "steps": 110,
+      "python": "3.14.4",
+      "regex": "2026.12.10",
+      "wcwidth": "0.9.6",
+      "versions": [
+        "18.0.0"
+      ],
+      "policyOverrides": [
+        "one cell per lone regional indicator"
+      ],
+      "status": "PASS",
+      "cases": 400,
+      "events": 44000,
+      "distribution": {
+        "append": 4254,
+        "total": 400,
+        "try_seek": 8765,
+        "measure": 13305,
+        "resize": 4379,
+        "edit": 4275,
+        "peek": 8622
+      },
+      "corpusSHA256": "526a9c9058cec902c23edefa81c332500d36e283345fc2d7bbca5476956b3b99"
+    },
+    {
+      "profile": "partial",
+      "seed": 64911,
+      "steps": 105,
+      "python": "3.14.4",
+      "regex": "2026.12.10",
+      "wcwidth": "0.9.6",
+      "versions": [
+        "18.0.0"
+      ],
+      "policyOverrides": [
+        "one cell per lone regional indicator"
+      ],
+      "status": "PASS",
+      "cases": 330,
+      "events": 34650,
+      "distribution": {
+        "append": 3406,
+        "total": 330,
+        "resize": 3367,
+        "try_seek": 6780,
+        "measure": 10467,
+        "peek": 6905,
+        "edit": 3395
+      },
+      "corpusSHA256": "71181e8b366482653ccfdb6825e1cebcb14ffc19aa357ab2b5ec2e55f2189286"
+    }
+  ],
+  "frames": 671690,
+  "killed": 39,
+  "palette": {
+    "html": "bd8165c81b504eb69d95dbc77b5a9b6e4cd423c6d589b4c172cecb62773f6e93",
+    "module": "c5add4d9307d1fd302f0c8fc09e7dfc59a5f3fee294d29ed25b4ef447c11ee2b",
+    "widths": [
+      1366,
+      390
+    ],
+    "pageErrors": 0,
+    "externalRequests": 0
+  },
+  "browser": {
+    "offline": true,
+    "status": "PASS",
+    "checks": [
+      "same cluster, measured drift",
+      "multiple widths and repinning",
+      "anchored append and separate live switch",
+      "keyboard, lookup, seek and invalidation",
+      "byte-split SGR file, styled pin across resize, literal tags and trailing incomplete control",
+      "UTF-8 import, neutralized controls, literal markup, atomic rejection",
+      "grapheme hit and atomic line edit",
+      "million-line cancellation, first view, exact indexing and both endpoints",
+      "five additional viewport sizes, keyboard and touch contexts"
+    ],
+    "devices": [
+      [
+        1280,
+        720
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        720
+      ]
+    ],
+    "chromium": "160.0.8195.19",
+    "touchViewportOnly": false,
+    "live_sample": "本机生成并写入 1,000,000 行用时 881 ms，含界面让出时间。可以直接跳到源行 500,000。",
+    "live_index": "目录已就绪。本轮构建耗时 2116.9 ms，含界面让出时间，已从本帧扫描统计中分开。",
+    "page_errors": 0,
+    "external_requests": 0
+  },
+  "otherBrowsers": {
+    "webkit": {
+      "offline": true,
+      "status": "PASS",
+      "checks": [
+        "same cluster, measured drift",
+        "multiple widths and repinning",
+        "anchored append and separate live switch",
+        "keyboard, lookup, seek and invalidation",
+        "byte-split SGR file, styled pin across resize, literal tags and trailing incomplete control",
+        "UTF-8 import, neutralized controls, literal markup, atomic rejection",
+        "grapheme hit and atomic line edit",
+        "million-line cancellation, first view, exact indexing and both endpoints",
+        "five additional viewport sizes, keyboard and touch contexts"
+      ],
+      "devices": [
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          720
+        ]
+      ],
+      "webkit": "27.2",
+      "touchViewportOnly": false,
+      "live_sample": "本机生成并写入 1,000,000 行用时 915 ms，含界面让出时间。可以直接跳到源行 500,000。",
+      "live_index": "目录已就绪。本轮构建耗时 3797.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
+      "page_errors": 0,
+      "external_requests": 0
+    }
+  }
+}

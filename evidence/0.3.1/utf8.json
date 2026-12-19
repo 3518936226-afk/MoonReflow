@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "runtime": "v24.20.0",
+  "icu": "78.3",
+  "reference": "TextDecoder(utf-8, fatal, ignoreBOM)",
+  "seed": 13877470,
+  "bytePairs": 65536,
+  "partitionsPerPair": 2,
+  "scalars": 1112064,
+  "batches": 543,
+  "random": 12000,
+  "checks": 143615,
+  "rejected": 83629,
+  "truncated": 19337
+}

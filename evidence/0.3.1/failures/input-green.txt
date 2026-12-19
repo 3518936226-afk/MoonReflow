@@ -1,0 +1,4 @@
+Warning: Package `moonbitstack/moonbase/internal` depends on experimental package `moonbitlang/core/simd`. Set `options("allow-experimental-packages": ["moonbitlang/core/simd"])` in the importing package's moon.pkg to acknowledge this dependency.
+oversize consumed=false repainted=false changed=false
+passive consumed=false repainted=false changed=false
+Total tests: 9, passed: 9, failed: 0.

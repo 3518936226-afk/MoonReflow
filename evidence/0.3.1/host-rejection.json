@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "moonetui": {
+    "passed": true,
+    "target": "js",
+    "exit": 0,
+    "executed": true,
+    "testSHA256": "79b5b3bbf5e03b7cf3ead9490eababac4da7d551488d62bd1978599a6c6034af"
+  },
+  "openseek": {
+    "passed": true,
+    "target": "wasm",
+    "exit": 0,
+    "executed": true,
+    "testSHA256": "cdb91b4b239a9a90fff1324ec7463f95be64c1b57a37bad121c795cbbf45320c"
+  }
+}
