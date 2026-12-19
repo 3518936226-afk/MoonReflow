@@ -12,6 +12,12 @@ const build=(mode,n)=>{
   const line=i=>{
     const id=String(i).padStart(7,'0')+' | ';
     if(mode==='sparse'&&i%257===0)return id+'异常记录'.repeat(22)+'\tend';
+    // Exercise text without a certificate and text near different boundaries
+    // in the same pages. Other workloads deliberately isolate each case.
+    if(mode==='boundary'){
+      const s='a'.repeat(35+i%70);
+      return id+[s+'你',s+'你'.repeat(22),s+'\t尾部',s+'✈️',s+'a'.repeat(i%35),s+'🧩a'.repeat(3)][i%6];
+    }
     if(mode==='tabs')return id+'计数\t任务\t12:53\t结果\t完成';
     if(mode==='wrapped'||mode==='churn')return id+'观察滚动位置和布局稳定性。'.repeat(4);
     return id+['src/trace.mbt  foo(bar, 200) ok','写入索引时仍可继续阅读 👩🏽‍💻','传输进度  445 / 448 records','校验日志，保留原文 📎'][i%4];
@@ -55,6 +61,6 @@ const build=(mode,n)=>{
 };
 const n=Number(size);
 const result={runtime:process.version,cpu:os.cpus()[0].model,platform:os.release(),
-  profiles:[build('flat',n),build('sparse',n),...['wrapped','churn','tabs'].map(mode=>build(mode,Math.min(30000,n)))]};
+  profiles:[build('flat',n),build('sparse',n),...['wrapped','churn','tabs','boundary'].map(mode=>build(mode,Math.min(30000,n)))]};
 result.maxRSS_KiB=process.resourceUsage().maxRSS;
 writeFileSync(dest,JSON.stringify(result,null,2)+'\n');

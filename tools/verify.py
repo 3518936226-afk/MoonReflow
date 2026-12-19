@@ -54,7 +54,7 @@ def run(a):
     def tests(target):
         log=stage('test-'+target,'moon','test','--target',target,'--frozen','-d')
         m=re.search(r'Total tests: (\d+), passed: (\d+), failed: (\d+)',log)
-        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<106:raise ValueError(log[-500:])
+        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<133:raise ValueError(log[-500:])
         report['tests'][target]=int(m[1])
     try:
         version=stage('version','moon','version','--all')
@@ -143,9 +143,11 @@ def run(a):
             py('mutations','tools/mutate.py','--out',out/'mutation.json',timeout=1200)
             report['killed']=read(out/'mutation.json')['killed']
         if a.full or a.bench:
-            for script in ('run','fit'):
+            for script in ('run','fit','interactive'):
                 py('bench-'+script,'bench/'+script+'.py','--out',out/('bench-'+script),
                    '--revision',report['module_sha256'], *([] if a.bench else ['--quick']),timeout=1800)
+            if read(out/'bench-interactive/summary.json')['hashes']['current']!=report['assets']['lib/index.mjs']['sha256']:
+                raise ValueError('Benchmarked JS bundle differs from release')
             py('bench-host','bench/host.py','--out',out/'host.json','--repeats',3 if a.bench else 1,timeout=1200)
         if a.viewer:
             py('palette','tools/colors.py',kit/'ColorLogs.html','--check',out/'palette/report.json')

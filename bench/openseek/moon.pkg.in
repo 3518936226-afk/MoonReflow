@@ -4,6 +4,7 @@ import {
   "moonbitlang/openseek_tui/tui/doc",
   "moonbitlang/openseek_tui/tui/internal/surface",
   "moonbitlang/openseek_tui/tui/reflow",
+  "moonbitlang/openseek_tui/tui/style",
 }
 
 pkgtype(kind: "executable")

@@ -13,6 +13,7 @@ def run(out,repeats=3):
     for f in (ROOT/'bench/openseek').glob('*.in'):
         (folder/f.stem).write_bytes(f.read_bytes())
     groups={}
+    color_keys=['fresh','retained','linesRebuilt']
     keys=['all','boundedTail','direct','cached','manualAppend','linesRebuilt']
     for trial in range(repeats):
         run=subprocess.run(['moon','run','tui/compare','--target','wasm','--release','--frozen'],
@@ -21,20 +22,21 @@ def run(out,repeats=3):
             print(run.stderr[:4200],run.stdout[-1000:]);raise SystemExit(run.returncode)
         samples=0
         for line in run.stdout.splitlines():
-            if not line.startswith("MR "):continue
-            parts=line.split()
-            if len(parts)!=10:raise AssertionError(line)
-            _,mode,n,w,*values=parts
-            item=groups.setdefault(mode+n,{'mode':mode,'sourceLines':int(n),'samples':[]})
+            if not line.startswith(("MR ","MRR ")):continue
+            prefix,mode,n,w,*values=line.split()
+            metrics=color_keys if prefix=='MRR' else keys
+            if len(values)!=len(metrics):raise AssertionError(line)
+            key=('colored-' if prefix=='MRR' else '')+mode+n
+            item=groups.setdefault(key,{'mode':mode,'sourceLines':int(n),'samples':[]})
             rows=item['samples']
-            sample=dict(zip(keys,map(float,values)))
-            if mode=='resize':del sample['manualAppend']
+            sample=dict(zip(metrics,map(float,values)))
+            if prefix=='MR' and mode=='resize':del sample['manualAppend']
             rows.append(dict(trial=trial,width=int(w),**sample));samples+=1
-        if samples!=100:raise AssertionError((samples,run.stdout[-500:]))
-    if len(groups)!=4:raise AssertionError('Incomplete results')
+        if samples!=225:raise AssertionError((samples,run.stdout[-500:]))
+    if len(groups)!=9:raise AssertionError('Incomplete results')
     for k,item in groups.items():
         item['summary']={}
-        for key in keys:
+        for key in (color_keys if k.startswith('colored-') else keys):
             if key not in item['samples'][0]:continue
             data=sorted(r[key] for r in item['samples'])
             if len(data)!=25*repeats or not all(math.isfinite(x) and x>=0 for x in data):
@@ -43,7 +45,8 @@ def run(out,repeats=3):
         print(k,{q:r['p50'] for q,r in item['summary'].items()})
     result={'status':'PASS','hostCommit':pin['commit'],'target':'wasm release','height':24,
         'timer':'@bench.monotonic_clock_end','unit':'microseconds except linesRebuilt',
-        'processes':repeats,'checkedFrames':repeats*4*30,'measuredFrames':repeats*4*25,'groups':groups}
+        'processes':repeats,'checkedFrames':repeats*9*30,'measuredFrames':repeats*9*25,
+        'warmupPerProcessPerScenario':5,'coloredComparison':'independent viewports, fresh and retained renderer, equal OpenSeek Line and spans','groups':groups}
     out.parent.mkdir(exist_ok=True,parents=True)
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 

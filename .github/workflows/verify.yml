@@ -38,10 +38,12 @@ jobs:
           mkdir -p work/typetools
           cp tools/typecheck/package*.json work/typetools/
           npm ci --prefix work/typetools --ignore-scripts --no-audit --no-fund
+      - name: Fetch pinned MoonetUI and xterm.js archives
+        run: python -B tools/moonetui.py --fetch
       - name: Check core, consumers, browser, external models and cost invariants
         run: >-
           python -B tools/verify.py --exact --full --typecheck
-          --native stock --viewer --out work/ci
+          --native stock --viewer --moonetui work/moonetui-cache --out work/ci
       - name: List stage outcomes
         if: always()
         shell: bash

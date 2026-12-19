@@ -7,7 +7,7 @@ ARCHIVE_SHA="4a63f2866764b9c00502bc844c8b4bfb8a69fe5849e04fe3f272e2879b96946b"
 TARGET=Path('_build/js/release/build/bridge/bridge.js')
 
 def build(base):
-    subprocess.run(['moon','build','bridge','--target','js','--release','-d'],cwd=base,check=True)
+    subprocess.run(['moon','build','bridge','--target','js','--release','--frozen','-d'],cwd=base,check=True)
     p=base/TARGET
     if not p.is_file():raise RuntimeError("No JS module")
     return p

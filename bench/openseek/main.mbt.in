@@ -103,4 +103,5 @@ fn main {
     run(n,false)
     run(n,true)
   }
+  for mode in ["append","pinned","restyle","theme","resize"] { colors(mode) }
 }

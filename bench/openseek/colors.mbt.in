@@ -1,0 +1,74 @@
+///|
+/// A fresh renderer and a retained one see the same ordered input on
+/// separate viewports. Rotate order *including* the source change.
+/// The fresh path still has a warm text/layout cache.
+fn colored_feed(v : @flow.Viewport, i : Int) -> Unit {
+  if i > 0 { v.append("\n") }
+  if !v.try_append("INFO", style=2) { abort("label") }
+  v.append(" " + i.to_string() + " Task ")
+  if !v.try_append("重排 🧩", style=1) { abort("title") }
+  v.append(" e\u{301} \t")
+  if !v.try_append("src/store.mbt", style=2) { abort("path") }
+  v.append(" step 42 complete")
+}
+
+///|
+fn rich_view(mode : String) -> @flow.Viewport {
+  let v = @flow.Viewport(width=66, height=24)
+  for i in 0..<256 { colored_feed(v,i) }
+  if mode == "pinned" && !v.pin(line=16) { abort("pin") }
+  v
+}
+
+///|
+fn rich_step(
+  v : @flow.Viewport,
+  r : @reflow.RichRenderer,
+  mode : String, i : Int, w : Int,
+) -> @surface.Surface {
+  if i >= 0 {
+    match mode {
+      "pinned" | "append" => colored_feed(v,256+i)
+      "restyle" => if !v.restyle(line=250,start=0,end=4,style=if i%2==0 { 1 } else { 2 }) {
+        abort("restyle")
+      }
+      _ => ()
+    }
+  }
+  let invert = mode=="theme" && i>=0 && i%2==0
+  r.frame(v,width=w,height=24,palette=id => if (id==2)!=invert { @style.error } else { @style.default })
+}
+
+///|
+fn colors(mode : String) -> Unit {
+  let a = rich_view(mode)
+  let b = rich_view(mode)
+  let cache = @reflow.RichRenderer()
+  let mut x = rich_step(a,@reflow.RichRenderer(),mode,-1,66)
+  let mut y = rich_step(b,cache,mode,-1,66)
+  for i in 0..<30 {
+    let w = if mode=="resize" { [33,80,56,41,64][i%5] } else { 66 }
+    let times = FixedArray::make(2,0.0)
+    for j in 0..<2 {
+      let k = (i+j)%2
+      let t = @bench.monotonic_clock_start()
+      if k==0 { x=rich_step(a,@reflow.RichRenderer(),mode,i,w) }
+      else { y=rich_step(b,cache,mode,i,w) }
+      times[k] = @bench.monotonic_clock_end(t)
+    }
+    if x.height()!=24 || y.height()!=24 { abort("colored height") }
+    for row in 0..<24 {
+      if x.line_at(row)!=y.line_at(row) { abort("colored spans") }
+    }
+    let expected = match mode {
+      "pinned" => 0
+      "append" | "restyle" => 1
+      "theme" => 24
+      _ => cache.rebuilt()
+    }
+    if cache.rebuilt()!=expected { abort("colored rebuilds \{mode} \{cache.rebuilt()}") }
+    if i>=5 {
+      println("MRR \{mode} 256 \{w} \{times[0]} \{times[1]} \{cache.rebuilt()}")
+    }
+  }
+}
