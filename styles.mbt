@@ -123,6 +123,7 @@ pub fn Viewport::restyle(
     return false
   }
   if start < end {
+    self.generation += 1L
     self.store.splice_style(line, start, end, end - start, style)
   }
   true

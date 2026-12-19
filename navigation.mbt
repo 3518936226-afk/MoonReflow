@@ -36,6 +36,7 @@ pub fn Viewport::pin(
   } else {
     offset
   }
+  self.generation += 1L
   self.focus = Some({ line, offset: saved, at, })
   self.evicted = false
   true
@@ -58,6 +59,9 @@ pub fn Viewport::was_evicted(self : Viewport) -> Bool {
 ///|
 /// Return to the live tail and resume following new output.
 pub fn Viewport::follow(self : Viewport) -> Unit {
+  if self.focus is Some(_) || self.evicted {
+    self.generation += 1L
+  }
   self.focus = None
   self.evicted = false
 }
@@ -81,8 +85,12 @@ pub fn Viewport::resize(
     d.next = -1
     d.pending = None
   }
+  let h = height.clamp(min=1, max=1_048_576)
+  if self.policy.width != p.width || self.height != h {
+    self.generation += 1L
+  }
   self.policy = p
-  self.height = height.clamp(min=1, max=1_048_576)
+  self.height = h
 }
 
 ///|

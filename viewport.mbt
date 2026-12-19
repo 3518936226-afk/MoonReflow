@@ -16,6 +16,7 @@ struct Viewport {
   mut hot_id : Int32
   mut focus : Anchor?
   mut evicted : Bool
+  mut generation : Int64
   mut scanned : Int64
   mut builds : Int64
 }
@@ -40,6 +41,7 @@ pub fn Viewport::Viewport(
     directory: None,
     focus: None,
     evicted: false,
+    generation: 0L,
     scanned: 0L,
     builds: 0L,
   }
@@ -69,6 +71,9 @@ pub fn Viewport::try_append(
 ) -> Bool {
   if !self.store.fits(text, max_line_units.min(2147483646)) {
     return false
+  }
+  if text.is_empty() {
+    return true
   }
   let old = self.first_line()
   self.store.append(text, style)
@@ -103,6 +108,9 @@ pub fn Viewport::try_append_runs(
       max_line_units=cap,
     )
   }
+  if runs.is_empty() {
+    return true
+  }
   let cursor = self.store.admission()
   for run in runs {
     if !cursor.accept(run.text, cap) {
@@ -118,7 +126,17 @@ pub fn Viewport::try_append_runs(
 }
 
 ///|
+/// Compare this token for equality only on the same viewport. A changed
+/// value means visible rows or their styles may need to be read again.
+/// Layout work and indexing alone do not advance the token. Host theme
+/// changes and work counters are outside this contract.
+pub fn Viewport::revision(self : Viewport) -> Int64 {
+  self.generation
+}
+
+///|
 fn Viewport::after_append(self : Viewport, old : Int32) -> Unit {
+  self.generation += 1L
   let first = self.first_line()
   if self.directory is Some(d) && first > old && first >= d.next {
     self.directory = None
