@@ -9,6 +9,7 @@ pub fn Viewport::edit(
   start~ : Int32,
   end~ : Int32,
   insert~ : String,
+  style~ : Int32 = 0,
 ) -> Bool {
   if start < 0 || end < start || insert.contains("\r") || insert.contains("\n") {
     return false
@@ -25,6 +26,7 @@ pub fn Viewport::edit(
     return true
   }
   let next = src[:start].to_owned() + insert + src[end:].to_owned()
+  self.store.splice_style(line, start, end, insert.length(), style)
   if line == self.last_line() {
     // A real edit of the open line interrupts any pending CR/LF pair.
     self.store.cr = false

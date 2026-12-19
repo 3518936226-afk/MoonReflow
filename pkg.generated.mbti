@@ -8,6 +8,8 @@ import {
 // Values
 pub fn diff(ArrayView[Row], ArrayView[Row], allow_shift? : Bool) -> Patch
 
+pub fn diff_styled(ArrayView[StyledRow], ArrayView[StyledRow], allow_shift? : Bool) -> StyledPatch
+
 pub fn wrap(String, width~ : Int32, tab_stop? : Int32, ambiguous_wide? : Bool) -> Array[Row]
 
 // Errors
@@ -55,12 +57,36 @@ pub struct Row {
   substituted : Bool
 }
 
+#derive(Eq, @debug.Debug)
+pub struct Span {
+  style : Int32
+  start : Int32
+  end : Int32
+  text_start : Int32
+  text_end : Int32
+  column : Int32
+  columns : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub struct StyledPatch {
+  shift : Int32
+  length : Int32
+  updates : Array[(Int32, StyledRow)]
+}
+
+#derive(Eq, @debug.Debug)
+pub struct StyledRow {
+  row : Row
+  spans : Array[Span]
+}
+
 type Viewport
 pub fn Viewport::Viewport(width~ : Int32, height~ : Int32, tab_stop? : Int32, ambiguous_wide? : Bool, keep_lines? : Int32, cache_lines? : Int32) -> Self
 pub fn Viewport::anchor(Self) -> Anchor?
 pub fn Viewport::append(Self, String) -> Unit
 pub fn Viewport::cached_rows(Self) -> Int64
-pub fn Viewport::edit(Self, line~ : Int32, start~ : Int32, end~ : Int32, insert~ : String) -> Bool
+pub fn Viewport::edit(Self, line~ : Int32, start~ : Int32, end~ : Int32, insert~ : String, style? : Int32) -> Bool
 pub fn Viewport::find(Self, String, line? : Int32, offset? : Int32, max_lines? : Int32) -> Match?
 pub fn Viewport::first_line(Self) -> Int32
 pub fn Viewport::follow(Self) -> Unit
@@ -73,13 +99,15 @@ pub fn Viewport::pin(Self, line~ : Int32, offset? : Int32, at? : Int32) -> Bool
 pub fn Viewport::pin_at(Self, row~ : Int32, column~ : Int32) -> Bool
 pub fn Viewport::projected_cells(Self) -> Int32
 pub fn Viewport::resize(Self, width~ : Int32, height~ : Int32) -> Unit
+pub fn Viewport::restyle(Self, line~ : Int32, start~ : Int32, end~ : Int32, style~ : Int32) -> Bool
 pub fn Viewport::row_number(Self, line~ : Int32, offset? : Int32) -> Int64?
 pub fn Viewport::rows(Self) -> Array[Row]
 pub fn Viewport::scroll(Self, Int32) -> Unit
 pub fn Viewport::seek_row(Self, Int64) -> Bool
 pub fn Viewport::source(Self, Int32) -> String?
+pub fn Viewport::styled_rows(Self) -> Array[StyledRow]
 pub fn Viewport::total_rows(Self) -> Int64?
-pub fn Viewport::try_append(Self, String, max_line_units? : Int32) -> Bool
+pub fn Viewport::try_append(Self, String, style? : Int32, max_line_units? : Int32) -> Bool
 pub fn Viewport::was_evicted(Self) -> Bool
 pub fn Viewport::work(Self) -> (Int64, Int64)
 

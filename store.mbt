@@ -68,6 +68,7 @@ fn Tail::range(self : Tail, start : Int32, end : Int32) -> String {
 /// Committed lines occupy a ring. Line IDs never get reused on eviction.
 priv struct Store {
   lines : Array[String]
+  colors : Map[Int32, Array[Band]]
   capacity : Int32
   tail : Tail
   mut last : Int32
@@ -76,7 +77,14 @@ priv struct Store {
 
 ///|
 fn Store::new(capacity : Int32) -> Store {
-  { lines: [], capacity, tail: Tail::new(), last: 0, cr: false, }
+  {
+    lines: [],
+    colors: Map([]),
+    capacity,
+    tail: Tail::new(),
+    last: 0,
+    cr: false,
+  }
 }
 
 ///|
@@ -127,12 +135,15 @@ fn Store::finish(self : Store, piece : String) -> Unit {
   }
   self.last += 1
   if self.last >= self.capacity {
+    if !self.colors.is_empty() {
+      self.colors.remove(self.last - self.capacity)
+    }
     self.lines[self.last % self.capacity] = ""
   }
 }
 
 ///|
-fn Store::append(self : Store, text : String) -> Unit {
+fn Store::append(self : Store, text : String, style : Int32) -> Unit {
   if text.is_empty() {
     return
   }
@@ -142,6 +153,9 @@ fn Store::append(self : Store, text : String) -> Unit {
   while pos < text.length() {
     let c = text[pos].to_int()
     if c == 10 || c == 13 {
+      if style != 0 {
+        self.color_tail(pos - start, style)
+      }
       self.finish(text[start:pos].to_owned())
       if c == 13 {
         if pos + 1 == text.length() {
@@ -155,6 +169,9 @@ fn Store::append(self : Store, text : String) -> Unit {
     pos += 1
   }
   if start < pos {
+    if style != 0 {
+      self.color_tail(pos - start, style)
+    }
     self.tail.add(text[start:pos].to_owned())
   }
 }

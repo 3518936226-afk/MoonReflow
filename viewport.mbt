@@ -64,13 +64,14 @@ pub fn Viewport::append(self : Viewport, text : String) -> Unit {
 pub fn Viewport::try_append(
   self : Viewport,
   text : String,
+  style~ : Int32 = 0,
   max_line_units~ : Int32 = 2147483646,
 ) -> Bool {
   if !self.store.fits(text, max_line_units.min(2147483646)) {
     return false
   }
   let old = self.first_line()
-  self.store.append(text)
+  self.store.append(text, style)
   let first = self.first_line()
   if self.directory is Some(d) && first > old && first >= d.next {
     self.directory = None

@@ -22,6 +22,17 @@ pub fn diff(
   current : ArrayView[Row],
   allow_shift~ : Bool = true,
 ) -> Patch {
+  let (shift, updates) = frame_changes(previous, current, allow_shift, r => r)
+  { shift, length: current.length(), updates, }
+}
+
+///|
+fn[T : Eq] frame_changes(
+  previous : ArrayView[T],
+  current : ArrayView[T],
+  allow_shift : Bool,
+  row : (T) -> Row,
+) -> (Int32, Array[(Int32, T)]) {
   let mut shift = 0
   if allow_shift && !previous.is_empty() && !current.is_empty() {
     let votes : Map[Int32, Int32] = Map([])
@@ -29,14 +40,14 @@ pub fn diff(
     let mut i = 0
     let mut j = 0
     while i < previous.length() && j < current.length() {
-      let a = previous[i]
-      let b = current[j]
+      let a = row(previous[i])
+      let b = row(current[j])
       if a.line < b.line || (a.line == b.line && a.start < b.start) {
         i += 1
       } else if a.line > b.line || a.start > b.start {
         j += 1
       } else {
-        if a == b {
+        if previous[i] == current[j] {
           let delta = i - j
           let count = votes.get_or_default(delta, 0) + 1
           votes[delta] = count
@@ -57,5 +68,5 @@ pub fn diff(
       updates.push((y, current[y]))
     }
   }
-  { shift, length: current.length(), updates, }
+  (shift, updates)
 }
