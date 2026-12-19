@@ -6,47 +6,47 @@
     "ascii": {
       "frames_sha256": "b0abeae33543a4fc5fb935536c6fdbdaa2a046447fb5681c3803d555c1aebf72",
       "base": {
-        "first_ms": 24.804,
-        "first_resize_ms": 18.73,
-        "resize_p50_ms": 16.423,
-        "resize_p95_ms": 16.951,
-        "append_p50_ms": 0.096,
-        "first_heap_bytes": 7224024,
-        "steady_heap_bytes": 7326928,
-        "peak_rss_KiB": 60304
+        "first_ms": 22.605,
+        "first_resize_ms": 17.07,
+        "resize_p50_ms": 15.555,
+        "resize_p95_ms": 16.357,
+        "append_p50_ms": 0.085,
+        "first_heap_bytes": 7226176,
+        "steady_heap_bytes": 7328008,
+        "peak_rss_KiB": 60412
       },
       "current": {
-        "first_ms": 8.414,
-        "first_resize_ms": 0.534,
-        "resize_p50_ms": 0.11,
-        "resize_p95_ms": 0.248,
-        "append_p50_ms": 0.099,
-        "first_heap_bytes": 7155160,
-        "steady_heap_bytes": 7299320,
-        "peak_rss_KiB": 55148
+        "first_ms": 7.677,
+        "first_resize_ms": 0.433,
+        "resize_p50_ms": 0.106,
+        "resize_p95_ms": 0.278,
+        "append_p50_ms": 0.097,
+        "first_heap_bytes": 7157944,
+        "steady_heap_bytes": 7300328,
+        "peak_rss_KiB": 54536
       }
     },
     "mixed": {
       "frames_sha256": "7837eb161f7df34972b9197b5b0a0560a7526f0775fef3b861ed4372f10659e4",
       "base": {
-        "first_ms": 14.951,
-        "first_resize_ms": 12.033,
-        "resize_p50_ms": 10.189,
-        "resize_p95_ms": 10.498,
-        "append_p50_ms": 0.136,
-        "first_heap_bytes": 8532672,
-        "steady_heap_bytes": 8427128,
-        "peak_rss_KiB": 64448
+        "first_ms": 14.412,
+        "first_resize_ms": 11.068,
+        "resize_p50_ms": 9.557,
+        "resize_p95_ms": 10.014,
+        "append_p50_ms": 0.118,
+        "first_heap_bytes": 8533752,
+        "steady_heap_bytes": 8427080,
+        "peak_rss_KiB": 64588
       },
       "current": {
-        "first_ms": 16.888,
-        "first_resize_ms": 19.877,
-        "resize_p50_ms": 0.31,
-        "resize_p95_ms": 0.558,
-        "append_p50_ms": 0.153,
-        "first_heap_bytes": 8764320,
-        "steady_heap_bytes": 15276424,
-        "peak_rss_KiB": 67060
+        "first_ms": 15.018,
+        "first_resize_ms": 17.644,
+        "resize_p50_ms": 0.235,
+        "resize_p95_ms": 0.464,
+        "append_p50_ms": 0.136,
+        "first_heap_bytes": 8766552,
+        "steady_heap_bytes": 15281512,
+        "peak_rss_KiB": 67096
       }
     }
   },
@@ -54,108 +54,108 @@
     "small": {
       "lines": 1000,
       "units": 53999,
-      "ingest_ms": 1.755,
-      "generation_ms": 0.295,
-      "wall_to_frame_ms": 5.268,
-      "first_frame_ms": 3.237,
-      "index_ms": 2.535,
+      "ingest_ms": 1.8,
+      "generation_ms": 0.314,
+      "wall_to_frame_ms": 5.218,
+      "first_frame_ms": 3.158,
+      "index_ms": 2.299,
       "physicalRows": 1000,
-      "ingest_Munits_s": 30.769,
+      "ingest_Munits_s": 29.999,
       "cold_stats": {
         "units": 1484,
         "builds": 28
       },
       "pin_and_frame": {
-        "p50_ms": 0.083,
-        "p95_ms": 0.215
+        "p50_ms": 0.073,
+        "p95_ms": 0.214
       },
       "resize_and_frame": {
-        "p50_ms": 0.078,
-        "p95_ms": 0.146
+        "p50_ms": 0.069,
+        "p95_ms": 0.155
       },
       "same_frame": {
-        "p50_ms": 0.045,
-        "p95_ms": 0.153
+        "p50_ms": 0.038,
+        "p95_ms": 0.087
       },
       "seek_and_frame": {
-        "p50_ms": 0.099,
-        "p95_ms": 0.15
+        "p50_ms": 0.087,
+        "p95_ms": 0.169
       },
-      "indexed_peak_KiB": 59600,
-      "retained_heap_bytes": 6370992,
-      "indexed_heap_bytes": 6924912
+      "indexed_peak_KiB": 59444,
+      "retained_heap_bytes": 6373224,
+      "indexed_heap_bytes": 6930808
     },
     "medium": {
       "lines": 100000,
       "units": 5399999,
-      "ingest_ms": 25.288,
-      "generation_ms": 19.895,
-      "wall_to_frame_ms": 47.141,
-      "first_frame_ms": 3.376,
-      "index_ms": 124.741,
+      "ingest_ms": 24.59,
+      "generation_ms": 15.98,
+      "wall_to_frame_ms": 44.448,
+      "first_frame_ms": 3.093,
+      "index_ms": 115.542,
       "physicalRows": 100000,
-      "ingest_Munits_s": 213.54,
+      "ingest_Munits_s": 219.601,
       "cold_stats": {
         "units": 1484,
         "builds": 28
       },
       "pin_and_frame": {
-        "p50_ms": 0.092,
-        "p95_ms": 0.162
+        "p50_ms": 0.084,
+        "p95_ms": 0.166
       },
       "resize_and_frame": {
-        "p50_ms": 0.089,
-        "p95_ms": 0.148
+        "p50_ms": 0.079,
+        "p95_ms": 0.144
       },
       "same_frame": {
-        "p50_ms": 0.054,
+        "p50_ms": 0.049,
         "p95_ms": 0.094
       },
       "seek_and_frame": {
-        "p50_ms": 0.11,
-        "p95_ms": 0.17
+        "p50_ms": 0.104,
+        "p95_ms": 0.186
       },
-      "indexed_peak_KiB": 101612,
-      "retained_heap_bytes": 21288488,
-      "indexed_heap_bytes": 22843376
+      "indexed_peak_KiB": 102008,
+      "retained_heap_bytes": 21291560,
+      "indexed_heap_bytes": 22850968
     },
     "million": {
       "lines": 1000000,
       "units": 53999999,
-      "ingest_ms": 184.5,
-      "generation_ms": 172.705,
-      "wall_to_frame_ms": 356.078,
-      "first_frame_ms": 3.191,
-      "index_ms": 1194.66,
+      "ingest_ms": 171.231,
+      "generation_ms": 168.245,
+      "wall_to_frame_ms": 343.416,
+      "first_frame_ms": 3.154,
+      "index_ms": 1138.985,
       "physicalRows": 1000000,
-      "ingest_Munits_s": 292.683,
+      "ingest_Munits_s": 315.363,
       "cold_stats": {
         "units": 1484,
         "builds": 28
       },
       "pin_and_frame": {
-        "p50_ms": 0.08,
-        "p95_ms": 0.147
+        "p50_ms": 0.07,
+        "p95_ms": 0.135
       },
       "resize_and_frame": {
-        "p50_ms": 0.079,
-        "p95_ms": 0.126
+        "p50_ms": 0.069,
+        "p95_ms": 0.11
       },
       "same_frame": {
-        "p50_ms": 0.042,
-        "p95_ms": 0.072
+        "p50_ms": 0.036,
+        "p95_ms": 0.071
       },
       "seek_and_frame": {
-        "p50_ms": 0.112,
-        "p95_ms": 0.143
+        "p50_ms": 0.103,
+        "p95_ms": 0.168
       },
-      "indexed_peak_KiB": 347152,
-      "retained_heap_bytes": 154666640,
-      "indexed_heap_bytes": 164159152
+      "indexed_peak_KiB": 347412,
+      "retained_heap_bytes": 154667496,
+      "indexed_heap_bytes": 164164768
     },
     "retention": {
-      "atPeak": 24918448,
-      "after": 6153080
+      "atPeak": 24917632,
+      "after": 6154392
     }
   },
   "status": "PASS",

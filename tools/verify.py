@@ -1,7 +1,7 @@
 """One entry point. No downloads, network operations or account access."""
 import argparse,hashlib,json,os,platform,re,shutil,subprocess,sys,tempfile,time
 from pathlib import Path
-from bootstrap import prepare,LOCK,ROOT,WORK
+from bootstrap import architecture,prepare,LOCK,ROOT,WORK
 from contracts import module_hash
 from consumer import package_path
 from release_labels import version as release_version
@@ -30,7 +30,7 @@ def run(a):
         out.mkdir(parents=True)
     print('Logs:',out,flush=True)
     report={'status':'RUNNING','module_sha256':module_hash(),'profile':'full' if a.full else 'smoke',
-       'environment':{'os':platform.system(),'arch':platform.machine(),'python':platform.python_version()},
+       'environment':{'os':platform.system(),'arch':architecture(),'python':platform.python_version()},
        'native':mode,'stages':[],'tests':{},'viewer':a.viewer,'typecheck':a.typecheck,
        'benchmarks':'full' if a.bench else ('quick' if a.full else 'transport')}
     def save():

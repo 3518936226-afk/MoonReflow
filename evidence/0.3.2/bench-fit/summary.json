@@ -9,25 +9,25 @@
       "sha256": "d26865373024be06fc437ef10a23073d826d7b39feca54d27ceb9483b4e26114",
       "base": {
         "lines": 1000000,
-        "cold_ms": 708.3583,
-        "resize_ms": 644.5776,
-        "resize_p95_ms": 668.6005,
+        "cold_ms": 676.8348,
+        "resize_ms": 630.6766,
+        "resize_p95_ms": 642.6872,
         "builds_with_frame": 1000000,
         "units_with_frame": 31250000
       },
       "previous": {
         "lines": 1000000,
-        "cold_ms": 735.5316,
-        "resize_ms": 0.1142,
-        "resize_p95_ms": 1.4013,
+        "cold_ms": 712.1302,
+        "resize_ms": 0.1064,
+        "resize_p95_ms": 1.3386,
         "builds_with_frame": 24,
         "units_with_frame": 750
       },
       "current": {
         "lines": 1000000,
-        "cold_ms": 746.4053,
-        "resize_ms": 0.1539,
-        "resize_p95_ms": 1.6727,
+        "cold_ms": 698.9052,
+        "resize_ms": 0.1018,
+        "resize_p95_ms": 1.3165,
         "builds_with_frame": 24,
         "units_with_frame": 750
       }
@@ -36,25 +36,25 @@
       "sha256": "69184e58c37809fb3224d03f61dfa42f28a9104120a82227cd31d72ca1db2733",
       "base": {
         "lines": 1000000,
-        "cold_ms": 685.3522,
-        "resize_ms": 668.974,
-        "resize_p95_ms": 764.2507,
+        "cold_ms": 689.6242,
+        "resize_ms": 679.5028,
+        "resize_p95_ms": 715.9426,
         "builds_with_frame": 1000000,
         "units_with_frame": 31525359
       },
       "previous": {
         "lines": 1000000,
-        "cold_ms": 785.652,
-        "resize_ms": 14.9698,
-        "resize_p95_ms": 18.5989,
+        "cold_ms": 722.8485,
+        "resize_ms": 13.8245,
+        "resize_p95_ms": 15.6216,
         "builds_with_frame": 3913,
         "units_with_frame": 397642
       },
       "current": {
         "lines": 1000000,
-        "cold_ms": 753.0309,
-        "resize_ms": 16.4296,
-        "resize_p95_ms": 21.953,
+        "cold_ms": 712.5744,
+        "resize_ms": 13.8223,
+        "resize_p95_ms": 15.203,
         "builds_with_frame": 3913,
         "units_with_frame": 397642
       }
@@ -63,25 +63,25 @@
       "sha256": "ba1fc2ed59afcbc8c83c03fbeff162cb71a5f7b60314166d16cebb5d47510b4c",
       "base": {
         "lines": 30000,
-        "cold_ms": 37.6538,
-        "resize_ms": 39.5202,
-        "resize_p95_ms": 42.7461,
+        "cold_ms": 37.2555,
+        "resize_ms": 38.6794,
+        "resize_p95_ms": 39.982,
         "builds_with_frame": 30000,
         "units_with_frame": 1860000
       },
       "previous": {
         "lines": 30000,
-        "cold_ms": 44.7506,
-        "resize_ms": 0.0115,
-        "resize_p95_ms": 0.0592,
+        "cold_ms": 41.8406,
+        "resize_ms": 0.0109,
+        "resize_p95_ms": 0.0522,
         "builds_with_frame": 12,
         "units_with_frame": 744
       },
       "current": {
         "lines": 30000,
-        "cold_ms": 43.5954,
-        "resize_ms": 0.0095,
-        "resize_p95_ms": 0.0351,
+        "cold_ms": 41.5095,
+        "resize_ms": 0.0108,
+        "resize_p95_ms": 0.049,
         "builds_with_frame": 12,
         "units_with_frame": 744
       }
@@ -90,25 +90,25 @@
       "sha256": "f3e1b87bd95ddb823c7edf520299c0cd070853df75ca47026fc6b95c0c9bca4a",
       "base": {
         "lines": 30000,
-        "cold_ms": 39.0881,
-        "resize_ms": 40.5229,
-        "resize_p95_ms": 43.3636,
+        "cold_ms": 39.3171,
+        "resize_ms": 39.4287,
+        "resize_p95_ms": 41.1566,
         "builds_with_frame": 30000,
         "units_with_frame": 1860000
       },
       "previous": {
         "lines": 30000,
-        "cold_ms": 42.5783,
-        "resize_ms": 64.008,
-        "resize_p95_ms": 77.8491,
+        "cold_ms": 39.203,
+        "resize_ms": 58.4643,
+        "resize_p95_ms": 63.5237,
         "builds_with_frame": 30000,
         "units_with_frame": 1860000
       },
       "current": {
         "lines": 30000,
-        "cold_ms": 41.2368,
-        "resize_ms": 1.8266,
-        "resize_p95_ms": 5.5093,
+        "cold_ms": 39.3879,
+        "resize_ms": 1.8859,
+        "resize_p95_ms": 5.8343,
         "builds_with_frame": 8,
         "units_with_frame": 496
       }
@@ -117,25 +117,25 @@
       "sha256": "4250af26aba0386d048991e65196fd32f4507542cf548e5261e3959b3c72f96f",
       "base": {
         "lines": 30000,
-        "cold_ms": 17.0865,
-        "resize_ms": 17.4909,
-        "resize_p95_ms": 20.1114,
+        "cold_ms": 17.4496,
+        "resize_ms": 17.5673,
+        "resize_p95_ms": 18.9925,
         "builds_with_frame": 30000,
         "units_with_frame": 810000
       },
       "previous": {
         "lines": 30000,
-        "cold_ms": 18.9254,
-        "resize_ms": 19.8279,
-        "resize_p95_ms": 23.1476,
+        "cold_ms": 17.1969,
+        "resize_ms": 17.0476,
+        "resize_p95_ms": 19.5043,
         "builds_with_frame": 30000,
         "units_with_frame": 810000
       },
       "current": {
         "lines": 30000,
-        "cold_ms": 18.2296,
-        "resize_ms": 18.4838,
-        "resize_p95_ms": 20.8232,
+        "cold_ms": 16.967,
+        "resize_ms": 17.5241,
+        "resize_p95_ms": 19.0419,
         "builds_with_frame": 30000,
         "units_with_frame": 810000
       }
@@ -144,25 +144,25 @@
       "sha256": "9b62e13a9c2bf06fe1e78331183de5c5f0cee828f5dc34986b252925eeffaffb",
       "base": {
         "lines": 30000,
-        "cold_ms": 51.0716,
-        "resize_ms": 50.1035,
-        "resize_p95_ms": 55.2699,
+        "cold_ms": 52.7024,
+        "resize_ms": 50.0198,
+        "resize_p95_ms": 52.8625,
         "builds_with_frame": 30000,
         "units_with_frame": 2654380
       },
       "previous": {
         "lines": 30000,
-        "cold_ms": 58.6329,
-        "resize_ms": 23.3908,
-        "resize_p95_ms": 29.3854,
+        "cold_ms": 55.5644,
+        "resize_ms": 21.576,
+        "resize_p95_ms": 26.9242,
         "builds_with_frame": 12008,
         "units_with_frame": 1072991
       },
       "current": {
         "lines": 30000,
-        "cold_ms": 57.0694,
-        "resize_ms": 9.4102,
-        "resize_p95_ms": 11.9595,
+        "cold_ms": 52.4119,
+        "resize_ms": 8.9582,
+        "resize_p95_ms": 10.9004,
         "builds_with_frame": 5153,
         "units_with_frame": 425947
       }

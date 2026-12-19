@@ -1,0 +1,7 @@
+Windows headless Playwright, Firefox build 1586. Browser failed before opening the HTML.
+MOZ_HEADLESS=1, MOZ_CRASHREPORTER_DISABLE=1, MOZ_CRASHREPORTER_NO_REPORT=1, MOZ_DISABLE_NONLOCAL_CONNECTIONS=1, MOZ_AUTOMATION=1
+HTML SHA-256 62dd4e63e821c4abcb8ee73259bf357c939b020654f73aa71b920dd40ea8b56b
+Selected lines only. Local paths and process id omitted. The second line is not a proven cause.
+
+playwright._impl._errors.TargetClosedError: Browser.new_context: Target page, context or browser has been closed
+JavaScript error: moz-src:///browser/components/installerprefs/InstallerPrefs.sys.mjs, line 133: NS_ERROR_FAILURE: Component returned failure code: 0x80004005 (NS_ERROR_FAILURE) [nsIWindowsRegKey.create]

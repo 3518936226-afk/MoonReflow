@@ -138,6 +138,12 @@ CLI 原先将版本断言写死为 0.1.0，发布检查现在直接比对 moon.m
 
 继承 `Transcript`，让 `source()` 只返回首字符。设 `maxLineUnits=3`，追加 `abc` 后在偏移 0 插入 X。0.3.1 [返回 true 并写入 Xabc](../evidence/0.3.2/failures/edit-limit-red.txt)。新版本只在行长增长时查询引擎内的实际长度。[拒绝且保留 abc](../evidence/0.3.2/failures/edit-trim-limit.txt)。回归覆盖恰好达到上限、代理对、缩短、已淘汰或缺失行和未结束字节流。开放尾行可能拼接，见 [基准](BENCHMARK.md)。
 
+## R30 · Windows 没有返回处理器名称时误拒工具链
+
+在本机的精简进程环境中，`platform.machine()` 返回空字符串，Python 平台为 `win-amd64`，Node 报告 `x64`。旧版 `python -B tools/bootstrap.py --check-only` 在校验缓存前就要求手动安装，验证报告也缺架构。现在安装与报告共用一次判断。Windows 在处理器名称为空时读取 Python 平台，不把未知平台默认当成 x64。
+
+[前后命令及八个模拟输入](../evidence/0.3.2/failures/bootstrap.json) 记录原错误、两个缓存文件校验结果与实际识别值。模拟输入不算平台实测。实机另在新目录解压同一份锁定 SDK 和 core，构建后重新运行验证流程。此处没有测试远程下载。
+
 ## 仍能复现的显示限制
 
 对 MoonetUI 选择宽中点策略，将 `id-0·` 到 `id-307·` 连成一段，宽度恰为 2,354 列时仅中点变成两个问号。增加 `id-308·` 并调至 2,362 列，该段耗尽探测预算，编号也被占位字符覆盖。这个相邻例子描述指定语料、宽度和版本，不能推导出一般阈值。原文保留。默认策略下，软连字符 U+00AD 被替换为零格，问号数量不变。诊断应同时看 `fallback_spans()` 和实际显示。

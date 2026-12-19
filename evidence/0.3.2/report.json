@@ -4,7 +4,7 @@
   "profile": "full",
   "environment": {
     "os": "Windows",
-    "arch": "",
+    "arch": "amd64",
     "python": "3.14.4",
     "moon": "0.1.20261207",
     "moonc": "1.0.0-rc2+ca74ebe6d",
@@ -17,313 +17,313 @@
       "id": "version",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.179
+      "seconds": 0.144
     },
     {
       "id": "node",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.08
+      "seconds": 0.069
     },
     {
       "id": "format",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.232
+      "seconds": 2.528
     },
     {
       "id": "unicode",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.384
+      "seconds": 0.427
     },
     {
       "id": "contracts",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.442
+      "seconds": 1.538
     },
     {
       "id": "test-js",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.851
+      "seconds": 2.1
     },
     {
       "id": "test-wasm-gc",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.215
+      "seconds": 1.489
     },
     {
       "id": "test-wasm",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.493
+      "seconds": 1.691
     },
     {
       "id": "gcc",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.04
+      "seconds": 0.044
     },
     {
       "id": "native-windows",
       "status": "PASS",
       "exit": 0,
-      "seconds": 39.31
+      "seconds": 37.605
     },
     {
       "id": "bridge",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.426
+      "seconds": 0.693
     },
     {
       "id": "emoji",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.138
+      "seconds": 0.14
     },
     {
       "id": "utf8",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.67
+      "seconds": 1.462
     },
     {
       "id": "foreign",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.126
+      "seconds": 0.107
     },
     {
       "id": "certificates",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.108
+      "seconds": 0.871
     },
     {
       "id": "slices",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.531
+      "seconds": 0.363
     },
     {
       "id": "paint",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.039
+      "seconds": 0.787
     },
     {
       "id": "transport",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.304
+      "seconds": 0.267
     },
     {
       "id": "standalone",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.12
+      "seconds": 0.104
     },
     {
       "id": "js-api",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.211
+      "seconds": 0.177
     },
     {
       "id": "cli",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.771
+      "seconds": 2.372
     },
     {
       "id": "ring",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.972
+      "seconds": 0.748
     },
     {
       "id": "tsc-version",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.204
+      "seconds": 0.509
     },
     {
       "id": "typecheck",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.831
+      "seconds": 1.086
     },
     {
       "id": "packaged-consumer",
       "status": "PASS",
       "exit": 0,
-      "seconds": 7.615
+      "seconds": 6.762
     },
     {
       "id": "doc-examples",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.447
+      "seconds": 1.123
     },
     {
       "id": "moonetui",
       "status": "PASS",
       "exit": 0,
-      "seconds": 27.258
+      "seconds": 22.309
     },
     {
       "id": "terminal-replay",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.227
+      "seconds": 0.18
     },
     {
       "id": "terminal-chromium",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.349
+      "seconds": 3.193
     },
     {
       "id": "terminal-webkit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 4.869
+      "seconds": 4.703
     },
     {
       "id": "openseek",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.872
+      "seconds": 1.573
     },
     {
       "id": "host-rejection",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.211
+      "seconds": 1.808
     },
     {
       "id": "styled-oracle",
       "status": "PASS",
       "exit": 0,
-      "seconds": 15.112
+      "seconds": 12.352
     },
     {
       "id": "replay-source-before",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.374
+      "seconds": 0.305
     },
     {
       "id": "replay-interrupted-cr",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.361
+      "seconds": 0.304
     },
     {
       "id": "replay-partial",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.362
+      "seconds": 0.299
     },
     {
       "id": "oracle-history",
       "status": "PASS",
       "exit": 0,
-      "seconds": 12.92
+      "seconds": 11.691
     },
     {
       "id": "oracle-scroll",
       "status": "PASS",
       "exit": 0,
-      "seconds": 9.016
+      "seconds": 7.886
     },
     {
       "id": "oracle-projection",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.466
+      "seconds": 2.88
     },
     {
       "id": "oracle-directory",
       "status": "PASS",
       "exit": 0,
-      "seconds": 33.43
+      "seconds": 28.894
     },
     {
       "id": "oracle-partial",
       "status": "PASS",
       "exit": 0,
-      "seconds": 14.789
+      "seconds": 12.641
     },
     {
       "id": "oracle-alternate",
       "status": "PASS",
       "exit": 0,
-      "seconds": 10.196
+      "seconds": 8.975
     },
     {
       "id": "mutations",
       "status": "PASS",
       "exit": 0,
-      "seconds": 77.463
+      "seconds": 69.148
     },
     {
       "id": "bench-run",
       "status": "PASS",
       "exit": 0,
-      "seconds": 14.161
+      "seconds": 13.116
     },
     {
       "id": "bench-fit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 48.436
+      "seconds": 46.696
     },
     {
       "id": "bench-interactive",
       "status": "PASS",
       "exit": 0,
-      "seconds": 14.141
+      "seconds": 14.185
     },
     {
       "id": "bench-host",
       "status": "PASS",
       "exit": 0,
-      "seconds": 19.94
+      "seconds": 20.301
     },
     {
       "id": "bench-paint-host",
       "status": "PASS",
       "exit": 0,
-      "seconds": 7.315
+      "seconds": 9.139
     },
     {
       "id": "palette",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.668
+      "seconds": 3.395
     },
     {
       "id": "viewer",
       "status": "PASS",
       "exit": 0,
-      "seconds": 8.423
+      "seconds": 8.899
     },
     {
       "id": "browser-webkit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 9.43
+      "seconds": 10.212
     },
     {
       "id": "release-labels",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.311
+      "seconds": 0.354
     }
   ],
   "tests": {
@@ -897,8 +897,8 @@
     ],
     "chromium": "160.0.8195.19",
     "touchViewportOnly": false,
-    "live_sample": "本机生成并写入 1,000,000 行用时 550 ms，含界面让出时间。可以直接跳到源行 500,000。",
-    "live_index": "目录已就绪。本轮构建耗时 1551.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
+    "live_sample": "本机生成并写入 1,000,000 行用时 549 ms，含界面让出时间。可以直接跳到源行 500,000。",
+    "live_index": "目录已就绪。本轮构建耗时 1552.3 ms，含界面让出时间，已从本帧扫描统计中分开。",
     "page_errors": 0,
     "external_requests": 0
   },
@@ -941,8 +941,8 @@
       ],
       "webkit": "27.2",
       "touchViewportOnly": false,
-      "live_sample": "本机生成并写入 1,000,000 行用时 457 ms，含界面让出时间。可以直接跳到源行 500,000。",
-      "live_index": "目录已就绪。本轮构建耗时 1627.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
+      "live_sample": "本机生成并写入 1,000,000 行用时 454 ms，含界面让出时间。可以直接跳到源行 500,000。",
+      "live_index": "目录已就绪。本轮构建耗时 1685.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
       "page_errors": 0,
       "external_requests": 0
     }

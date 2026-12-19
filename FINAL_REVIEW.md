@@ -38,6 +38,8 @@
 
 0.3.2 修复了三个实际问题。滚动边界连续按键曾重复重绘。OpenSeek 三条路径把超出上限的光标列交给宿主。JS 预览方法被覆盖后，单行上限 3 仍可把 `abc` 改成 `Xabc`。见 [前后对照](docs/BUG_JOURNAL.md)。另外，刻意让固定失败时丢失淘汰标记，一度能绕过全部 141 项测试。补断言后 [同一变异被检出](evidence/0.3.2/failures/eviction-mutation.txt)，运行实现不需要修复。
 
+整版评审发现 Windows 架构栏为空。在同一环境执行安装检查，已有兼容的 SDK 仍被拒绝。现在 [安装与报告共用架构判断](tools/bootstrap.py)，复验从新目录建立工具链。详见 [R30 的实际错误和复测](evidence/0.3.2/failures/bootstrap.json)。
+
 ### 7. 哪些成果能复现？
 
 - 完整源码运行 `python -B tools/audit.py` 可重算留存结果。[52 步记录](evidence/0.3.2/report.json) 和 [Linux 运行](evidence/0.3.2/linux-native.txt) 对应相同的 84 文件库 ZIP。按 [复现说明](docs/VERIFICATION.md) 可重新执行测试。

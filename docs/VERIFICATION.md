@@ -27,13 +27,15 @@ python -B tools/starter.py --out work/first-starter.zip --check
 
 ## Windows x64 完整复现
 
+已有 SDK 与 core 下载缓存时，可以先运行 `python -B tools/bootstrap.py --check-only` 校验，再用 `python -B tools/bootstrap.py --dest work/sdk-local` 在一个新目录安装。验证时指定同一个 `--sdk work/sdk-local`。若 Windows 没有返回处理器名称，报告中的 `arch` 取自运行 Python 的平台标识，代表所测运行环境。见 [安装故障复验](BUG_JOURNAL.md)。
+
 原机使用 PowerShell 7、Python 3.14.4、Node 24.20.0（含 npm）和 MinGW GCC 15.2.0。首次使用 `-Prepare` 联网将 [锁定的 SDK 和 core](../toolchain.lock.json)、参考库、浏览器、TypeScript、[可选宿主依赖及 xterm.js](../integration/moonetui/lock.json) 安装在项目 work 目录。后续去掉 `-Prepare`。多次完整运行会生成不同目录，注意预留磁盘。
 
 ```powershell
 ./scripts/review.ps1 -Prepare -Full -Viewer -WebKit -MoonetUI -Typecheck -Exact -Bench -Native mingw
 ```
 
-也可以在准备好这些工具后使用直接命令。`--moonetui` 接受前一步下载并校验的缓存路径。本轮在独立缓存目录完成。`--viewer` 负责主界面和调色示例，和 `--moonetui` 同用才运行真实终端页面的浏览器测试。`--extra-browser` 可重复。Windows 的 Firefox 启动未成功，不计入通过项。
+也可以在准备好这些工具后使用直接命令。`--moonetui` 接受前一步下载并校验的缓存路径。本轮在独立缓存目录完成。`--viewer` 负责主界面和调色示例，和 `--moonetui` 同用才运行真实终端页面的浏览器测试。`--extra-browser` 可重复。Windows 的 [Firefox 复测](../evidence/0.3.2/failures/firefox.txt) 在创建浏览上下文时退出。页面尚未加载，不计入通过项。
 
 ```sh
 python -B tools/verify.py --sdk work/sdk --exact --full --native mingw --typecheck --viewer --extra-browser webkit --bench --moonetui work/moonetui-cache --out work/release

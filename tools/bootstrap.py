@@ -1,9 +1,16 @@
 """Install a verified RC2 compiler and core under this checkout. Python 3.12+."""
-import argparse, hashlib, json, os, platform, shutil, subprocess, sys, tarfile, urllib.request, zipfile
+import argparse, hashlib, json, os, platform, shutil, subprocess, sys, sysconfig, tarfile, urllib.request, zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 LOCK=json.loads((ROOT/'toolchain.lock.json').read_bytes())
 WORK=ROOT/'work'
+
+def architecture():
+    machine = platform.machine()
+    if not machine and sys.platform == 'win32':
+        # A stripped Windows environment can omit both processor variables.
+        return sysconfig.get_platform().removeprefix('win-')
+    return machine
 
 def prepare(home):
     tmp=WORK/'tmp';cache=WORK/'cache'
@@ -43,7 +50,7 @@ def unpack(file,dest):
 
 def main(folder,fetch,check_only):
     host={'Windows':'windows','Linux':'linux'}.get(platform.system())
-    if host is None or platform.machine().lower() not in ['x86_64','amd64']:
+    if host is None or architecture().lower() not in ['x86_64','amd64']:
         raise SystemExit('Install the matching MoonBit SDK manually on this platform.')
     suffix='.zip' if host=='windows' else '.tar.gz'
     home=folder.resolve()

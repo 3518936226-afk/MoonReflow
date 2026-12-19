@@ -1,4 +1,4 @@
-Finished. moon: ran 1 task, now up to date
+Finished. moon: ran 9 tasks, now up to date
 stream.blackbox_test.c 5 passed
 moonreflow.whitebox_test.c 11 passed
 moonreflow.blackbox_test.c 80 passed

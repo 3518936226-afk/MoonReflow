@@ -1,0 +1,75 @@
+{
+  "before": {
+    "platform": "Windows",
+    "reportedMachine": "",
+    "pythonPlatform": "win-amd64",
+    "node": "x64",
+    "cmd": "python -B tools/bootstrap.py --check-only",
+    "code": 1,
+    "output": "Install the matching MoonBit SDK manually on this platform.\n"
+  },
+  "after": {
+    "machine": "amd64",
+    "cmd": "python -B tools/bootstrap.py --check-only",
+    "code": 0,
+    "output": "Verified windows-sdk.zip 013bff21cc02fe9e88136a7fdc0411bdbe5955e40f6a0cb093643fd3d3d849ae\nVerified windows-core.zip bec6d79ccd6a3c70992c0de346d52f9eb85f068e7ffacc0de62db36bd28fcecf\n"
+  },
+  "simulated": {
+    "columns": [
+      "platform",
+      "machine",
+      "pythonPlatform",
+      "actual"
+    ],
+    "cases": [
+      [
+        "win32",
+        "",
+        "win-amd64",
+        "amd64"
+      ],
+      [
+        "win32",
+        "ARM64",
+        "win-amd64",
+        "ARM64"
+      ],
+      [
+        "win32",
+        "",
+        "win-arm64",
+        "arm64"
+      ],
+      [
+        "win32",
+        "",
+        "win32",
+        "win32"
+      ],
+      [
+        "win32",
+        "AMD64",
+        "win32",
+        "AMD64"
+      ],
+      [
+        "linux",
+        "x86_64",
+        "linux-x86_64",
+        "x86_64"
+      ],
+      [
+        "linux",
+        "aarch64",
+        "linux-x86_64",
+        "aarch64"
+      ],
+      [
+        "linux",
+        "",
+        "linux-x86_64",
+        ""
+      ]
+    ]
+  }
+}

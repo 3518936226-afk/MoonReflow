@@ -2,7 +2,7 @@
   "status": "PASS",
   "module": "91ec4e9cd5c39b57bafa604c40a09c4e8ad2801ac709fc1b66c520d425e8e8a2",
   "cli": "c65f898f66c0e3834b544111b80043330d9d1cb25f59a9c1a958654355814d6f",
-  "logSHA256": "f8b2e59c44d09f4299edd533347b62296253d91682f19bd1e7e9c91dd0ee685d",
+  "logSHA256": "593bb25782140d7364c264ee91e967d2e259fb5164fcbe8a99b3a52a690f6ec1",
   "bytes": 3442,
   "sourceLine": 56,
   "summary": "Total tests: 19, passed: 19, failed: 0.",

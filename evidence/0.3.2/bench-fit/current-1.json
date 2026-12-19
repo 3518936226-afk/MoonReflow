@@ -11,7 +11,7 @@
           "width": 80,
           "total": 1000000,
           "calls": 489,
-          "directory_ms": 756.8623,
+          "directory_ms": 698.9052,
           "builds_with_frame": 1000000,
           "units_with_frame": 31250000
         },
@@ -19,7 +19,7 @@
           "width": 64,
           "total": 1000000,
           "calls": 489,
-          "directory_ms": 1.6727,
+          "directory_ms": 1.1913,
           "builds_with_frame": 24,
           "units_with_frame": 750
         },
@@ -27,7 +27,7 @@
           "width": 88,
           "total": 1000000,
           "calls": 489,
-          "directory_ms": 0.1539,
+          "directory_ms": 0.0951,
           "builds_with_frame": 24,
           "units_with_frame": 750
         },
@@ -35,7 +35,7 @@
           "width": 72,
           "total": 1000000,
           "calls": 489,
-          "directory_ms": 0.147,
+          "directory_ms": 0.107,
           "builds_with_frame": 24,
           "units_with_frame": 750
         },
@@ -43,7 +43,7 @@
           "width": 60,
           "total": 1000000,
           "calls": 489,
-          "directory_ms": 0.121,
+          "directory_ms": 0.0963,
           "builds_with_frame": 24,
           "units_with_frame": 750
         },
@@ -51,7 +51,7 @@
           "width": 79,
           "total": 1000000,
           "calls": 489,
-          "directory_ms": 0.0947,
+          "directory_ms": 0.0888,
           "builds_with_frame": 24,
           "units_with_frame": 750
         }
@@ -66,7 +66,7 @@
           "width": 80,
           "total": 1007784,
           "calls": 489,
-          "directory_ms": 777.7997,
+          "directory_ms": 712.9107,
           "builds_with_frame": 1000000,
           "units_with_frame": 31525359
         },
@@ -74,7 +74,7 @@
           "width": 64,
           "total": 1007784,
           "calls": 489,
-          "directory_ms": 21.953,
+          "directory_ms": 14.8243,
           "builds_with_frame": 3913,
           "units_with_frame": 397642
         },
@@ -82,7 +82,7 @@
           "width": 88,
           "total": 1007784,
           "calls": 489,
-          "directory_ms": 17.0083,
+          "directory_ms": 13.3225,
           "builds_with_frame": 3913,
           "units_with_frame": 397642
         },
@@ -90,7 +90,7 @@
           "width": 72,
           "total": 1007784,
           "calls": 489,
-          "directory_ms": 16.3473,
+          "directory_ms": 12.8171,
           "builds_with_frame": 3913,
           "units_with_frame": 397642
         },
@@ -98,7 +98,7 @@
           "width": 60,
           "total": 1011676,
           "calls": 489,
-          "directory_ms": 16.6947,
+          "directory_ms": 13.6125,
           "builds_with_frame": 3912,
           "units_with_frame": 397609
         },
@@ -106,7 +106,7 @@
           "width": 79,
           "total": 1007784,
           "calls": 489,
-          "directory_ms": 17.3295,
+          "directory_ms": 14.7831,
           "builds_with_frame": 3913,
           "units_with_frame": 397642
         }
@@ -121,7 +121,7 @@
           "width": 80,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 46.0139,
+          "directory_ms": 41.9613,
           "builds_with_frame": 30000,
           "units_with_frame": 1860000
         },
@@ -129,7 +129,7 @@
           "width": 64,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 0.0229,
+          "directory_ms": 0.0203,
           "builds_with_frame": 12,
           "units_with_frame": 744
         },
@@ -137,7 +137,7 @@
           "width": 88,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 0.0095,
+          "directory_ms": 0.0107,
           "builds_with_frame": 12,
           "units_with_frame": 744
         },
@@ -145,7 +145,7 @@
           "width": 72,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 0.0093,
+          "directory_ms": 0.0085,
           "builds_with_frame": 12,
           "units_with_frame": 744
         },
@@ -153,7 +153,7 @@
           "width": 60,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 0.0088,
+          "directory_ms": 0.0083,
           "builds_with_frame": 12,
           "units_with_frame": 744
         },
@@ -161,7 +161,7 @@
           "width": 79,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 0.0087,
+          "directory_ms": 0.0081,
           "builds_with_frame": 12,
           "units_with_frame": 744
         }
@@ -176,7 +176,7 @@
           "width": 80,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 41.7021,
+          "directory_ms": 39.3879,
           "builds_with_frame": 30000,
           "units_with_frame": 1860000
         },
@@ -184,7 +184,7 @@
           "width": 32,
           "total": 120000,
           "calls": 15,
-          "directory_ms": 5.3543,
+          "directory_ms": 5.8343,
           "builds_with_frame": 6,
           "units_with_frame": 372
         },
@@ -192,7 +192,7 @@
           "width": 72,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 2.0817,
+          "directory_ms": 2.3317,
           "builds_with_frame": 12,
           "units_with_frame": 744
         },
@@ -200,7 +200,7 @@
           "width": 49,
           "total": 90000,
           "calls": 15,
-          "directory_ms": 1.8266,
+          "directory_ms": 1.28,
           "builds_with_frame": 8,
           "units_with_frame": 496
         },
@@ -208,7 +208,7 @@
           "width": 100,
           "total": 60000,
           "calls": 15,
-          "directory_ms": 1.4768,
+          "directory_ms": 2.8058,
           "builds_with_frame": 12,
           "units_with_frame": 744
         },
@@ -216,7 +216,7 @@
           "width": 48,
           "total": 90000,
           "calls": 15,
-          "directory_ms": 1.6131,
+          "directory_ms": 1.2052,
           "builds_with_frame": 8,
           "units_with_frame": 496
         }
@@ -231,7 +231,7 @@
           "width": 80,
           "total": 30000,
           "calls": 15,
-          "directory_ms": 18.5033,
+          "directory_ms": 16.967,
           "builds_with_frame": 30000,
           "units_with_frame": 810000
         },
@@ -239,7 +239,7 @@
           "width": 64,
           "total": 30000,
           "calls": 15,
-          "directory_ms": 18.4838,
+          "directory_ms": 16.6847,
           "builds_with_frame": 30000,
           "units_with_frame": 810000
         },
@@ -247,7 +247,7 @@
           "width": 88,
           "total": 30000,
           "calls": 15,
-          "directory_ms": 20.8232,
+          "directory_ms": 18.0217,
           "builds_with_frame": 30000,
           "units_with_frame": 810000
         },
@@ -255,7 +255,7 @@
           "width": 72,
           "total": 30000,
           "calls": 15,
-          "directory_ms": 18.691,
+          "directory_ms": 16.5327,
           "builds_with_frame": 30000,
           "units_with_frame": 810000
         },
@@ -263,7 +263,7 @@
           "width": 60,
           "total": 30000,
           "calls": 15,
-          "directory_ms": 18.3826,
+          "directory_ms": 17.1779,
           "builds_with_frame": 30000,
           "units_with_frame": 810000
         },
@@ -271,7 +271,7 @@
           "width": 79,
           "total": 30000,
           "calls": 15,
-          "directory_ms": 20.448,
+          "directory_ms": 18.3138,
           "builds_with_frame": 30000,
           "units_with_frame": 810000
         }
@@ -286,7 +286,7 @@
           "width": 80,
           "total": 49704,
           "calls": 15,
-          "directory_ms": 57.5826,
+          "directory_ms": 52.3155,
           "builds_with_frame": 30000,
           "units_with_frame": 2654380
         },
@@ -294,7 +294,7 @@
           "width": 64,
           "total": 57705,
           "calls": 15,
-          "directory_ms": 11.9595,
+          "directory_ms": 10.6243,
           "builds_with_frame": 5153,
           "units_with_frame": 425947
         },
@@ -302,7 +302,7 @@
           "width": 88,
           "total": 46845,
           "calls": 15,
-          "directory_ms": 9.1843,
+          "directory_ms": 8.3193,
           "builds_with_frame": 5015,
           "units_with_frame": 411197
         },
@@ -310,7 +310,7 @@
           "width": 72,
           "total": 53419,
           "calls": 15,
-          "directory_ms": 9.4264,
+          "directory_ms": 8.6345,
           "builds_with_frame": 5153,
           "units_with_frame": 428235
         },
@@ -318,7 +318,7 @@
           "width": 60,
           "total": 60134,
           "calls": 15,
-          "directory_ms": 9.6359,
+          "directory_ms": 9.0834,
           "builds_with_frame": 5153,
           "units_with_frame": 424803
         },
@@ -326,7 +326,7 @@
           "width": 79,
           "total": 50133,
           "calls": 15,
-          "directory_ms": 9.8506,
+          "directory_ms": 9.0824,
           "builds_with_frame": 5154,
           "units_with_frame": 430318
         }
@@ -334,5 +334,5 @@
       "sha256": "9b62e13a9c2bf06fe1e78331183de5c5f0cee828f5dc34986b252925eeffaffb"
     }
   ],
-  "maxRSS_KiB": 456092
+  "maxRSS_KiB": 454084
 }
