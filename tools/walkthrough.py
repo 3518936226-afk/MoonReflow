@@ -16,7 +16,7 @@ OVERLAY="""() => {
   document.body.appendChild(mark)
 }"""
 LABEL="""([index,label,area]) => {
-  document.querySelector('#studioCaption b').textContent='0'+index+' / 05'
+  document.querySelector('#studioCaption b').textContent='0'+index+' / 0'+window.chapterCount
   document.querySelector('#studioCaption span').textContent=label
   const mark=document.querySelector('#studioTarget')
   mark.style.display='none'
@@ -32,6 +32,9 @@ def record(file,out):
     with sync_playwright() as p:
         b=start(p)
         t=visit(b,file,errors,requests,1728,972)
+        replay=file.with_name('TerminalReplay.html')
+        chapter_count=6 if replay.is_file() else 5
+        t.evaluate('(n)=>window.chapterCount=n',chapter_count)
         t.evaluate(OVERLAY)
         el=lambda key:t.locator('#'+key)
         def take(index,label,duration,area=None):
@@ -76,6 +79,19 @@ def record(file,out):
             expect(el('readRows .picked')).to_have_text('微')
             take(3,'逐步扩大列宽，检查同一处标记。',0.52,'#readerWidth')
         take(3,'命中位置与当前屏幕坐标分开保存，换行后重新计算。',2.4,'#readRows .picked')
+        sample=file.with_name('sample.ansi')
+        if sample.is_file():
+            el('ansiFile').set_input_files(sample)
+            expect(el('docTitle')).to_have_text('sample.ansi')
+            el('query').fill('观测点 24')
+            el('next').click()
+            expect(el('readRows .picked')).to_have_attribute('data-style','514')
+            take(3,'导入彩色构建日志，搜索只匹配正文。颜色指令不占列。',3.2,'#readRows .picked')
+            el('readerWidth').press('Home')
+            expect(el('readRows .picked')).to_have_text('观')
+            expect(el('readRows .picked')).to_have_attribute('data-style','514')
+            take(3,'继续缩窄窗口，原文位置和颜色仍然对应。',2.8,'#readRows .picked')
+            el('sample').click()
         take(4,'接下来在本机生成一百万行模拟日志。录屏已剪辑，不用于计时。',3,'#million')
         el('million').click()
         expect(el('docTitle')).to_have_text('百万行观测记录',timeout=90000)
@@ -97,7 +113,28 @@ def record(file,out):
         expect(el('readRows .r').first).to_have_attribute('data-line','0')
         take(5,'按 Home 返回第一行。',1.9,'#seek')
         el('navCompare').click()
-        take(5,'打开 MoonReflow.html，点选一个字，亲自试试改变列宽。',3.8)
+        if replay.is_file():
+            t.goto(replay.as_uri())
+            expect(el('status')).to_have_text('已核对 13 帧',timeout=12000)
+            t.evaluate('(n)=>window.chapterCount=n',chapter_count)
+            t.evaluate(OVERLAY)
+            el('before').click()
+            take(6,'同一行文字，交给 MoonetUI 的两个组件，各写入一次。',3.3,'#before')
+            el('after').click()
+            take(6,'终端缩到 4 列。左边只看到 abcd，右边还能看全 12 个字母。',4.3)
+            el('story').click()
+            expect(el('fact')).to_contain_text('0 字节')
+            take(6,'固定在 g 后追加两行。独立终端解析器收到的重绘输出为 0 字节。',3.9,'#fact')
+            el('go3').click()
+            take(6,'扩大窗口，红色的 g 仍在第二行。',2.6)
+            el('go4').click()
+            take(6,'原文保持不变，只把 g 和 h 改成绿色。',2.7)
+            el('go8').click()
+            take(6,'历史达到保留上限，最旧记录被淘汰。中文依然按双格显示。',3.4)
+            el('compare').click()
+            take(6,'在 TerminalReplay.html 中逐步查看实测记录，核对终端收到的字节。',3.8,'#record')
+        else:
+            take(5,'打开 MoonReflow.html，点选一个字，亲自试试改变列宽。',3.8)
         t.context.close();b.close()
     assert not errors and not requests,(errors,requests)
     playlist=folder/'cuts.txt'

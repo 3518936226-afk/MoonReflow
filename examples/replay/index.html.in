@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' data:; img-src data:; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>终端回放 · MoonReflow</title>
+<style>/*styles*/</style></head><body>
+<header><div class="shell topline">
+  <span class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="15"/><path d="M1 22H9l7-10h15m0 6h-12l-8 12" fill="none" stroke="white" stroke-width="3.2"/></svg>MoonReflow</span>
+  <span class="caption">终端回放</span>
+  <span class="status" id="status" role="status">正在读取终端输出</span>
+</div></header>
+<main class="shell">
+<nav aria-label="回放模式"><button id="compare" aria-pressed="true" disabled>缩窄对照</button><button id="story" aria-pressed="false" disabled>连续操作</button></nav>
+<div id="error" hidden role="alert"></div>
+<div id="stage" hidden>
+  <div class="intro">
+    <div><h1 id="title"></h1><p id="lead"></p></div>
+    <div id="width" role="group" aria-label="选择窗口宽度"><button id="before">12 列</button><button id="after">4 列</button></div>
+    <div id="steps"><button id="prev" aria-label="上一步">‹</button><strong id="stepno"></strong><button id="next" aria-label="下一步">›</button></div>
+  </div>
+  <div id="track" role="group" aria-label="回放位置"></div>
+  <section id="panes" aria-label="终端可见网格"></section>
+  <div class="verdict"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg><div aria-live="polite"><strong id="fact"></strong><p id="explain"></p></div></div>
+  <details id="record"><summary>核对本步原始输出</summary><div id="raw"></div></details>
+</div>
+<details class="info"><summary>如何验证这些结果</summary>
+<p>完整源码中的 MoonBit 示例通过 MoonetUI 0.6.1 的 App、Headless 驱动和 VT 网格执行操作。缩窄对照只写入一次相同的纯文本，RichLog 开启换行，初始宽度为 12。连续操作使用单独的 ReflowLog 和分片彩色输入。</p>
+<p>本页载入 JS 后端实测记录，将终端字节每 7 字节一段交给本地 xterm.js 6.0.0 重新解析。逐帧比对可见格、行尾空格和指定颜色。格中显示的是这次解析的值。只比较可见区域，格宽示意不评估字体像素。页面没有重新运行 MoonBit 应用。按左右方向键切换记录。</p>
+<p>从完整源码重新采集可运行以下命令。第一条需要联网下载锁定版本。</p>
+<pre>python -B tools/moonetui.py --fetch
+python -B tools/moonetui.py --out work/terminal
+python -B tools/replay.py work/terminal out/TerminalReplay.html</pre>
+<p id="hash"></p>
+</details>
+<footer><span>MoonReflow 0.3.0</span><details><summary>xterm.js 使用许可</summary><pre><!--license--></pre></details></footer>
+<noscript>启用 JavaScript 以便在本机重新解析终端记录。</noscript>
+</main>
+<script type="module">/*runtime*/</script></body></html>

@@ -7,7 +7,8 @@ const [library,trace,result]=process.argv.slice(2);
 const {Terminal}=await import(pathToFileURL(resolve(library)));
 const frames=readFileSync(trace,'utf8').trim().split(/\r?\n/).map(line=>JSON.parse(line));
 assert.deepEqual(frames.map(f=>f.widget+' '+f.event),[
-  'RichLog open','RichLog narrow','ReflowLog open','ReflowLog narrow','ReflowLog pinned append',
+  'RichLog open','RichLog narrow','ReflowLog (plain) open','ReflowLog (plain) narrow',
+  'ReflowLog open','ReflowLog narrow','ReflowLog pinned append',
   'ReflowLog widen','ReflowLog recolor','ReflowLog edit','ReflowLog end','ReflowLog page up','ReflowLog evict'
 ]);
 const observed=[];
@@ -32,6 +33,10 @@ try {
     assert.equal(term.buffer.active.type,'alternate');
     const grid=Array.from({length:term.rows},(_,y)=>line(y).translateToString(false,0,term.cols));
     assert.deepEqual(grid,rows,widget+' '+event);
+    if(name==='ReflowLog (plain)'){
+      if(event==='open')assert.deepEqual(grid,observed[0].grid);
+      assert.equal(grid.map(s=>s.trimEnd()).join(''),'abcdefghijkl');
+    }
     let accent=null;
     if(name==='ReflowLog'&&event!=='evict'){
       const y=grid.findIndex(row=>row.includes('gh')),x=grid[y].indexOf('gh');

@@ -73,6 +73,16 @@ fn play() -> Unit raise {
   original.frame("narrow", ["abcd", "    ", "    "])
   original.ui.stop()
 
+  // Keep the width comparison free of palette differences. Start a
+  // separate application below for the multicolour streaming scenario.
+  let plain = @flow.Viewport(width=12, height=3)
+  plain.append("abcdefghijkl")
+  let control = start("ReflowLog (plain)", @adapter.ReflowLog::new(plain))
+  control.frame("open", full)
+  control.resize(4)
+  control.frame("narrow", ["abcd", "efgh", "ijkl"])
+  control.ui.stop()
+
   let v = @flow.Viewport(width=12, height=3, keep_lines=3)
   let src = @ansi.Reader()
   @debug.assert_eq(src.push_to(v, b"abcdef\x1b[1;3"), Ok(()))
