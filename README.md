@@ -4,7 +4,20 @@
 
 MoonReflow 是给终端应用、日志阅读器和对话界面用的 MoonBit 库。把阅读位置固定到源行和字素，继续接收新内容，改宽后仍能找到同一个字。读完历史再回到最新一行。宿主拥有文本区域和绘制时机。
 
-**0.3.2 本地候选版** · Apache-2.0 · 核心无第三方运行依赖 · 尚未发布到 Mooncakes
+**0.3.2** · Apache-2.0 · 核心无第三方运行依赖
+
+[Mooncakes](https://mooncakes.io/docs/3518936226-afk/moonreflow) · [GitHub](https://github.com/3518936226-afk/MoonReflow) · [自动化测试](https://github.com/3518936226-afk/MoonReflow/actions/workflows/verify.yml) · [下载与发布记录](https://github.com/3518936226-afk/MoonReflow/releases)
+
+## 在 MoonBit 项目中安装
+
+在包含 `moon.mod` 的模块根目录运行。
+
+```sh
+moon update
+moon add 3518936226-afk/moonreflow@0.3.2
+```
+
+在使用它的 `moon.pkg` 的 `import` 列表中加入 `"3518936226-afk/moonreflow" @flow`。下面的[完整示例](#先跑一个真实消费者)展示固定阅读位置、追加和改宽。只想试用阅读器时，可从 GitHub Releases 下载 Pilot 03，解压后用 Node.js 执行 `node LogReader.cjs --find 136:24 compile.txt`。
 
 ## 一分钟体验
 
@@ -70,4 +83,4 @@ node out/local/moonreflow.mjs --ansi --json out/local/sample.ansi
 
 [API 约定](docs/API.md) · [架构与行高证明](docs/ARCHITECTURE.md) · [已知限制](docs/LIMITATIONS.md) · [变更](CHANGELOG.md) · [来源与许可](THIRD_PARTY_NOTICES.md)
 
-完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.3.2/`。两套宿主均属本地接入验证，尚无可核验的第三方采用或远程 CI 结果。
+完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.3.2/`。两套宿主均为本项目维护的接入验证，尚无可核验的第三方采用。各次提交的远端结果见 [GitHub Actions](https://github.com/3518936226-afk/MoonReflow/actions)。

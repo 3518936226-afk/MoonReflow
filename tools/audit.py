@@ -6,7 +6,7 @@ import math
 import statistics
 from pathlib import Path
 
-from contracts import ROOT, module_hash
+from contracts import ROOT, module_hash, normalized
 from release_labels import version as release_version
 
 
@@ -142,7 +142,13 @@ def audit(base, kit=None, archive=None):
         return json.loads((base / rel).read_bytes())
     report = read('report.json')
     stages = report['stages']
-    check(report['status'] == 'PASS' and report['module_sha256'] == module_hash(), 'source')
+    # The archived 0.3.2 run predates the addition of the public repository URL.
+    # Check that exact field, then compare all other module bytes with the historical digest.
+    manifest = normalized(ROOT / 'moon.mod')
+    field = b'repository = "https://github.com/3518936226-afk/MoonReflow"\n\n'
+    check(manifest.count(field) == 1, 'public repository')
+    candidate_hash = module_hash(manifest.replace(field, b'', 1))
+    check(report['status'] == 'PASS' and report['module_sha256'] == candidate_hash, 'source')
     check(len({s['id'] for s in stages}) == len(stages) and
           all(s['status'] == 'PASS' and s['exit'] == 0 for s in stages), 'stages')
     check(set(report['tests'].values()) == {141}, 'core totals')

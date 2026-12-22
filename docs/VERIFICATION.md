@@ -2,6 +2,12 @@
 
 2026-12-20 本地候选版。[主报告](../evidence/0.3.2/report.json) 记录 Windows x64 的 52 个步骤，包含运行环境、阶段退出码、计时与产物摘要。另有 [同一库包的 Linux Native 运行](../evidence/0.3.2/linux-native.txt)。两套结果来自同一台电脑，不属于远程 CI 或第三方背书。
 
+## 公开发行版
+
+GitHub Actions 在分支推送和拉取请求时执行 Ubuntu 与 Windows MSVC 验证。[按提交查看结果](https://github.com/3518936226-afk/MoonReflow/actions/workflows/verify.yml)。公开版另含 LogReader 0.1.2 和行内位置回访测试。公开版源码来自本地历史的首次公开推送，此前提交的时间不代表公开时间。
+
+`tools/audit.py` 核对 2026-12-20 的历史记录。它先检查公开仓库地址，再还原当时未含该字段的清单，核对历史源码散列。该批记录包含 52 个阶段和 11 项控件测试。公开版多了一项控件测试。历史库 ZIP 与公开版的 README、发行记录及清单不同，二者校验值不能混用。请在 GitHub Releases 查公开版校验值。要重新编译当前库，可在完整源码根目录执行 `python -B tools/consumer.py`。
+
 ## 选择一条路径
 
 | 你手里有什么 | 怎么做 |

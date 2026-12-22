@@ -13,10 +13,11 @@ def module_files():
             if f.is_file() and (f.suffix in ('.mbt','.mbti') or f.name in ('moon.pkg','moon.mod')):
                 yield f.relative_to(ROOT)
 
-def module_hash():
+def module_hash(manifest=None):
     h=hashlib.sha256()
     for rel in module_files():
-        h.update(rel.as_posix().encode('utf-8')+b'\0'+normalized(ROOT/rel)+b'\0')
+        data = manifest if manifest is not None and rel.as_posix() == 'moon.mod' else normalized(ROOT/rel)
+        h.update(rel.as_posix().encode('utf-8')+b'\0'+data+b'\0')
     return h.hexdigest()
 
 def check():
