@@ -1,0 +1,150 @@
+///|
+/// A check outside the production pilot. Both hosts get the same in-memory records.
+pub struct Source {
+  selected : Int32
+  lines : Array[String]
+}
+
+///|
+#export_name("source")
+pub fn source(one_based : Int32) -> Source {
+  { selected: one_based - 1, lines: [], }
+}
+
+///|
+#export_name("add")
+pub fn add(s : Source, text : String) -> Unit {
+  s.lines.push(text)
+}
+
+///|
+pub struct Plain {
+  widget : @widget.RichLog
+  mut top : Int32
+}
+
+///|
+#export_name("plain")
+pub fn plain() -> Plain {
+  {
+    widget: @widget.RichLog::new(min_width=1, wrap=true, auto_scroll=false),
+    top: 0,
+  }
+}
+
+///|
+#export_name("rewrite")
+pub fn rewrite(s : Source, log : Plain, width : Int32) -> Unit {
+  let rich = log.widget
+  rich.clear()
+  for i, line in s.lines {
+    if i == s.selected {
+      log.top = rich.line_count()
+    }
+    rich.write(line, width~, scroll_end=false)
+  }
+  let ctx = @widget.Ctx::new(1, @geom.Size::new(width, 5), focused=true)
+  let w : &@widget.Widget = rich
+  ignore(w.handle(ctx, Key(@event.Key::of(Home))))
+  for _ in 0..<(log.top / 4) {
+    ignore(w.handle(ctx, Key(@event.Key::of(PageDown))))
+  }
+  for _ in 0..<(log.top % 4) {
+    ignore(w.handle(ctx, Key(@event.Key::of(Down))))
+  }
+}
+
+///|
+#export_name("appendPlain")
+pub fn append_plain(log : Plain, text : String) -> Unit {
+  log.widget.write(text, width=80, scroll_end=false)
+}
+
+///|
+#export_name("visible")
+pub fn visible(s : Source, log : Plain, width : Int32) -> Unit {
+  let rich = log.widget
+  rich.clear()
+  log.top = 0
+  for i in s.selected..<s.lines.length() {
+    rich.write(s.lines[i], width~, scroll_end=false)
+    if rich.line_count() >= 5 {
+      break
+    }
+  }
+}
+
+///|
+#export_name("appendVisible")
+pub fn append_visible(s : Source, log : Plain, text : String) -> Unit {
+  s.lines.push(text)
+  if log.widget.line_count() < 5 && s.lines.length() > s.selected {
+    append_plain(log, text)
+  }
+}
+
+///|
+#export_name("plainLines")
+pub fn plain_lines(log : Plain) -> Int32 {
+  log.widget.line_count()
+}
+
+///|
+fn render(w : &@widget.Widget, width : Int32) -> String {
+  let size = @geom.Size::new(width, 5)
+  let mut pixels = ""
+  for r in 0..<5 {
+    pixels += w.render_line(r, size).text() + "\n"
+  }
+  pixels
+}
+
+///|
+#export_name("showPlain")
+pub fn show_plain(log : Plain, width : Int32) -> String {
+  let pixels = render(log.widget, width)
+  let (x, y) = log.widget.offset()
+  guard x == 0 && y == log.top else { abort("unreachable original row") }
+  pixels
+}
+
+///|
+pub struct Anchored {
+  widget : @adapter.ReflowLog
+  view : @flow.Viewport
+  selected : Int32
+}
+
+///|
+#export_name("flow")
+pub fn flow(s : Source) -> Anchored {
+  let view = @flow.Viewport(width=80, height=5, keep_lines=s.lines.length() + 2)
+  for i, line in s.lines {
+    if i > 0 {
+      view.append("\n")
+    }
+    view.append(line)
+  }
+  guard view.pin(line=s.selected, offset=0, at=0) else { abort("cannot pin") }
+  { widget: @adapter.ReflowLog::new(view), view, selected: s.selected, }
+}
+
+///|
+#export_name("appendFlow")
+pub fn append_flow(log : Anchored, text : String) -> Unit {
+  log.view.append("\n")
+  log.view.append(text)
+}
+
+///|
+#export_name("showFlow")
+pub fn show_flow(log : Anchored, width : Int32) -> String {
+  let pixels = render(log.widget, width)
+  guard log.view.hit(row=0, column=0) is Some(hit) &&
+    hit.line == log.selected &&
+    hit.offset == 0 &&
+    log.widget.fallback_spans() == 0 else {
+    abort("wrong hit or fallback")
+  }
+  pixels
+}

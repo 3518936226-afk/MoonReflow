@@ -1,0 +1,163 @@
+{
+  "node": "v24.20.0",
+  "records": 98,
+  "sharedSource": true,
+  "start": 16,
+  "end": 48,
+  "median": {
+    "one80": 89319,
+    "preload": 494613.5,
+    "pin": 10925.75,
+    "visible": 4211.25
+  },
+  "raw": {
+    "one80": [
+      {
+        "before": 7498720,
+        "after": 10324000,
+        "bytesPerView": 88290
+      },
+      {
+        "before": 7805208,
+        "after": 10667800,
+        "bytesPerView": 89456
+      },
+      {
+        "before": 7820736,
+        "after": 10667040,
+        "bytesPerView": 88947
+      },
+      {
+        "before": 7864928,
+        "after": 10709608,
+        "bytesPerView": 88896.25
+      },
+      {
+        "before": 7793920,
+        "after": 10666088,
+        "bytesPerView": 89755.25
+      },
+      {
+        "before": 7812080,
+        "after": 10671696,
+        "bytesPerView": 89363
+      },
+      {
+        "before": 7815648,
+        "after": 10673856,
+        "bytesPerView": 89319
+      }
+    ],
+    "preload": [
+      {
+        "before": 14011520,
+        "after": 29781496,
+        "bytesPerView": 492811.75
+      },
+      {
+        "before": 14300424,
+        "after": 30027200,
+        "bytesPerView": 491461.75
+      },
+      {
+        "before": 14335440,
+        "after": 30163072,
+        "bytesPerView": 494613.5
+      },
+      {
+        "before": 14352320,
+        "after": 30173040,
+        "bytesPerView": 494397.5
+      },
+      {
+        "before": 14328760,
+        "after": 30165080,
+        "bytesPerView": 494885
+      },
+      {
+        "before": 14328568,
+        "after": 30161352,
+        "bytesPerView": 494774.5
+      },
+      {
+        "before": 14336120,
+        "after": 30164736,
+        "bytesPerView": 494644.25
+      }
+    ],
+    "pin": [
+      {
+        "before": 6560376,
+        "after": 7024824,
+        "bytesPerView": 14514
+      },
+      {
+        "before": 6561320,
+        "after": 6902328,
+        "bytesPerView": 10656.5
+      },
+      {
+        "before": 6559024,
+        "after": 6899400,
+        "bytesPerView": 10636.75
+      },
+      {
+        "before": 6561864,
+        "after": 6918000,
+        "bytesPerView": 11129.25
+      },
+      {
+        "before": 6563160,
+        "after": 6912784,
+        "bytesPerView": 10925.75
+      },
+      {
+        "before": 6581144,
+        "after": 6914480,
+        "bytesPerView": 10416.75
+      },
+      {
+        "before": 6574904,
+        "after": 6929288,
+        "bytesPerView": 11074.5
+      }
+    ],
+    "visible": [
+      {
+        "before": 6423480,
+        "after": 6558240,
+        "bytesPerView": 4211.25
+      },
+      {
+        "before": 6463712,
+        "after": 6570800,
+        "bytesPerView": 3346.5
+      },
+      {
+        "before": 6426864,
+        "after": 6569472,
+        "bytesPerView": 4456.5
+      },
+      {
+        "before": 6511872,
+        "after": 6632800,
+        "bytesPerView": 3779
+      },
+      {
+        "before": 6435840,
+        "after": 6570712,
+        "bytesPerView": 4214.75
+      },
+      {
+        "before": 6437496,
+        "after": 6574456,
+        "bytesPerView": 4280
+      },
+      {
+        "before": 6437928,
+        "after": 6571472,
+        "bytesPerView": 4173.25
+      }
+    ]
+  }
+}

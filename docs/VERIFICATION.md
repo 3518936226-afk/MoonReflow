@@ -140,6 +140,23 @@ python -B tools/compare_hosts.py ../MoonReflow-0.3.0/work/release work/release -
 
 复现时解压 0.3.2 入门包，在其中的 `reader` 下新建 `pilot` 目录。复制 `quick/moon.pkg` 到其中，再将 [带复读断言的程序](../evidence/0.3.2/consumer/pilot.mbt.in) 保存为 `pilot/main.mbt`。在 `reader` 下分别执行 `moon run pilot --frozen --target js`、`moon run pilot --frozen --target wasm` 和 `moon run pilot --frozen --target wasm-gc`。三次都应看到 `reads=true,true unchanged=true` 及 `after follow=false`。[本机记录](../evidence/0.3.2/consumer/pilot.json) 中的 `repeat` 对应这份可复现源码，`pilot` 仅保留初次程序输出。这能检验接入说明，不能证明外部采用。
 
+## 验收阅读器最终显示的位置
+
+完整源码下先准备完整的 MoonetUI 依赖，按顺序在新目录运行。
+
+```sh
+python -B tools/moonetui.py --fetch
+python -B tools/moonetui.py --out work/host-check
+python -B tools/pilot.py --out work/pilot
+node tools/reader_tty.mjs work/host-check/xterm.mjs work/pilot/trial
+```
+
+[终端测试](../tools/reader_tty.mjs) 模拟 Node 的 TTY 输入事件和尺寸，用实际编译日志和 LogReader 程序生成控制序列。随后 xterm.js 还原最终屏幕，核对第二行文字、反显格、状态栏坐标、翻页离开、返回、跳到下一个重复位置以及退出恢复。它不接管用户终端。仅在历史字节中查找报错字符串的测试会漏掉已经滚出屏幕的情况。
+
+[控件接入回归](../examples/moonetui/checks/revisit_test.mbt) 直接按源地址验证追加和改宽后回翻的结果。上方命令会运行它。完整 Native 复现步骤也会运行新增控件用例。以往发布记录里的测试数量仍对应各自版本。
+
+GitHub Actions 的每个 run 步骤使用独立 shell。调用 scripts/native-hosts.sh 前要显式设置 MOON_HOME 和 PATH，指向安装脚本生成的 work/sdk。本地手工执行时使用上文同一环境。避免机器上其他版本的 moon 遮住依赖问题。
+
 ## 用真实构建记录试读
 
 [试读脚本](../tools/build_log.mjs) 消费完整验证生成的 OpenSeek 编译输出。开启 `--ansi`，在 80、27、13、7、40 列下比较 CLI 文件和标准输入，用 ASCII 切片独立计算每行应该出现的摘要文字、源范围和格数。把相同字节交给分发的 JS 库，以 1、7、97 字节为一包推进，每次应用局部补丁并对照全帧，最后固定同一行并依次改宽。

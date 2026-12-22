@@ -1,0 +1,15 @@
+import {
+  "3518936226-afk/moonreflow_moonetui" @adapter,
+  "3518936226-afk/moonreflow" @flow,
+  "moonbitstack/moonetui/geom",
+  "moonbitstack/moonetui/widget",
+  "moonbitstack/moonetui/event",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+supported_targets = "js"

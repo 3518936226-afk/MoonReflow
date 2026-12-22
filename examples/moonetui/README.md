@@ -2,6 +2,8 @@
 
 [ReflowLog](log.mbt) is a MoonetUI 0.6.1 Widget. Keep the transcript in a MoonReflow `Viewport` and give the same instance to the widget. The host retains control of the input source, event loop and focus. This optional example has its own `moon.mod`. Installing the core does not pull in a TUI.
 
+Use the [local comparison](pilot/README.md) to check a record in your own UTF-8 log against a RichLog host that saves and rewrites the source. The [measurements](../../docs/ECOSYSTEM.md) also cover fixed-width appends and prebuilt views for static data.
+
 ## Read a clipped log in a terminal
 
 Open a terminal and run `node ReadLogs.cjs` from the offline kit, or `node work/widget/ReadLogs.cjs` after the build below. No npm install is needed. In a 36-column window the original list clips record 200 after `job 8412`. Press Enter to read its time, level and full message, including `sent in 240ms`. Change the width. Use arrows, Page Up/Down, Home or End to navigate the wrapped rows. Enter or Esc returns to the original selection. Press q to quit.
@@ -12,7 +14,21 @@ This is a local integration with the [MoonetUI logs example](https://github.com/
 
 ## Run the comparison
 
-From the source checkout with the [pinned tools](../../docs/VERIFICATION.md), run the first command once with network access. The remaining commands run offline. Choose a fresh output directory each time.
+This directory serves two local workflows:
+
+- **Widget-only (`--widget-only`)**: builds and tests only the `ReflowLog` adapter (`log.mbt`, `moon.mod`, `moon.pkg`, and `checks/`) against the packaged MoonReflow core and locked Mooncakes modules on `js`, `wasm-gc`, and `wasm`. It skips `integration/moonetui/logs.zip`, `inspect/`, `readlogs/`, `demo/`, `@xterm/headless`, and Node terminal replay. Its `result.json` sets `"mode": "widget-only"` and does not claim the full demo or replay ran.
+- **Full comparison (default)**: also runs `inspect/`, the `demo/` App/VT comparison, the upstream logs snapshot from `integration/moonetui/logs.zip`, the xterm.js replay check, and the `ReadLogs.cjs` build.
+
+From the source checkout with the [pinned tools](../../docs/VERIFICATION.md), run the `--fetch` command for your chosen workflow once with network access. The remaining commands run offline. Choose a fresh output directory each time.
+
+Widget-only (also works offline after a full `--fetch`):
+
+```sh
+python -B tools/moonetui.py --fetch --widget-only
+python -B tools/moonetui.py --widget-only --out work/widget-only
+```
+
+Full comparison:
 
 ```sh
 python -B tools/moonetui.py --fetch
@@ -35,10 +51,16 @@ Yes. In a [separate MoonetUI-only module](../richlog/main.mbt), restoring the or
 
 ## Use the widget
 
-1. Include this adapter, MoonReflow and MoonetUI in a workspace. Use [moon.mod](moon.mod) and [moon.pkg](moon.pkg) for package names. The generated `work/widget/moon.work` is a complete local example.
+Minimal copy checklist for adopting `ReflowLog` directly:
+
+- Copy `log.mbt`, `moon.mod`, and `moon.pkg` from this directory (plus `checks/` if you want the adapter tests).
+- Do not copy `inspect/`, `readlogs/`, `demo/`, `integration/moonetui/logs.zip`, or `@xterm/headless`.
+- Keep the MoonReflow core package and the locked Mooncakes modules listed in [lock.json](../../integration/moonetui/lock.json) in your workspace.
+
+1. Include this adapter, MoonReflow and MoonetUI in a workspace. Use [moon.mod](moon.mod) and [moon.pkg](moon.pkg) for package names. The generated `work/widget-only/moon.work` (or `work/widget/moon.work` from the full run) is a complete local example.
 2. Choose `keep_lines` for your history. Create one `@ansi.Reader()` per input stream if it contains SGR. Call `push_to` with a source-line limit, handle rejection before accepting another packet, and call `finish_to` at EOF.
 3. Construct `@adapter.ReflowLog::new(view)` and mount it with `@app.leaf`. Call `ui.repaint(id)` after host writes. The widget uses the allocated size and viewport revision. If a palette callback changes independently, call `log.invalidate()` before requesting a repaint.
 4. A focused widget accepts Up, Down, PageUp, PageDown, Home and End. Wheel events move three rows. A handled navigation event still belongs to the widget at a scroll boundary. If the frame is current, it causes no repaint. Ctrl and Alt combinations pass through. An ignored key, a non-wheel mouse event, or a size with either dimension outside 1 to 1,048,576 cannot resize the viewport or request a repaint. Host code can also use `view.find`, `view.pin` and `view.follow`.
 5. Inspect `fallback_spans()` if symbols differ across terminals. When a segment would change the host's measured width the widget may replace characters for display. Each span has a separate probe budget. If even the question marks fail the width check, the widget blanks that row and counts the rejection. The original text remains in the viewport.
 
-To back out, replace the widget leaf and retain your input stream. A viewport may already have evicted history, so keep original logs separately if you need lossless replay. The tests exercise an application with a headless driver. No upstream adoption or physical terminal session is implied.
+To back out, replace the widget leaf, remove the copied adapter files (`log.mbt`, `moon.mod`, `moon.pkg`, and `checks/` if copied) along with the workspace member entry, and retain your input stream. A viewport may already have evicted history, so keep original logs separately if you need lossless replay. The tests exercise an application with a headless driver (and `--widget-only` runs only `checks/` on `js`, `wasm-gc`, and `wasm`). No public release, upstream adoption, or physical terminal session is implied.

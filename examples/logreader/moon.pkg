@@ -1,0 +1,9 @@
+import {
+  "3518936226-afk/moonreflow" @flow,
+  "3518936226-afk/moonreflow/ansi",
+  "3518936226-afk/moonreflow/stream",
+}
+
+import {
+  "moonbitlang/core/debug",
+} for "test"

@@ -1,0 +1,221 @@
+Error: [4036]
+    ╭─[ .\logreader\logreader_test.mbt:44:24 ]
+    │
+ 44 │     @logreader.Matched({ line: 1, start: 2, end: 6 }),
+    │                        ──────────────┬──────────────
+    │                                      ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+────╯
+Error: [4033]
+    ╭─[ .\logreader\logreader_test.mbt:44:24 ]
+    │
+ 44 │     @logreader.Matched({ line: 1, start: 2, end: 6 }),
+    │                        ──────────────┬──────────────
+    │                                      ╰──────────────── There is no record definition with the fields: line, start, end.
+────╯
+Error: [4036]
+    ╭─[ .\logreader\logreader_test.mbt:78:24 ]
+    │
+ 78 │     @logreader.Matched({ line: 0, start: 3, end: 6 }),
+    │                        ──────────────┬──────────────
+    │                                      ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+────╯
+Error: [4033]
+    ╭─[ .\logreader\logreader_test.mbt:78:24 ]
+    │
+ 78 │     @logreader.Matched({ line: 0, start: 3, end: 6 }),
+    │                        ──────────────┬──────────────
+    │                                      ╰──────────────── There is no record definition with the fields: line, start, end.
+────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:136:24 ]
+     │
+ 136 │     @logreader.Matched({ line: 1, start: 7, end: 13 }),
+     │                        ───────────────┬──────────────
+     │                                       ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:136:24 ]
+     │
+ 136 │     @logreader.Matched({ line: 1, start: 7, end: 13 }),
+     │                        ───────────────┬──────────────
+     │                                       ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:146:24 ]
+     │
+ 146 │     @logreader.Matched({ line: 1, start: 7, end: 13 }),
+     │                        ───────────────┬──────────────
+     │                                       ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:146:24 ]
+     │
+ 146 │     @logreader.Matched({ line: 1, start: 7, end: 13 }),
+     │                        ───────────────┬──────────────
+     │                                       ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:154:24 ]
+     │
+ 154 │     @logreader.Matched({ line: 1, start: 7, end: 13 }),
+     │                        ───────────────┬──────────────
+     │                                       ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:154:24 ]
+     │
+ 154 │     @logreader.Matched({ line: 1, start: 7, end: 13 }),
+     │                        ───────────────┬──────────────
+     │                                       ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:170:22 ]
+     │
+ 170 │     @logreader.Moved({ line: 3, start: 0, end: 6 }),
+     │                      ──────────────┬──────────────
+     │                                    ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:170:22 ]
+     │
+ 170 │     @logreader.Moved({ line: 3, start: 0, end: 6 }),
+     │                      ──────────────┬──────────────
+     │                                    ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:174:22 ]
+     │
+ 174 │     @logreader.Moved({ line: 4, start: 0, end: 6 }),
+     │                      ──────────────┬──────────────
+     │                                    ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:174:22 ]
+     │
+ 174 │     @logreader.Moved({ line: 4, start: 0, end: 6 }),
+     │                      ──────────────┬──────────────
+     │                                    ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:179:24 ]
+     │
+ 179 │     @logreader.Matched({ line: 4, start: 0, end: 6 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:179:24 ]
+     │
+ 179 │     @logreader.Matched({ line: 4, start: 0, end: 6 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:193:24 ]
+     │
+ 193 │     @logreader.Matched({ line: 0, start: 0, end: 2 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:193:24 ]
+     │
+ 193 │     @logreader.Matched({ line: 0, start: 0, end: 2 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:197:22 ]
+     │
+ 197 │     @logreader.Moved({ line: 0, start: 2, end: 4 }),
+     │                      ──────────────┬──────────────
+     │                                    ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:197:22 ]
+     │
+ 197 │     @logreader.Moved({ line: 0, start: 2, end: 4 }),
+     │                      ──────────────┬──────────────
+     │                                    ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:213:24 ]
+     │
+ 213 │     @logreader.Matched({ line: 0, start: 0, end: 4 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:213:24 ]
+     │
+ 213 │     @logreader.Matched({ line: 0, start: 0, end: 4 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:221:24 ]
+     │
+ 221 │     @logreader.Evicted({ line: 0, start: 0, end: 4 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:221:24 ]
+     │
+ 221 │     @logreader.Evicted({ line: 0, start: 0, end: 4 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:231:22 ]
+     │
+ 231 │     @logreader.Moved({ line: 3, start: 0, end: 4 }),
+     │                      ──────────────┬──────────────
+     │                                    ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:231:22 ]
+     │
+ 231 │     @logreader.Moved({ line: 3, start: 0, end: 4 }),
+     │                      ──────────────┬──────────────
+     │                                    ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:248:24 ]
+     │
+ 248 │     @logreader.Matched({ line: 0, start: 0, end: 4 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:248:24 ]
+     │
+ 248 │     @logreader.Matched({ line: 0, start: 0, end: 4 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Error: [4036]
+     ╭─[ .\logreader\logreader_test.mbt:257:24 ]
+     │
+ 257 │     @logreader.Evicted({ line: 0, start: 0, end: 4 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── Cannot create values of the read-only type: @3518936226-afk/moonreflow.Match.
+─────╯
+Error: [4033]
+     ╭─[ .\logreader\logreader_test.mbt:257:24 ]
+     │
+ 257 │     @logreader.Evicted({ line: 0, start: 0, end: 4 }),
+     │                        ──────────────┬──────────────
+     │                                      ╰──────────────── There is no record definition with the fields: line, start, end.
+─────╯
+Warning: [0027]
+    ╭─[ .\logreader\options.mbt:11:3 ]
+    │
+ 11 │ ╭─▶   #|logreader 0.1.0 · MoonReflow streaming build-log reader
+    ┆ ┆
+ 49 │ ├─▶   #|
+    │ │
+    │ ╰────────── Warning (deprecated_syntax): Using a multiline string directly, except in `let` bindings, FFI, or parentheses, is deprecated. Consider using `let x = #| ...` or wrapping it in `()`.
+────╯
+Failed with 1 warnings, 30 errors.
+Error: failed when checking project

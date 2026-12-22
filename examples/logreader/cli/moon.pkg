@@ -1,0 +1,7 @@
+import {
+  "local/logreader" @reader,
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "executable")

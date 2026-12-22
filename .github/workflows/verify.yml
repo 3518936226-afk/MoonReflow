@@ -45,8 +45,18 @@ jobs:
           python -B tools/verify.py --exact --full --typecheck
           --native stock --viewer --extra-browser firefox --extra-browser webkit
           --moonetui work/moonetui-cache --out work/ci
+      - name: Build and check LogReader and the offline MoonetUI comparison
+        run: python -B tools/pilot.py --out work/pilot
+      - name: Verify CLI screen cells after resize and return to a duplicate diagnostic
+        run: node tools/reader_tty.mjs work/ci/moonetui/xterm.mjs work/pilot/trial
+      - name: Verify visible rows against full RichLog replay without timing thresholds
+        run: python -B bench/pilot.py work/pilot
       - name: Rebuild both hosts with the stock Native backend and compare VT bytes
-        run: sh scripts/native-hosts.sh work/ci
+        run: |
+          export MOON_HOME="$GITHUB_WORKSPACE/work/sdk"
+          export PATH="$MOON_HOME/bin:$PATH"
+          test "$(command -v moon)" = "$MOON_HOME/bin/moon"
+          sh scripts/native-hosts.sh work/ci
       - name: List stage outcomes
         if: always()
         shell: bash

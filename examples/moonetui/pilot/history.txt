@@ -1,0 +1,98 @@
+Define the reader anchoring contract and isolate the MoonBit package
+Implement a streaming Unicode 17 segmenter with an independently checked property trie
+Wrap graphemes by cell width while preserving source intervals
+Lay out the live tail lazily and retain state across split CRLF and emoji sequences
+Preserve source anchors across resizes, scrolling and retention; verify the synchronous Windows target
+Return provisional cells when an extending cluster moves to the next row
+Verify all qualified emoji via a JS bridge and handle direction controls in rendered text
+Produce actual OpenSeek surfaces with line styles and verify against 697 Doc layouts
+Differentially replay viewport traces and fix JS encoding of optional source text
+Reclaim layout slots when source retention advances
+Map screen cells to source clusters and rebase anchored positions across local edits
+Guard untrusted append sizes atomically and give end-of-line pins left affinity
+Treat a real edit between CR and LF as an intervening event and replay the reduced failure
+Record two independently replayed trace suites for the revised editor and navigation contract
+Provide budgeted row rank and selection with a paged Fenwick index over a retention ring
+Measure input, viewport latency, indexing, memory and long-line resizing separately
+Reproject long mixed lines by cumulative cell count and index ASCII by division
+Defer mixed-line acceleration until a width change and allocate in 4K pages
+Accept strict UTF-8 fragments transactionally and compare each scalar with TextDecoder
+Cross-check ring selection and long-line projection against an independent full layout
+Derive replayable minimal row patches with a single vertical copy
+Resolve visible source clusters to terminal and safe text offsets with a shared iterator
+Reject ill-formed JS host data before it reaches typed layout state
+Keep the long-line projection stable on ties and ineligible neighbors
+Include compiler-managed derives in Windows native test builds
+Search original hard lines within a fixed budget without disturbing the reader
+Ship a typed JS transcript facade with isolated readers and bounded stream admission
+Read UTF-8 files and streams in a zero-dependency Node CLI with NDJSON patches
+Freeze an offline pre-optimization build and verify identical output across alternating processes
+Compare anchored reading with a fixed screen row and ship the offline million-line viewer
+Reuse unchanged OpenSeek surface lines and benchmark five rendering paths
+Skip proven single-row pages during exact remeasurement across widths
+Keep the directory unavailable after resize even with no committed lines
+Prove stable multi-row heights from intrinsic cells and intersect valid widths per page
+Prove a downstream MoonBit module runs directly from the local package ZIP
+Close a screen-height regression gap exposed by twenty isolated mutations
+Pin platform archives and record the multi-row certificate comparison
+Unify local and CI verification with a pinned compiler, isolated contract check and review entry point
+Exercise changing heights and tabbed rows as adverse directory benchmarks
+Yield after paint so a pending cancel can interrupt long reader jobs
+Document integration, source coordinates, height proof and measured platform limits
+Make the ecosystem snapshot and reverse dependency query reproducible
+Record the offline reader using asserted browser interactions and a timed caption track
+Record all 37 local stages and raw cross-revision workloads including adverse cases
+Explain how to reproduce the measurements, the cancellation regression and limits of each oracle
+Separate ecosystem findings, prior-season scoring and live demonstration evidence
+Assess the release against product needs and specify adoption gates and attribution
+Diagnose empty moon packages inside ignored parent directories during clean extraction
+Use the ready directory for scroll and single-row pointer queries
+Preserve cell boundaries after substitution and source affinity through edits
+Keep sparse source styles through wrapping, edits, eviction and frame patches
+Add bounded streaming SGR parsing with transactional palette updates
+Exercise 0.2.0 colors through an isolated consumer of the packaged module
+Render inline palettes in real OpenSeek spans and enforce randomized paint invariants
+Differentially replay styled patches against a dense per-character model
+Yield within long lines and include the live tail in cooperative indexing
+Build a packaged color playground and enforce actual test failures for mutants
+Document supported boundaries and record 0.2.0 evidence including regressions
+Include four small, referenced verification logs in source archives
+Compile an outside consumer to catch forged palette records and spread updates
+Admit multiple styled runs atomically across retention limits and split CRLF
+Recompute proven line heights from retained widths and refresh page bounds lazily
+Commit UTF-8, SGR state and retained source as a single retryable operation
+Run white-box binaries as well as public tests on the synchronous Windows target
+Expose opt-in ANSI streams, styled frames and reliable EOF patches to JS, TypeScript and CLI consumers
+Reuse proven ASCII and existing projections without exposing partial wraps to other readers
+Read colored logs offline and protect search and follow controls on narrow screens
+Align module, isolated consumers, kit and walkthrough at 0.3.0 for validation
+Signal frame mutations to host widgets without invalidating on read-only measurements
+Verify 1,711 fragmentation patterns, paired rollback and cross-line palette retention
+Run a MoonetUI log widget in its real application loop and replay emitted bytes in xterm.js
+Compare styled patch replay and transactional ingestion with a dense Python reference
+Align painted spans with host column counts and isolate mutable OpenSeek frames
+Compare warmed interactions and real OpenSeek colored spans against reproducible controls
+Exercise interleaved partial indexing and preserve UTF-8 byte bounds across reader snapshots
+Ship a retryable ANSI consumer and trim internal material from the library package
+Run viewer contracts across engines and keep narrow range controls inside WebKit panels
+Run published code examples and capture observed application rows for independent playback
+Replay real MoonetUI frames offline with xterm.js and a plain resize control
+Exercise rolling index pages, projected UTF-16 tails and downstream SGR admission in verification
+Cross-check OpenSeek Native and compare MoonetUI terminal bytes with the JS transcript
+Create a tested standalone MoonBit starter with two runnable consumers
+Preserve raw 0.3.0 evidence and independently recompute performance and trace checks
+Explain 0.3.0 integration, measured tradeoffs and reproducible review limits
+Bound host probes per painted span and preserve readable clusters on repeated conflicts
+Ignore passive input before resize and handle an incompatible width in both adapters
+Prepare 0.3.1 with paired host probes, package benchmarks and release label checks
+Contrast resize with an upstream-only rewrite and replay real compiler output
+Record 0.3.1 native runs, measured tradeoffs, review findings and 14 evidence checks
+Reuse a current MoonetUI frame at scroll boundaries and acknowledge eviction on pin
+Keep OpenSeek cursor bounds within the effective viewport across all renderers
+Show local consumers how to resynchronize dropped and reordered patch callbacks
+Read clipped records in the pinned MoonetUI logs example and restore the filtered selection
+Check growing JS edits against stored text independently of preview overrides
+Measure full widget paints separately from width probes on real and synthetic rows
+Verify MoonReflow 0.3.2 across hosts, package consumers and navigation contracts
+Recognize the Windows SDK when processor variables are missing and retest clean installs
+Record paired 0.3.2 reviews and distinguish supplemental trials from the full suite
