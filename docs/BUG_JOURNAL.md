@@ -1,5 +1,11 @@
 # Defects discovered during development
 
+## 0.4.0 · Selection preview and archive checks
+
+In the browser reader, the layout replaced direction controls with placeholders while the copy preview kept the original marks. On commit `3fc25c6`, a selection spanning an emoji, a tab, ordinary controls, U+200F, U+202E and U+2069 reached the preview with three invisible marks still present. The browser now replaces the same control characters as the layout, preserving the tab and the hard line break. The MoonBit source selection still returns the original text. The viewer suite also simulates a denied clipboard write and checks focus and full selection for manual copying.
+
+A disposable report with a plain event total one below the sum of its runs previously passed the 0.4.0 audit. The audit now reconciles the counts and reads the host, browser, pilot and CI records. Run `python -B tools/audit_controls.py` to replay the 17 negative controls. Offline record checks do not query GitHub.
+
 ## 0.4.0 candidate — source coordinates across the package boundary
 
 The first JS bridge tried to create an `@flow.Anchor` with a record literal.

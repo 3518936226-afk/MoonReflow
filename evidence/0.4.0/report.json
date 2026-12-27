@@ -17,331 +17,331 @@
       "id": "version",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.831
+      "seconds": 1.181
     },
     {
       "id": "node",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.222
+      "seconds": 0.095
     },
     {
       "id": "format",
       "status": "PASS",
       "exit": 0,
-      "seconds": 4.005
+      "seconds": 4.158
     },
     {
       "id": "unicode",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.712
+      "seconds": 0.661
     },
     {
       "id": "contracts",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.527
+      "seconds": 3.162
     },
     {
       "id": "test-js",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.691
+      "seconds": 2.663
     },
     {
       "id": "test-wasm-gc",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.424
+      "seconds": 1.431
     },
     {
       "id": "test-wasm",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.835
+      "seconds": 1.987
     },
     {
       "id": "gcc",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.131
+      "seconds": 0.073
     },
     {
       "id": "native-windows",
       "status": "PASS",
       "exit": 0,
-      "seconds": 75.779
+      "seconds": 76.589
     },
     {
       "id": "bridge",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.792
+      "seconds": 1.491
     },
     {
       "id": "emoji",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.222
+      "seconds": 0.315
     },
     {
       "id": "utf8",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.226
+      "seconds": 3.35
     },
     {
       "id": "foreign",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.177
+      "seconds": 0.199
     },
     {
       "id": "certificates",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.599
+      "seconds": 1.688
     },
     {
       "id": "slices",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.726
+      "seconds": 0.801
     },
     {
       "id": "paint",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.802
+      "seconds": 1.794
     },
     {
       "id": "transport",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.54
+      "seconds": 0.551
     },
     {
       "id": "standalone",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.259
+      "seconds": 0.187
     },
     {
       "id": "js-api",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.354
+      "seconds": 0.341
     },
     {
       "id": "cli",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.992
+      "seconds": 4.307
     },
     {
       "id": "selection",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.907
+      "seconds": 1.059
     },
     {
       "id": "ring",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.66
+      "seconds": 1.693
     },
     {
       "id": "tsc-version",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.815
+      "seconds": 0.657
     },
     {
       "id": "typecheck",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.334
+      "seconds": 1.972
     },
     {
       "id": "packaged-consumer",
       "status": "PASS",
       "exit": 0,
-      "seconds": 14.479
+      "seconds": 12.268
     },
     {
       "id": "doc-examples",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.341
+      "seconds": 2.019
     },
     {
       "id": "moonetui",
       "status": "PASS",
       "exit": 0,
-      "seconds": 47.516
+      "seconds": 37.009
     },
     {
       "id": "terminal-replay",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.316
+      "seconds": 0.249
     },
     {
       "id": "terminal-chromium",
       "status": "PASS",
       "exit": 0,
-      "seconds": 7.834
+      "seconds": 6.167
     },
     {
       "id": "terminal-firefox",
       "status": "PASS",
       "exit": 0,
-      "seconds": 9.379
+      "seconds": 8.95
     },
     {
       "id": "terminal-webkit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 7.029
+      "seconds": 6.508
     },
     {
       "id": "openseek",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.793
+      "seconds": 2.845
     },
     {
       "id": "host-rejection",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.286
+      "seconds": 3.363
     },
     {
       "id": "styled-oracle",
       "status": "PASS",
       "exit": 0,
-      "seconds": 33.722
+      "seconds": 32.55
     },
     {
       "id": "replay-source-before",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.616
+      "seconds": 0.572
     },
     {
       "id": "replay-interrupted-cr",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.482
+      "seconds": 0.426
     },
     {
       "id": "replay-partial",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.494
+      "seconds": 0.415
     },
     {
       "id": "oracle-history",
       "status": "PASS",
       "exit": 0,
-      "seconds": 32.161
+      "seconds": 27.236
     },
     {
       "id": "oracle-scroll",
       "status": "PASS",
       "exit": 0,
-      "seconds": 19.587
+      "seconds": 18.134
     },
     {
       "id": "oracle-projection",
       "status": "PASS",
       "exit": 0,
-      "seconds": 7.895
+      "seconds": 7.13
     },
     {
       "id": "oracle-directory",
       "status": "PASS",
       "exit": 0,
-      "seconds": 73.314
+      "seconds": 75.036
     },
     {
       "id": "oracle-partial",
       "status": "PASS",
       "exit": 0,
-      "seconds": 46.13
+      "seconds": 33.533
     },
     {
       "id": "oracle-alternate",
       "status": "PASS",
       "exit": 0,
-      "seconds": 25.086
+      "seconds": 23.265
     },
     {
       "id": "mutations",
       "status": "PASS",
       "exit": 0,
-      "seconds": 122.859
+      "seconds": 122.334
     },
     {
       "id": "bench-run",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.813
+      "seconds": 3.948
     },
     {
       "id": "bench-fit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 7.239
+      "seconds": 7.244
     },
     {
       "id": "bench-interactive",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.814
+      "seconds": 3.016
     },
     {
       "id": "bench-host",
       "status": "PASS",
       "exit": 0,
-      "seconds": 12.917
+      "seconds": 13.478
     },
     {
       "id": "bench-paint-host",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.52
+      "seconds": 2.113
     },
     {
       "id": "palette",
       "status": "PASS",
       "exit": 0,
-      "seconds": 5.671
+      "seconds": 4.682
     },
     {
       "id": "viewer",
       "status": "PASS",
       "exit": 0,
-      "seconds": 14.22
+      "seconds": 13.451
     },
     {
       "id": "browser-firefox",
       "status": "PASS",
       "exit": 0,
-      "seconds": 22.28
+      "seconds": 26.903
     },
     {
       "id": "browser-webkit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 17.655
+      "seconds": 19.903
     },
     {
       "id": "release-labels",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.501
+      "seconds": 0.505
     }
   ],
   "tests": {
@@ -461,8 +461,8 @@
   },
   "assets": {
     "MoonReflow.html": {
-      "sha256": "f2c23478666906e9ce0e013beaf60bbc23a6289e3994f399db88be2f85fc15eb",
-      "bytes": 434994
+      "sha256": "88c1e565535d227f09fc485131851f97afd57df01c16a1d5efa268a7642b5388",
+      "bytes": 435124
     },
     "lib/index.mjs": {
       "sha256": "7e95526aa1adda7839f39d662b0aa9b6075a494057c01b9714d52cb5b1612411",
@@ -927,7 +927,7 @@
       "keyboard, lookup, seek and invalidation",
       "byte-split SGR file, styled pin across resize, literal tags and trailing incomplete control",
       "UTF-8 import, neutralized controls, literal markup, atomic rejection",
-      "reverse source selection survives resize and append; clipboard preview neutralizes controls",
+      "reverse source selection survives resize and append, neutralizes direction controls and supports manual copy",
       "grapheme hit and atomic line edit",
       "million-line cancellation, first view, exact indexing and both endpoints",
       "five additional viewport sizes, keyboard and touch contexts"
@@ -956,8 +956,8 @@
     ],
     "chromium": "160.0.8195.19",
     "touchViewportOnly": false,
-    "live_sample": "本机生成并写入 1,000,000 行用时 1115 ms，含界面让出时间。可以直接跳到源行 500,000。",
-    "live_index": "目录已就绪。本轮构建耗时 2613.9 ms，含界面让出时间，已从本帧扫描统计中分开。",
+    "live_sample": "本机生成并写入 1,000,000 行用时 805 ms，含界面让出时间。可以直接跳到源行 500,000。",
+    "live_index": "目录已就绪。本轮构建耗时 2596.2 ms，含界面让出时间，已从本帧扫描统计中分开。",
     "page_errors": 0,
     "external_requests": 0
   },
@@ -972,7 +972,7 @@
         "keyboard, lookup, seek and invalidation",
         "byte-split SGR file, styled pin across resize, literal tags and trailing incomplete control",
         "UTF-8 import, neutralized controls, literal markup, atomic rejection",
-        "reverse source selection survives resize and append; clipboard preview neutralizes controls",
+        "reverse source selection survives resize and append, neutralizes direction controls and supports manual copy",
         "grapheme hit and atomic line edit",
         "million-line cancellation, first view, exact indexing and both endpoints",
         "five additional viewport sizes, keyboard and touch contexts"
@@ -1001,8 +1001,8 @@
       ],
       "firefox": "162.0",
       "touchViewportOnly": true,
-      "live_sample": "本机生成并写入 1,000,000 行用时 787 ms，含界面让出时间。可以直接跳到源行 500,000。",
-      "live_index": "目录已就绪。本轮构建耗时 3955.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
+      "live_sample": "本机生成并写入 1,000,000 行用时 813 ms，含界面让出时间。可以直接跳到源行 500,000。",
+      "live_index": "目录已就绪。本轮构建耗时 4677.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
       "page_errors": 0,
       "external_requests": 0
     },
@@ -1016,7 +1016,7 @@
         "keyboard, lookup, seek and invalidation",
         "byte-split SGR file, styled pin across resize, literal tags and trailing incomplete control",
         "UTF-8 import, neutralized controls, literal markup, atomic rejection",
-        "reverse source selection survives resize and append; clipboard preview neutralizes controls",
+        "reverse source selection survives resize and append, neutralizes direction controls and supports manual copy",
         "grapheme hit and atomic line edit",
         "million-line cancellation, first view, exact indexing and both endpoints",
         "five additional viewport sizes, keyboard and touch contexts"
@@ -1045,8 +1045,8 @@
       ],
       "webkit": "27.2",
       "touchViewportOnly": false,
-      "live_sample": "本机生成并写入 1,000,000 行用时 813 ms，含界面让出时间。可以直接跳到源行 500,000。",
-      "live_index": "目录已就绪。本轮构建耗时 3088.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
+      "live_sample": "本机生成并写入 1,000,000 行用时 829 ms，含界面让出时间。可以直接跳到源行 500,000。",
+      "live_index": "目录已就绪。本轮构建耗时 3638.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
       "page_errors": 0,
       "external_requests": 0
     }

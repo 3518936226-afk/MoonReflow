@@ -32,6 +32,14 @@ PROBES_032 = [
 
 
 PROBES_040 = [
+    ('report.json', b'"frames": 671690', b'"frames": 671689'),
+    ('report.json', b'"events": 105000', b'"events": 104999'),
+    ('report.json', b'"comparison_cases": 697', b'"comparison_cases": 0'),
+    ('report.json', b'"page_errors": 0', b'"page_errors": 1'),
+    ('report.json', b'"executed": true', b'"executed": false'),
+    ('moonetui/result.json', b'"frames": 13', b'"frames": 12'),
+    ('pilot.json', b'"moduleSHA256": "', b'"moduleSHA256": "wrong'),
+    ('ci.json', b'"result": "success"', b'"result": "failure"'),
     ('report.json', b'"module_sha256": "', b'"module_sha256": "wrong'),
     ('report.json', b'"id": "selection"', b'"id": "missing"'),
     ('report.json', b'"js": 150', b'"js": 149'),

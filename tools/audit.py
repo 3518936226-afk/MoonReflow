@@ -137,6 +137,41 @@ def host_checks(read, report):
     print('PASS host rejection, widget tests and ring totals')
 
 
+def check_replays(base, report):
+    # Cross-check independent files as well as totals within the full report.
+    def read(name):
+        return json.loads((base / name).read_bytes())
+
+    plain, styled = report['oracles'], report['styled']
+    check(len(plain) == 6 and sum(s['events'] for s in plain) == report['frames'] and
+          all(s['status'] == 'PASS' and s['events'] == s['steps'] * s['cases'] ==
+              sum(s['distribution'].values()) for s in [*plain, styled]), 'oracle events')
+    check(styled['moduleSHA256'] == report['assets']['lib/index.mjs']['sha256'], 'styled bundle')
+    for engine, result in [('chromium', report['browser']),
+                           ('firefox', report['otherBrowsers']['firefox']),
+                           ('webkit', report['otherBrowsers']['webkit'])]:
+        check(result.get(engine) and result['status'] == 'PASS' and result['offline'] and
+              result['page_errors'] == result['external_requests'] == 0 and
+              len(result['checks']) >= 10, engine)
+
+    tui, seek, rejection = read('moonetui/result.json'), report['openseek'], report['hostRejection']
+    check(tui == report['moonetui'] and tui['status'] == 'PASS' and tui['frames'] == 13, 'MoonetUI')
+    check(seek['passed'] == 19 and seek['comparison_cases'] == 697, 'OpenSeek')
+    check(rejection['status'] == 'PASS' and
+          all(rejection[k]['executed'] and rejection[k]['passed'] and rejection[k]['exit'] == 0
+              for k in ('moonetui', 'openseek')), 'host rejection')
+    pilot = read('pilot.json')
+    check(pilot['moduleSHA256'] == tui['moduleSHA256'] and pilot['pilotTests'] == 9 and
+          pilot['logReaderTests'] == dict.fromkeys(['js', 'wasm-gc', 'wasm'], 19), 'pilot')
+    jobs = read('ci.json')['jobs']
+    for name in ('verification', 'windows-native', 'macos-native'):
+        job = jobs[name]
+        check(job['result'] == 'success' and
+              job['passed'] == dict.fromkeys(['js', 'wasm-gc', 'wasm', 'native'], 150), name)
+    check(jobs['verification']['starter_zip_tested'] and
+          jobs['verification']['native_trace_matches_js'], 'CI integration')
+
+
 def audit_selection(base, report, kit, archive):
     """Check the 0.4 candidate's local runs separately from the 0.3.2 archive."""
     check(report['status']=='PASS' and report['module_sha256']==module_hash(), 'source')
@@ -148,6 +183,7 @@ def audit_selection(base, report, kit, archive):
            'release-labels'} <= stages, 'candidate coverage')
     check(report['tests']==dict.fromkeys(['js','wasm','wasm-gc','native-windows-synchronous'],150),
           'core suite')
+    check_replays(base, report)
     lib=report['consumer']['moduleSHA256']
     check(report['moonetui']['moduleSHA256']==report['examples']['moduleSHA256']==lib, 'package')
     check(report['consumer']['readerSHA256']==sha(ROOT/'examples/consumer/main.mbt'), 'consumer')

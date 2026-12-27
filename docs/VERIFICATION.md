@@ -12,7 +12,7 @@ python -B tools/mutate.py --selection --out work/check040/selection-mutants.json
 node bench/selection.mjs work/check040/kit/lib/index.mjs
 ```
 
-源码中可用 `python -B tools/audit.py` 复核本版归档，或传入 `--kit` 和 `--archive` 比对离线包目录和库 ZIP。运行 `python -B tools/audit_controls.py` 会在临时副本中逐次改动摘要、测试数量、错误位置等字段，检查 9 种错误能否被识别。该命令不修改原始记录。
+源码中可用 `python -B tools/audit.py` 复核本版归档，或传入 `--kit` 和 `--archive` 比对离线包目录和库 ZIP。运行 `python -B tools/audit_controls.py` 会在临时副本中逐次改动摘要、测试数量、错误位置等字段，检查 17 种错误能否被识别，覆盖差分事件数、浏览器异常、双宿主结果、接入包摘要与 CI 记录。校验脚本只比对已存记录，最新云端作业仍需按提交号查询。该命令不修改原始记录。
 
 浏览器用测试替身捕获写入剪贴板的参数，不接触真实剪贴板。独立字素对照使用 Node 的 `Intl.Segmenter` 枚举混合样本的全部端点对。
 

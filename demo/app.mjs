@@ -308,7 +308,8 @@ byId('selectText').onclick=()=>{
 byId('previewText').onclick=()=>{
   const raw=state.doc.selectedText(...state.selection);
   if(raw===null){message('选区已失效，请重新选择。');return}
-  const text=raw.replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g,'�');
+  // Mirror layout.mbt's control set, retaining the source tabs and hard line breaks.
+  const text=raw.replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/g,'�');
   byId('copyValue').value=text;
   setText('copyStatus',text===raw?'':'已将控制字符替换为 �。');
   openHelp('copyPanel','复制选区');

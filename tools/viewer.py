@@ -151,12 +151,12 @@ def run(file,out,stress,engine='chromium'):
             assert loc('readRows .cell[data-style="2"]').count()>12
             click('sample')
             ok('byte-split SGR file, styled pin across resize, literal tags and trailing incomplete control')
-            payload='a\r\nb\r\n👩🏽‍💻\tX\x1b\x00\n<em>转义</em>'
+            payload='a\r\nb\r\n👩🏽‍💻\tX\x1b\x00\u200f\u202e\u2069\n<em>转义</em>'
             loc('file').set_input_files({'name':'中文 日志.txt','mimeType':'text/plain','buffer':payload.encode()})
             expect(loc('docTitle')).to_have_text('中文 日志.txt')
             expect(loc('readRows em')).to_have_count(0)
-            expect(loc('readRows')).to_contain_text('X??')
-            assert loc('readRows .r[data-line]').all_text_contents()==['a','b','👩🏽‍💻  X??','<em>转义</em>']
+            expect(loc('readRows')).to_contain_text('X?????')
+            assert loc('readRows .r[data-line]').all_text_contents()==['a','b','👩🏽‍💻  X?????','<em>转义</em>']
             loc('file').set_input_files({'name':'bad.txt','mimeType':'text/plain','buffer':b'\xe4\xb8'})
             expect(loc('notice')).to_contain_text('不完整')
             expect(loc('docTitle')).to_have_text('中文 日志.txt')
@@ -169,17 +169,24 @@ def run(file,out,stress,engine='chromium'):
             click('appendOne')
             expect(loc('readRows .selected').last).to_have_text('<')
             click('previewText')
-            expect(loc('copyValue')).to_have_value('👩🏽‍💻\tX��\n<')
+            expect(loc('copyValue')).to_have_value('👩🏽‍💻\tX�����\n<')
             expect(loc('copyStatus')).to_contain_text('控制字符')
             # Capture the browser request without reading or replacing the user's clipboard.
             t.evaluate("""()=>Object.defineProperty(navigator,'clipboard',{configurable:true,
                 value:{writeText:async text=>{window.copied=text}}})""")
             click('writeCopy')
             expect(loc('copyStatus')).to_have_text('已复制。')
-            assert t.evaluate('()=>window.copied')=='👩🏽‍💻\tX��\n<'
+            assert t.evaluate('()=>window.copied')=='👩🏽‍💻\tX�����\n<'
+            # A denied write should leave the whole preview selected for manual copy.
+            t.evaluate("""()=>Object.defineProperty(navigator,'clipboard',{configurable:true,
+                value:{writeText:async()=>{throw Error('denied')}}})""")
+            click('writeCopy')
+            expect(loc('copyStatus')).to_contain_text('快捷键')
+            assert loc('copyValue').evaluate('''el=>document.activeElement===el &&
+                el.selectionStart===0 && el.selectionEnd===el.value.length''')
             t.evaluate('()=>delete navigator.clipboard')
             click('close')
-            ok('reverse source selection survives resize and append; clipboard preview neutralizes controls')
+            ok('reverse source selection survives resize and append, neutralizes direction controls and supports manual copy')
             loc('readRows .r[data-line="2"] .cell').first.click()
             expect(loc('readRows .picked')).to_have_text('👩🏽‍💻')
             click('editLine');loc('inputLine').fill('分\n行');click('saveLine')
