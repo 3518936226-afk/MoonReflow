@@ -1,5 +1,15 @@
 # Defects discovered during development
 
+## 0.4.0 candidate — source coordinates across the package boundary
+
+The first JS bridge tried to create an `@flow.Anchor` with a record literal.
+MoonBit rejected that code with 4036 and 4033 because clients can read the
+record but cannot construct it directly. The public constructor now takes a
+line and UTF-16 offset without scrolling. Retention and offsets are checked
+when extracting the selected text. The bridge build, TypeScript checks and
+the packaged consumer cover this boundary. The older `compile.txt` fixture
+used to test duplicate locations concerns the separate `Match` type.
+
 ## R1 • Width leaked from the provisional last cluster
 
 * Source before the fix: local commit `4e277bb`. An independent review proposed a counterexample. The original tests checked only visible text.

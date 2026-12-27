@@ -1,0 +1,41 @@
+{
+  "moduleSHA256": "1271756f69002654d9fd530a88802b9bca4a8e24d4fd0889a2f0d4a1a4e23447",
+  "registry": "b303432a88aae87433e03fcb8309f7daa28d07f7",
+  "officialPackages": 26,
+  "moonetui": {
+    "version": "0.6.1",
+    "sha256": "822bec31f9fd0a0cfd801d85bcd8242beba5e2ca0c7adfd81c4abef98148623d"
+  },
+  "targets": {
+    "js": {
+      "tests": 14,
+      "upstreamLogs": 1,
+      "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+    },
+    "wasm-gc": {
+      "tests": 14,
+      "upstreamLogs": 1,
+      "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+    },
+    "wasm": {
+      "tests": 14,
+      "upstreamLogs": 1,
+      "trace": "0f623b45adc2dec30c79222cf08774f8eb0d5e1fe909ccdabfea3b18a1f144ed"
+    }
+  },
+  "xterm": "6.0.0",
+  "frames": 13,
+  "reader": {
+    "snapshot": {
+      "repo": "https://github.com/moonbitstack/moonetui",
+      "commit": "0a1f67c535a1b45ed4f5f2655f33d8c3825a9d88",
+      "sha256": "7d287271641bc6e677c0bc6865605f869aca419af8d1d41596722777cdaf9649"
+    },
+    "sha256": "acf591974f55adb0839c04f6eb4235880874d19daa975a6a657d481ebe61e0b9",
+    "nonTTY": "Open this example in an interactive terminal: node ReadLogs.cjs"
+  },
+  "status": "PASS",
+  "warnings": [
+    "Warning: Package `moonbitstack/moonbase/internal` depends on experimental package `moonbitlang/core/simd`. Set `options(\"allow-experimental-packages\": [\"moonbitlang/core/simd\"])` in the importing package's moon.pkg to acknowledge this dependency."
+  ]
+}

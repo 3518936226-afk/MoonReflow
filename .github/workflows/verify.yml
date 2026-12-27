@@ -41,11 +41,20 @@ jobs:
           npm ci --prefix work/typetools --ignore-scripts --no-audit --no-fund
       - name: Fetch pinned MoonetUI and xterm.js archives
         run: python -B tools/moonetui.py --fetch
+      - name: Check stored evidence and reject modified copies
+        run: python -B tools/audit_controls.py
       - name: Check core, consumers, browser, external models and cost invariants
         run: >-
           python -B tools/verify.py --exact --full --typecheck
           --native stock --viewer --extra-browser firefox --extra-browser webkit
           --moonetui work/moonetui-cache --out work/ci
+      - name: Reject off-by-one mistakes in source selections
+        run: |
+          export MOON_HOME="$GITHUB_WORKSPACE/work/sdk"
+          export PATH="$MOON_HOME/bin:$PATH"
+          python -B tools/mutate.py --selection --out work/ci/selection-mutants.json
+      - name: Check filtered and original records in the bundled TUI
+        run: node tools/context_tty.mjs work/ci/moonetui/xterm.mjs work/ci/kit/ReadLogs.cjs
       - name: Build and check LogReader and the offline MoonetUI comparison
         run: python -B tools/pilot.py --out work/pilot
       - name: Verify CLI screen cells after resize and return to a duplicate diagnostic

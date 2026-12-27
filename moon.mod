@@ -1,6 +1,6 @@
 name = "3518936226-afk/moonreflow"
 
-version = "0.3.2"
+version = "0.4.0"
 
 readme = "README.md"
 

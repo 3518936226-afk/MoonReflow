@@ -234,3 +234,14 @@ pub fn Viewport::scroll(self : Viewport, delta : Int32) -> Unit {
   let offset = self.index(line).start(next.row)
   ignore(self.pin(line~, offset~))
 }
+
+///|
+/// Rebuild a source coordinate without moving a reader. Offsets are UTF-16
+/// units. The consuming viewport checks line retention and offset bounds.
+pub fn Anchor::Anchor(
+  line~ : Int32,
+  offset~ : Int32,
+  at~ : Int32 = 0,
+) -> Anchor {
+  { line, offset, at, }
+}

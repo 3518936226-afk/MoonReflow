@@ -13,18 +13,32 @@ pub fn InspectLog::new(screen : @logs.Screen) -> InspectLog {
 }
 
 ///|
-fn InspectLog::open(self : InspectLog, size : @geom.Size) -> Bool {
+fn InspectLog::open(
+  self : InspectLog,
+  size : @geom.Size,
+  context~ : Bool,
+) -> Bool {
   let visible = self.tail.visible()
   if visible.is_empty() {
     return false
   }
+  // The cursor indexes the filtered list. Map it back once, even when
+  // several records have exactly the same message.
+  let selected = visible[self.tail.cursor]
+  let (indices, line) = if context {
+    let start = (selected - 10).max(0)
+    let end = (selected + 11).min(self.tail.lines.length())
+    (Array::makei(end - start, i => start + i), selected - start)
+  } else {
+    (visible, self.tail.cursor)
+  }
   let view = @flow.Viewport(width=size.width, height=size.height)
-  for i, idx in visible {
+  for i, idx in indices {
     let line = self.tail.lines[idx]
     if i > 0 {
       view.append("\n")
     }
-    let mark = if i == self.tail.cursor { ">" } else { " " }
+    let mark = if idx == selected { ">" } else { " " }
     let level = match line.level {
       Info => "INFO"
       Warn => "WARN"
@@ -32,10 +46,11 @@ fn InspectLog::open(self : InspectLog, size : @geom.Size) -> Bool {
     }
     view.append("\{mark} \{line.number} \{line.at} \{level} \{line.text}")
   }
-  // The last record follows the end, including its wrapped continuation.
-  // For older records keep tail context if they are already in the frame.
-  let line = self.tail.cursor
-  if line != view.last_line() {
+  // Center the chosen record in context mode. The filtered snapshot keeps
+  // tail-following for the final record and pins earlier selections.
+  if context {
+    let _ = view.pin(line~, at=size.height / 2)
+  } else if line != view.last_line() {
     let at = match view.locate(line~, offset=0) {
       Some(cell) => cell.row
       None => 0
@@ -76,8 +91,8 @@ pub impl @widget.Widget for InspectLog with fn handle(self, ctx, msg) {
   if msg is Key(key) && ctx.focused && key.mods.is_none() {
     match (self.reader, key.code) {
       (Some(_), Enter | Escape) => self.reader = None
-      (None, Enter) if !self.tail.typing =>
-        if !self.open(ctx.size) {
+      (None, Enter | Char(99)) if !self.tail.typing =>
+        if !self.open(ctx.size, context=key.code is Char(99)) {
           return false
         }
       _ => return self.active().handle(ctx, msg)

@@ -138,7 +138,10 @@ function makeRow(row,box,y,choose){
     node.tabIndex=0;
     node.setAttribute('role','button');
     node.setAttribute('aria-label','固定源行 '+(row.line+1)+' '+row.text.slice(0,200));
-    node.addEventListener('click',e=>choose(Number(node.dataset.y),Number(e.target.dataset.col??0)));
+    node.addEventListener('click',e=>{
+      if(e.target===node&&node.parentElement.classList.contains('selecting'))return;
+      choose(Number(node.dataset.y),Number(e.target.dataset.col??0));
+    });
     node.addEventListener('keydown',e=>{
       if(e.key==='Enter'||e.key===' '){
         e.preventDefault();e.stopPropagation();choose(Number(node.dataset.y),0,true);
@@ -258,6 +261,14 @@ function visibleAt(rows,box){
 }
 function pinAt(y,col,keyboard=false){
   const v=state.doc;
+  if(state.selection && state.selection.length<2){
+    const a=v.hit(y,col);
+    if(!a){message('请选择有文字的位置。');return}
+    state.selection.push(a);
+    paintSelection();
+    message(state.selection.length===1?'已选起点，可翻页后点选终点。':'已选中两端之间的原文。点“复制选区”预览。');
+    return;
+  }
   refresh(()=>{
     const a=v.hit(y,col);
     if(a)v.pin(a.line,a.offset,a.at);
@@ -266,6 +277,53 @@ function pinAt(y,col,keyboard=false){
   if(keyboard)byId('readRows').children[y].focus({preventScroll:true});
   message('已记住原文位置。缩放或追加记录时，蓝色标记会跟随原文。');
 }
+// Endpoints live in the source. Recompute only their visible cell boxes
+// when a patched row moves or the viewport is resized.
+function paintSelection(){
+  const el=byId('readRows'), selection=state.selection;
+  el.querySelectorAll('.selected').forEach(cell=>cell.classList.remove('selected'));
+  el.classList.toggle('selecting',!!selection && selection.length<2);
+  byId('selectText').setAttribute('aria-pressed',String(!!selection));
+  setText('selectText',selection?'取消选区':'选取原文');
+  byId('previewText').hidden=selection?.length!==2;
+  if(!selection?.length)return;
+  const [a,b=a]=[...selection].sort((u,v)=>u.line-v.line||u.offset-v.offset);
+  const start=state.doc.locate(a.line,a.offset),end=state.doc.locate(b.line,b.offset);
+  state.rows.forEach((row,y)=>{
+    if(row.line<a.line||row.line>b.line||
+        (row.line===a.line&&row.end<=a.offset)||(row.line===b.line&&row.start>b.offset))return;
+    const left=start?.row===y?start.column:0;
+    const right=end?.row===y?end.column+end.columns:row.columns;
+    for(const cell of el.children[y].children){
+      const col=Number(cell.dataset.col);
+      if(col>=left&&col<right)cell.classList.add('selected');
+    }
+  });
+}
+byId('selectText').onclick=()=>{
+  state.selection=state.selection?null:[];
+  paintSelection();
+  message(state.selection?'请点选第一个字。可反向选择。':'已取消选区。');
+};
+byId('previewText').onclick=()=>{
+  const raw=state.doc.selectedText(...state.selection);
+  if(raw===null){message('选区已失效，请重新选择。');return}
+  const text=raw.replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g,'�');
+  byId('copyValue').value=text;
+  setText('copyStatus',text===raw?'':'已将控制字符替换为 �。');
+  openHelp('copyPanel','复制选区');
+  byId('copyValue').select();
+};
+byId('writeCopy').onclick=async()=>{
+  const field=byId('copyValue');
+  try{
+    await navigator.clipboard.writeText(field.value);
+    setText('copyStatus','已复制。');
+  }catch{
+    field.focus();field.select();
+    setText('copyStatus','请用系统复制快捷键或长按复制选中的文字。');
+  }
+};
 function refresh(action=()=>{},force=false) {
   if(!state||byId('reader').hidden)return;
   const t0=performance.now();
@@ -294,6 +352,11 @@ function refresh(action=()=>{},force=false) {
   }
   state.rows=fresh;
   state.patch=p;
+  if(state.selection?.some(a=>a.line<p.first)){
+    state.selection=null;
+    message('选区已离开保留范围，请重新选择。');
+  }
+  if(state.selection||byId('selectText').getAttribute('aria-pressed')==='true')paintSelection();
   const retained=p.last-p.first+1;
   setText('docSummary',state.kind+'　保留 '+fmt(retained)+' 行'+(p.first?'，已淘汰 '+fmt(p.first)+' 行':'')+(state.dirty?'　内存副本已更正':''));
   setText('readMode',p.anchor?'原文定位':'跟随最新');
@@ -332,7 +395,7 @@ function switchMode(read) {
 }
 function install(doc,title,kind,colored=false){
   state={doc,reader:colored?doc.styledReader():doc.reader(),h:rowsHigh(),rows:[],patch:null,kind,lastUnits:0,lastBuilds:0,
-    dirty:false,seq:0,lastMatch:null};
+    dirty:false,seq:0,lastMatch:null,selection:null};
   setText('docTitle',title);
   byId('query').value='';
   byId('viewer').scrollLeft=0;
@@ -413,7 +476,7 @@ byId('live').onclick=()=>{
 };
 function openHelp(which,title){
   stopComparison();stopAuto();
-  for(const id of ['instructions','licenses','editPanel'])byId(id).hidden=id!==which;
+  for(const id of ['instructions','licenses','editPanel','copyPanel'])byId(id).hidden=id!==which;
   setText('modalTitle',title);
   byId('modal').showModal();byId('modal').scrollTop=0;
 }
@@ -421,6 +484,7 @@ byId('guide').onclick=()=>openHelp('instructions','使用说明');
 byId('method').onclick=()=>openHelp('instructions','计算方法');
 byId('credits').onclick=()=>openHelp('licenses','开源许可');
 byId('close').onclick=()=>byId('modal').close();
+byId('modal').onclose=()=>{byId('copyValue').value=''};
 byId('editLine').onclick=()=>{
   const a=state.patch.anchor;
   if(!a)return;
@@ -437,7 +501,10 @@ byId('saveLine').onclick=()=>{
   const original=state.doc.source(line);
   if(original===entry){byId('modal').close();return}
   let success=false;
-  refresh(()=>{success=state.doc.edit(line,0,original.length,entry)});
+  refresh(()=>{
+    success=state.doc.edit(line,0,original.length,entry);
+    if(success)state.selection=null;
+  });
   if(success){
     state.lastMatch=null;state.dirty=true;
     byId('modal').close();

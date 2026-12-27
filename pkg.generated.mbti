@@ -21,6 +21,7 @@ pub struct Anchor {
   offset : Int32
   at : Int32
 }
+pub fn Anchor::Anchor(line~ : Int32, offset~ : Int32, at? : Int32) -> Self
 
 #derive(Eq, @debug.Debug)
 pub struct CellBox {
@@ -118,6 +119,7 @@ pub fn Viewport::row_number(Self, line~ : Int32, offset? : Int32) -> Int64?
 pub fn Viewport::rows(Self) -> Array[Row]
 pub fn Viewport::scroll(Self, Int32) -> Unit
 pub fn Viewport::seek_row(Self, Int64) -> Bool
+pub fn Viewport::selected_text(Self, Anchor, Anchor) -> String?
 pub fn Viewport::source(Self, Int32) -> String?
 pub fn Viewport::styled_rows(Self) -> Array[StyledRow]
 pub fn Viewport::total_rows(Self) -> Int64?

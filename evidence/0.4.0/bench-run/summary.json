@@ -1,0 +1,91 @@
+{
+  "baseline": "fe9f14ea7ba84a2be484bfc0ecfd1bb51eb542c8",
+  "revision": "bec02fa64bac35b23c847ea733ec40b426e875df4afb61066b7799d6eef1911f",
+  "runs": 1,
+  "lines": {
+    "ascii": {
+      "frames_sha256": "b0abeae33543a4fc5fb935536c6fdbdaa2a046447fb5681c3803d555c1aebf72",
+      "base": {
+        "first_ms": 23.009,
+        "first_resize_ms": 17.199,
+        "resize_p50_ms": 15.21,
+        "resize_p95_ms": 15.977,
+        "append_p50_ms": 0.087,
+        "first_heap_bytes": 7226176,
+        "steady_heap_bytes": 7328056,
+        "peak_rss_KiB": 65044
+      },
+      "current": {
+        "first_ms": 8.293,
+        "first_resize_ms": 0.449,
+        "resize_p50_ms": 0.12,
+        "resize_p95_ms": 0.219,
+        "append_p50_ms": 0.093,
+        "first_heap_bytes": 7163888,
+        "steady_heap_bytes": 7307232,
+        "peak_rss_KiB": 60844
+      }
+    },
+    "mixed": {
+      "frames_sha256": "7837eb161f7df34972b9197b5b0a0560a7526f0775fef3b861ed4372f10659e4",
+      "base": {
+        "first_ms": 13.801,
+        "first_resize_ms": 11.08,
+        "resize_p50_ms": 9.373,
+        "resize_p95_ms": 10.007,
+        "append_p50_ms": 0.113,
+        "first_heap_bytes": 8533800,
+        "steady_heap_bytes": 8427128,
+        "peak_rss_KiB": 69120
+      },
+      "current": {
+        "first_ms": 15.241,
+        "first_resize_ms": 18.56,
+        "resize_p50_ms": 0.245,
+        "resize_p95_ms": 0.457,
+        "append_p50_ms": 0.135,
+        "first_heap_bytes": 8774880,
+        "steady_heap_bytes": 15283840,
+        "peak_rss_KiB": 72000
+      }
+    }
+  },
+  "scale": {
+    "small": {
+      "lines": 1000,
+      "units": 53999,
+      "ingest_ms": 1.813,
+      "generation_ms": 0.295,
+      "wall_to_frame_ms": 5.421,
+      "first_frame_ms": 3.296,
+      "index_ms": 2.436,
+      "physicalRows": 1000,
+      "ingest_Munits_s": 29.784,
+      "cold_stats": {
+        "units": 1484,
+        "builds": 28
+      },
+      "pin_and_frame": {
+        "p50_ms": 0.074,
+        "p95_ms": 0.226
+      },
+      "resize_and_frame": {
+        "p50_ms": 0.07,
+        "p95_ms": 0.114
+      },
+      "same_frame": {
+        "p50_ms": 0.04,
+        "p95_ms": 0.082
+      },
+      "seek_and_frame": {
+        "p50_ms": 0.094,
+        "p95_ms": 0.132
+      },
+      "indexed_peak_KiB": 65156,
+      "retained_heap_bytes": 6381176,
+      "indexed_heap_bytes": 6942776
+    }
+  },
+  "status": "PASS",
+  "profile": "quick"
+}

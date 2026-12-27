@@ -116,7 +116,12 @@
 <div id="seekPanel" hidden><label for="seek">屏幕行 <output id="seekValue"></output></label><input type="range" id="seek" min="1" value="1"></div>
 </aside>
 </div>
-<div class="benchfoot"><span id="feedback" role="status">单击一个字固定位置，滚动或使用方向键翻阅。</span><button id="editLine" class="link">更正选中行</button></div>
+<div class="benchfoot"><span id="feedback" role="status">单击一个字固定位置，滚动或使用方向键翻阅。</span>
+<div class="selectionTools">
+<button id="selectText" class="link" aria-pressed="false">选取原文</button>
+<button id="previewText" class="link" hidden>复制选区</button>
+<button id="editLine" class="link">更正选中行</button>
+</div></div>
 </div>
 <p class="caption">在本机处理 UTF-8 文件。界面行号从 1 开始，UTF-16 偏移从 0 开始。更正只保存在当前文档的内存副本中。</p>
 </section>
@@ -130,11 +135,18 @@
 <p>MoonReflow 存储源行号、行内 UTF-16 偏移和期望屏幕行。改宽度后，先找到包含该偏移的行，再向前补齐。在文档开头行数不足时，标记会向上移动。</p>
 <p>点击 MoonReflow 窗口中的文字可在当前列宽重新设定两边的起点。位置偏差是标记相对起始屏幕行的实际距离。比较只涉及定位策略。</p>
 <h3>阅读自己的文件</h3>
+<p>点“选取原文”，再依次点选首字和末字。可以反向选、翻页或调整宽度。点“复制选区”预览文本，自动折行会合并，原文行之间保留换行。更正原文或端点被淘汰后请重新选择。</p>
 <p>选择“打开文件”导入 UTF-8 文本，单个文件限 64 MiB，每行限 1,048,576 个 UTF-16 单元，只保留最近 1,000,000 行。历史淘汰可能导致位置丢失。关闭页面后数据清空。</p>
 <p>滚轮、方向键和 Page Up / Down 用于翻阅。End 跟随最新输出。更正选中行只会修改本地内存。查找区分大小写，支持跨软换行的原文片段。</p>
 <p>在日志阅读器中选择“导入彩色日志”可解析 ANSI 前景色和粗体。搜索、定位和更正使用去除受支持颜色指令后的文字。更正整行会清除这一行的颜色。未识别的指令会保留在原文中，显示时替换控制字符。</p>
 <p>当前更新统计一次操作至生成增量数据的时间，包含 JavaScript 与 JSON 开销，绘制和后台建索引另计。扫描量统计传入排版器的源单元。屏幕复用允许一次竖向平移。</p>
-<p>宽度按终端格计算，字体回退可能改变实际字形。本工具展示普通文本，禁用控制指令，未实现 ANSI 样式、词法断行和双向重排。</p>
+<p>宽度按终端格计算，字体回退可能改变实际字形。彩色日志支持部分 ANSI 前景色与粗体。未实现光标控制、词法断行和双向重排。</p>
+</div>
+<div id="copyPanel" hidden>
+<label for="copyValue">按原文换行，保留制表符和行尾空格</label>
+<textarea id="copyValue" rows="6" wrap="off" readonly spellcheck="false"></textarea>
+<button id="writeCopy" class="primary">复制到剪贴板</button>
+<p id="copyStatus" role="status"></p>
 </div>
 <div id="editPanel" hidden><label for="inputLine">替换这一整行的原文</label><textarea id="inputLine" rows="5" maxlength="65536" spellcheck="false"></textarea><p id="editMessage" role="alert"></p><button class="primary" id="saveLine">保存到内存</button></div>
 <pre id="licenses" hidden><!--licenses--></pre>

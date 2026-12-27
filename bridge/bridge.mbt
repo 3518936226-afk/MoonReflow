@@ -72,6 +72,26 @@ pub fn source(v : @flow.Viewport, line : Int32) -> String {
 }
 
 ///|
+#export_name("selectedText")
+pub fn selected_text(
+  v : @flow.Viewport,
+  line_a : Int32,
+  offset_a : Int32,
+  line_b : Int32,
+  offset_b : Int32,
+) -> String {
+  guard int32(line_a) && int32(offset_a) && int32(line_b) && int32(offset_b) else {
+    return "null"
+  }
+  let a = @flow.Anchor(line=line_a, offset=offset_a)
+  let b = @flow.Anchor(line=line_b, offset=offset_b)
+  match v.selected_text(a, b) {
+    Some(text) => Json(text).stringify()
+    None => "null"
+  }
+}
+
+///|
 #export_name("sourceLength")
 pub fn source_length(v : @flow.Viewport, line : Int32) -> Int32 {
   guard int32(line) else { return -1 }

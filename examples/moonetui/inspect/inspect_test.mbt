@@ -78,4 +78,72 @@ test "Enter on an empty result stays with the host" {
   }
   press(w, ctx, Enter)
   assert_false(w.handle(ctx, Key(@event.Key::of(Enter))))
+  assert_false(w.handle(ctx, Key(@event.Key::of(Char(99)))))
+}
+
+///|
+test "c opens original neighbors for one duplicate, then restores filtered selection" {
+  let screen = @logs.Screen::new()
+  let w : &@widget.Widget = @inspect.InspectLog::new(screen)
+  let size = @geom.Size::new(80, 24)
+  let ctx = @widget.Ctx::new(1, size, focused=true)
+  for ch in "/8412" {
+    press(w, ctx, Char(ch.to_int()))
+  }
+  press(w, ctx, Enter)
+  press(w, ctx, PageUp)
+  let cursor = screen.tail.cursor
+  let idx = screen.tail.visible()[cursor]
+  let selected = screen.tail.lines[idx]
+  let before = visible_text(w, size)
+  press(w, ctx, Char(99))
+  let expanded = visible_text(w, size)
+  assert_true(expanded.contains("job 8414"))
+  let marker = "> \{selected.number} \{selected.at}"
+  assert_true(expanded.contains(marker))
+  assert_true(visible_text(w, @geom.Size::new(18, 10)).contains(marker))
+  press(w, ctx, Home)
+  let all = visible_text(w, size)
+  for i in (idx - 11)..<(idx + 12) {
+    let line = screen.tail.lines[i]
+    @debug.assert_eq(
+      all.contains(" \{line.number} \{line.at} "),
+      i >= idx - 10 && i <= idx + 10,
+    )
+  }
+  press(w, ctx, End)
+  press(w, ctx, Escape)
+  @debug.assert_eq(screen.tail.cursor, cursor)
+  @debug.assert_eq(screen.tail.query, "8412")
+  @debug.assert_eq(visible_text(w, size), before)
+}
+
+///|
+test "c respects file edges and is ordinary text when typing" {
+  let screen = @logs.Screen::new()
+  let w : &@widget.Widget = @inspect.InspectLog::new(screen)
+  let size = @geom.Size::new(80, 16)
+  let ctx = @widget.Ctx::new(1, size, focused=true)
+  let edges : Array[@event.KeyCode] = [Home, End]
+  for key in edges {
+    press(w, ctx, key)
+    press(w, ctx, Char(99))
+    let selected = if key is Home { 1 } else { 200 }
+    assert_true(visible_text(w, size).contains("> \{selected} "))
+    press(w, ctx, Home)
+    let records = visible_text(w, size)
+    if key is Home {
+      assert_true(records.contains(" 11 18:00:20 "))
+      assert_false(records.contains(" 12 18:00:22 "))
+    } else {
+      assert_true(records.contains(" 190 18:06:18 "))
+      assert_false(records.contains(" 189 18:06:16 "))
+    }
+    press(w, ctx, Enter)
+  }
+  for ch in "/cache" {
+    press(w, ctx, Char(ch.to_int()))
+  }
+  @debug.assert_eq(screen.tail.query, "cache")
+  assert_true(w.caret(size) is Some(_))
 }

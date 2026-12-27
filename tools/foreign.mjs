@@ -29,11 +29,17 @@ run('fractional cell and line',()=>{
 run('all foreign coordinate calls reject non-Int32',()=>{
   const v=make();m.append(v,'abc\ndef');m.measure(v,10);
   const initial=m.frame(v);
+  assert.equal(JSON.parse(m.selectedText(v,1,1,0,1)),'bc\nde');
   for(const n of [0.5,NaN,Infinity,-Infinity,2147483648,-2147483649,"0",true,null,undefined]) {
     assert.equal(m.edit(v,n,0,1,'Z'),false);assert.equal(m.edit(v,0,n,1,'Z'),false);
     assert.equal(m.pin(v,0,0,n),false);assert.equal(m.rank(v,n,0),-1);
     assert.equal(m.source(v,n),'null');assert.equal(m.sourceLength(v,n),-1);
     assert.equal(m.locate(v,0,n),'null');
+    for(let i=0;i<4;i++) {
+      const ends=[0,0,1,1];
+      ends[i]=n;
+      assert.equal(m.selectedText(v,...ends),'null');
+    }
     assert.equal(m.measure(v,n),false);assert.equal(m.tryAppend(v,'x',n),false);
     assert.throws(()=>m.resize(v,n,3));assert.throws(()=>m.scroll(v,n));
     assert.throws(()=>m.create(8,n,8,8,8,true));

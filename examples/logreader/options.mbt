@@ -3,7 +3,7 @@ pub let version_string : String = "0.1.2"
 
 ///|
 pub fn version_text() -> String {
-  "logreader \{version_string} (MoonReflow 0.3.2)\n"
+  "logreader \{version_string} (MoonReflow 0.4.0)\n"
 }
 
 ///|

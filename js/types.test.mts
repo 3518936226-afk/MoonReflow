@@ -7,6 +7,9 @@ view.append('Hello, 台北');
 const reader = view.reader();
 const hit: Anchor | null = view.hit(0, 1);
 if (hit) view.pin(hit.line, hit.offset, hit.at);
+const selected: string | null = hit && view.selectedText(hit, {line: 0, offset: 0});
+// @ts-expect-error a missing source offset does not identify a grapheme
+view.selectedText({line: 0}, {line: 0, offset: 1});
 const rows: Row[] = applyPatch([], reader.read());
 console.log(rows.map(row => row.text), wrap('测试'));
 if(view.measure(512)) {

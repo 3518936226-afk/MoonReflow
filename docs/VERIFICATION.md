@@ -1,4 +1,22 @@
-# 验证与复现 · 0.3.2
+# 验证与复现
+
+## 0.4.0 本地候选版
+
+使用下方列出的锁定工具和依赖。在源码根目录中运行下列命令，输出目录需为空或不存在。第二条命令仅测试选区故障，第一条的完整验证另有通用故障集。
+
+```sh
+python -B tools/verify.py --full --viewer --extra-browser firefox --extra-browser webkit --typecheck --moonetui work/moonetui-cache --out work/check040
+python -B tools/mutate.py --selection --out work/check040/selection-mutants.json
+node bench/selection.mjs work/check040/kit/lib/index.mjs
+```
+
+源码中可用 `python -B tools/audit.py` 复核本版归档，或传入 `--kit` 和 `--archive` 比对离线包目录和库 ZIP。运行 `python -B tools/audit_controls.py` 会在临时副本中逐次改动摘要、测试数量、错误位置等字段，检查 9 种错误能否被识别。该命令不修改原始记录。
+
+浏览器用测试替身捕获写入剪贴板的参数，不接触真实剪贴板。独立字素对照使用 Node 的 `Intl.Segmenter` 枚举混合样本的全部端点对。
+
+## 0.3.2 历史验证
+
+本节及后文的 0.3.2 校验操作应在对应历史提交运行。
 
 2026-12-20 本地候选版。[主报告](../evidence/0.3.2/report.json) 记录 Windows x64 的 52 个步骤，包含运行环境、阶段退出码、计时与产物摘要。另有 [同一库包的 Linux Native 运行](../evidence/0.3.2/linux-native.txt)。两套结果来自同一台电脑，不属于远程 CI 或第三方背书。
 

@@ -1,5 +1,7 @@
 # 来源和再分发说明
 
+- 0.4.0 的选区参考 [xterm.js 选择服务](https://github.com/xtermjs/xterm.js/blob/master/src/browser/services/SelectionService.ts) 合并视觉折行的行为，使用 MoonReflow 的源行坐标和字素扫描器独立实现。MoonetUI 示例参考 [Grafana Explore 的日志上下文](https://grafana.com/docs/grafana/latest/datasources/loki/query-editor/#show-log-context) 交互，以本地记录编号定位。两项均未移入上游源代码或新增运行依赖。
+
 - 本仓库原创部分采用 [Apache License 2.0](LICENSE)。编译后的浏览器和 JS 产物含由 MoonBit 工具链生成的运行时代码，保留 [MoonBit core 声明](NOTICE-MOONBIT)。SDK 本身未打入源码包。
 - Unicode 属性表和测试向量来自 [Unicode 17.0.0](https://www.unicode.org/Public/17.0.0/) 和 [Emoji 测试数据](https://www.unicode.org/Public/17.0.0/emoji/emoji-test.txt)。Unicode 数据适用 [Unicode 许可](LICENSE-UNICODE)。原始压缩输入保存在 fixtures，转换过程见 完整源码中的 `tools/unicode_data.py`。分簇参考 [UAX #29](https://www.unicode.org/reports/tr29/tr29-47.html)，宽度分类参考 [UAX #11](https://www.unicode.org/reports/tr11/tr11-44.html)，UTF-8 参考 [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629#section-4)。宽度选择和替换策略由本项目规定。
 - [OpenSeek](https://github.com/moonbitlang/openseek/tree/9b5f058a1642527a545d9e676281800f63c2ddab) 的局部测试源码及其 tty、displaytext、unicodewidth、unicode-segmentation 依赖仅用于离线验证。版本、来源、Apache-2.0 许可及文件摘要见 完整源码中的 `integration/openseek/lock.json`，原许可随 integration/openseek/sources.zip 保留。新增宿主清单和适配器由本项目提供。没有上游背书。

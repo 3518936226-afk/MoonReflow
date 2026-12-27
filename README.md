@@ -4,13 +4,15 @@
 
 MoonReflow 是给终端应用、日志阅读器和对话界面用的 MoonBit 库。把阅读位置固定到源行和字素，继续接收新内容，改宽后仍能找到同一个字。读完历史再回到最新一行。宿主拥有文本区域和绘制时机。
 
-**0.3.2** · Apache-2.0 · 核心无第三方运行依赖
+**0.4.0 本地候选版** · Apache-2.0 · 核心无第三方运行依赖
+
+**试试选区**　在本版离线阅读器中点“选取原文”，依次点选首字和末字。缩窄窗口或追加记录后再点“复制选区”，自动折行会合并，原文的换行仍然保留。MoonBit 用 `Viewport::selected_text`，JS 用 `selectedText`。[选区约定](docs/API.md#从两个屏幕位置取原文)
 
 [Mooncakes](https://mooncakes.io/docs/3518936226-afk/moonreflow) · [GitHub](https://github.com/3518936226-afk/MoonReflow) · [自动化测试](https://github.com/3518936226-afk/MoonReflow/actions/workflows/verify.yml) · [下载与发布记录](https://github.com/3518936226-afk/MoonReflow/releases)
 
 ## 在 MoonBit 项目中安装
 
-在包含 `moon.mod` 的模块根目录运行。
+下列命令安装已发布的 0.3.2。要验证新增选区，请用 0.4.0 本地库包和下文的 `moon.work` 方式。0.3.2 没有选区接口。
 
 ```sh
 moon update
@@ -29,6 +31,8 @@ moon add 3518936226-afk/moonreflow@0.3.2
 
 在离线包中打开 `TerminalReplay.html`，浏览器会把相同测试下两种组件实际发出的终端字节交给独立的 xterm.js。先切换 12 列与 4 列比较，再检查固定阅读位置时的追加、换色和淘汰。
 
+在本版 `ReadLogs.cjs` 中输入 `/8412`，按 Enter 确认筛选，再按 `c` 查看当前匹配前后各最多 10 条原始记录。按 Esc 回到原筛选和选中项。
+
 ## 先跑一个真实消费者
 
 已有锁定版 MoonBit、Python 和 Node 时，从完整源码根目录运行。请解压到独立目录，其他仓库的 Git 忽略规则可能影响打包。首次准备见源码中的 `docs/VERIFICATION.md`。
@@ -40,7 +44,7 @@ python -B tools/consumer.py --out work/first-consumer
 
 第二条命令先打包，再在独立的 `moon.work` 编译 `examples/consumer`。示例把“错”的三个字节拆成两包，检查超限退回后能原包重试。三个后端都应打印 `CI 错# / 4:ok`。再次运行请换一个空目录，或省略 `--out`。
 
-**只有库 ZIP 时**，在同一目录下将库解压成 `lib/`，把自己的模块放在 `reader/`。新建 `moon.work` 写入 `members = ["./lib", "./reader"]`。在调用方 `moon.mod` 的 `import` 中加入 `"3518936226-afk/moonreflow@0.3.2"`，在 `moon.pkg` 的 `import` 中加入 `"3518936226-afk/moonreflow" @flow`。在 `reader/` 下运行 `moon run . --target wasm-gc --frozen`。
+**只有库 ZIP 时**，在同一目录下将库解压成 `lib/`，把自己的模块放在 `reader/`。新建 `moon.work` 写入 `members = ["./lib", "./reader"]`。在调用方 `moon.mod` 的 `import` 中加入 `"3518936226-afk/moonreflow@0.4.0"`，在 `moon.pkg` 的 `import` 中加入 `"3518936226-afk/moonreflow" @flow`。在 `reader/` 下运行 `moon run . --target wasm-gc --frozen`。
 
 ```moonbit
 fn main {

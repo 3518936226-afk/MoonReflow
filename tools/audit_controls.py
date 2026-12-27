@@ -11,7 +11,7 @@ from contracts import ROOT
 from release_labels import version
 
 
-PROBES = [
+PROBES_032 = [
     ('richlog.json', b'"strips": 3', b'"strips": 2'),
     ('edit.json', b'"script":"', b'"script":"wrong'),
     ('build-log.json', b'"chunkBytes": 7', b'"chunkBytes": 8'),
@@ -31,10 +31,24 @@ PROBES = [
 ]
 
 
+PROBES_040 = [
+    ('report.json', b'"module_sha256": "', b'"module_sha256": "wrong'),
+    ('report.json', b'"id": "selection"', b'"id": "missing"'),
+    ('report.json', b'"js": 150', b'"js": 149'),
+    ('report.json', b'"readerSHA256": "', b'"readerSHA256": "wrong'),
+    ('selection.json', b'"librarySHA256": "', b'"librarySHA256": "wrong'),
+    ('selection.json', b'"line": 29', b'"line": 36'),
+    ('selection.json', b'Error: [4036]', b'Error: [4033]'),
+    ('mutation.json', b'"status": "killed"', b'"status": "survived"'),
+    ('selection-mutants.json', b'"status": "killed"', b'"status": "survived"'),
+]
+
+
 def control(folder):
     audit(folder)
     detected = []
-    for name, before, after in PROBES:
+    probes = {'0.3.2': PROBES_032, '0.4.0': PROBES_040}[version()]
+    for name, before, after in probes:
         path = folder / name
         original = path.read_bytes()
         changed = original.replace(before, after, 1)

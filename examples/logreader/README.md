@@ -1,6 +1,6 @@
-# logreader · 基于 MoonReflow 0.3.2 的流式日志阅读器
+# logreader · 基于 MoonReflow 0.4.0 的流式日志阅读器
 
-一个独立的 MoonBit 消费模块与 JS 命令行工具，仅依赖 `3518936226-afk/moonreflow@0.3.2`。无需 npm、联网或其他框架，不修改 0.3.2 任何公共接口，也不重写布局器。
+一个独立的 MoonBit 消费模块与 JS 命令行工具，仅依赖 `3518936226-afk/moonreflow@0.4.0`。无需 npm、联网或其他框架，使用公开接口和现有的布局器。
 
 它面向实际构建日志解决一个具体问题：**输出仍在追加、窗口变窄、同一错误反复出现时，依然固定在最初选中的那一处原文位置**。
 
@@ -8,7 +8,7 @@
 
 | 文件 | 作用 | 目标平台 |
 |---|---|---|
-| `moon.mod` | 模块清单，仅依赖 `3518936226-afk/moonreflow@0.3.2` | 通用 |
+| `moon.mod` | 模块清单，仅依赖 `3518936226-afk/moonreflow@0.4.0` | 通用 |
 | `moon.pkg` | 根包配置，导入 `moonreflow`、`ansi`、`stream` | `js` / `wasm-gc` / `wasm` |
 | `logreader.mbt` | 可复用的 `LogReader` 状态机（分块解码、首处锁定、改宽重排、反查、淘汰提示、JSON 与安全 TTY 渲染） | 通用 |
 | `options.mbt` | 纯 MoonBit 参数解析 `parse_args`、帮助文本与原始终端键位解码 `decode_keys` | 通用 |
@@ -18,12 +18,12 @@
 
 ## 从外部新项目构建与运行
 
-准备一个新目录，只包含解压后的 MoonReflow 0.3.2 库（`lib/`）与本模块（`logreader/`）：
+准备一个新目录，只包含解压后的 MoonReflow 0.4.0 库（`lib/`）与本模块（`logreader/`）：
 
 ```text
 work/
   moon.work
-  lib/          # 3518936226-afk/moonreflow@0.3.2 库包
+  lib/          # 3518936226-afk/moonreflow@0.4.0 库包
   logreader/    # 本日志阅读器模块
 ```
 
@@ -171,7 +171,7 @@ node ../_build/js/release/build/local/logreader/cli/cli.js --json -- -build.log
 
 ## 回滚方式
 
-本模块完全独立，未改动 `0.3.2` 库或仓库其他文件。如需回滚：
+本模块可以从工作区单独移除。
 
 1. 删除 `logreader/` 目录（以及在 `moon.work` 中移除 `"./logreader"` 成员项）。
 2. 如已构建临时产物，删除对应 `_build/` 输出即可。

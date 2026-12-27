@@ -10,7 +10,10 @@ fn main raise {
   }
   let screen = @logs.Screen::new()
   let help = @theme.line(w => {
-    @theme.keys([("Enter", "read/back"), ("q", "quit")], width=w)
+    @theme.keys(
+      [("Enter", "read/back"), ("c", "context"), ("q", "quit")],
+      width=w,
+    )
   })
   let root = @app.column(0, [
     @app.leaf(

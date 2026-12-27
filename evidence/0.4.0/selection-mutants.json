@@ -1,0 +1,89 @@
+{
+  "type": "synthetic hand-selected faults",
+  "backend": "js",
+  "sources": "d165c16d676d920e33d1d3c564900133eccb82e7305bc28ed73b4d3743f697de",
+  "control": {
+    "status": "passed",
+    "total": 150,
+    "failed": 0,
+    "witnesses": []
+  },
+  "mutants": [
+    {
+      "id": "S01",
+      "file": "selection.mbt",
+      "original": "if i > end {",
+      "replacement": "if i >= end {",
+      "intent": "lose the inclusive end at a cluster boundary",
+      "status": "killed",
+      "total": 150,
+      "failed": 9,
+      "witnesses": [
+        {
+          "location": "selection_test.mbt:11",
+          "name": "real hit selection omits soft wraps, includes wide/ZWJ/combining/surrogate clusters and supports reverse drag"
+        },
+        {
+          "location": "selection_test.mbt:38",
+          "name": "any UTF-16 unit inside an extended grapheme selects the whole cluster and ignores at"
+        },
+        {
+          "location": "selection_test.mbt:88",
+          "name": "empty lines and end-of-line insertion points behave consistently"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "file": "selection.mbt",
+      "original": "a.offset <= self.store.length(a.line)",
+      "replacement": "a.offset < self.store.length(a.line)",
+      "intent": "reject the empty end-of-line position",
+      "status": "killed",
+      "total": 150,
+      "failed": 2,
+      "witnesses": [
+        {
+          "location": "selection_test.mbt:88",
+          "name": "empty lines and end-of-line insertion points behave consistently"
+        },
+        {
+          "location": "selection_test.mbt:206",
+          "name": "evicted, out-of-bounds, edited and duplicate records never clamp or jump"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "file": "selection.mbt",
+      "original": "if i <= start {",
+      "replacement": "if i < start {",
+      "intent": "include the cluster before the first hit",
+      "status": "killed",
+      "total": 150,
+      "failed": 8,
+      "witnesses": [
+        {
+          "location": "selection_test.mbt:11",
+          "name": "real hit selection omits soft wraps, includes wide/ZWJ/combining/surrogate clusters and supports reverse drag"
+        },
+        {
+          "location": "selection_test.mbt:38",
+          "name": "any UTF-16 unit inside an extended grapheme selects the whole cluster and ignores at"
+        },
+        {
+          "location": "selection_test.mbt:88",
+          "name": "empty lines and end-of-line insertion points behave consistently"
+        }
+      ]
+    }
+  ],
+  "restored": {
+    "status": "passed",
+    "total": 150,
+    "failed": 0,
+    "witnesses": []
+  },
+  "killed": 3,
+  "status": "PASS"
+}

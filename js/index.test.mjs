@@ -7,6 +7,47 @@ const {Transcript,StreamError,wrap,columns,boundaries,applyPatch,palette,styleId
 const {orderedReader} = await import(new URL('./ordered-example.mjs',entry));
 const bytes = s => new TextEncoder().encode(s);
 
+test('two screen hits select the underlying text across resize, duplicates and retention',()=>{
+  const v=new Transcript({width:5,height:8,keepLines:4,ansi:true});
+  const line='A中\u{1f469}\u200d\u{1f4bb} file.mbt:136:24  ';
+  v.push(bytes('\x1b[31m'+line+'\x1b[0m\r\n\r\nZ'));
+  assert.ok(v.pin(0,1));
+  const a=v.hit(0,2), b=v.locate(2,0);
+  assert.ok(a&&b);
+  const end=v.hit(b.row,b.column);
+  const want=line.slice(1)+'\n\nZ';
+  assert.equal(v.selectedText(end,a),want);
+  v.resize(2,2);
+  v.append('\n'+line);
+  assert.equal(v.selectedText(a,end),want);
+  v.append('\nnew');
+  assert.equal(v.selectedText(a,end),null);
+  assert.equal(v.selectedText(end,{line:3,offset:100}),null);
+  assert.throws(()=>v.selectedText(end,{line:3,offset:0.5}),RangeError);
+});
+
+test('every UTF-16 endpoint pair agrees with Intl.Segmenter on a mixed source',()=>{
+  const lines=['e\u0301👩🏽‍💻\t','', '🇨🇳中\x1b\x00  ',''];
+  const v=new Transcript({width:1,height:2});
+  v.append(lines.join('\r\n'));
+  const seg=new Intl.Segmenter('en',{granularity:'grapheme'});
+  const points=[];
+  let base=0;
+  for(const [line,s] of lines.entries()){
+    for(const {segment,index} of seg.segment(s)){
+      const start=base+index, end=start+segment.length;
+      for(let k=0;k<segment.length;k++)points.push({line,offset:index+k,start,end});
+    }
+    base+=s.length;
+    points.push({line,offset:s.length,start:base,end:base});
+    base++;
+  }
+  const raw=lines.join('\n');
+  for(const a of points)for(const b of points){
+    assert.equal(v.selectedText(a,b),raw.slice(Math.min(a.start,b.start),Math.max(a.end,b.end)));
+  }
+});
+
 test('pin, resize, locate, search and exact seek preserve source identity',()=>{
   const v = new Transcript({width:5,height:3});
   v.append('A📎\nx1\nline is long\n中文👋\nend');

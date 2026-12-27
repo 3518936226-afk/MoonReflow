@@ -4,7 +4,7 @@ import {createReadStream} from 'node:fs';
 import {once} from 'node:events';
 import {Transcript} from '../js/index.mjs';
 
-const VERSION = '0.3.2';
+const VERSION = '0.4.0';
 const HELP = `MoonReflow ${VERSION} · UTF-8 transcript viewer
 Usage: node moonreflow.mjs [options] [file | -]
 Default: read stdin or a file and print the last visible rows.

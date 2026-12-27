@@ -84,6 +84,12 @@ fn main {
     abort("wrong colors across wrap")
   }
   println(painted[0].row.text + " / " + painted[1].row.text)
+  let first = log.hit(row=0, column=4).unwrap()
+  let last = log.hit(row=1, column=3).unwrap()
+  log.resize(width=3, height=1)
+  if log.selected_text(last, first) != Some("错#4:ok") {
+    abort("selection must exclude SGR and visual line breaks")
+  }
   println(
     "row0 cols=\{painted[0].row.columns}, units=\{painted[0].row.end - painted[0].row.start}",
   )

@@ -137,10 +137,46 @@ def host_checks(read, report):
     print('PASS host rejection, widget tests and ring totals')
 
 
+def audit_selection(base, report, kit, archive):
+    """Check the 0.4 candidate's local runs separately from the 0.3.2 archive."""
+    check(report['status']=='PASS' and report['module_sha256']==module_hash(), 'source')
+    runs=report['stages']
+    stages={s['id'] for s in runs}
+    check(len(stages)==len(runs) and all(s['status']=='PASS' and s['exit']==0 for s in runs), 'stages')
+    check({'contracts','selection','typecheck','packaged-consumer','doc-examples','moonetui',
+           'mutations','bench-paint-host','viewer','browser-firefox','browser-webkit',
+           'release-labels'} <= stages, 'candidate coverage')
+    check(report['tests']==dict.fromkeys(['js','wasm','wasm-gc','native-windows-synchronous'],150),
+          'core suite')
+    lib=report['consumer']['moduleSHA256']
+    check(report['moonetui']['moduleSHA256']==report['examples']['moduleSHA256']==lib, 'package')
+    check(report['consumer']['readerSHA256']==sha(ROOT/'examples/consumer/main.mbt'), 'consumer')
+    for target in ('js','wasm','wasm-gc'):
+        check(report['moonetui']['targets'][target]['tests']==14, target)
+    data=json.loads((base/'selection.json').read_bytes())
+    check(data['librarySHA256']==report['assets']['lib/index.mjs']['sha256'], 'selection bundle')
+    check(data['cases']==report['selection'] and
+          [(c['line'],c['code']) for c in data['cases']]==[(29,'Error: [4036]'),(36,'Error: [4033]')],
+          'duplicate source addresses')
+    for file, count in [('mutation.json',40),('selection-mutants.json',3)]:
+        m=json.loads((base/file).read_bytes())
+        check(m['status']=='PASS' and m['control']==m['restored'] and
+              len(m['mutants'])==m['killed']==count and
+              all(case['status']=='killed' and case['failed']>0 for case in m['mutants']), file)
+    if archive:
+        check(sha(archive)==lib, archive)
+    if kit:
+        for path, asset in report['assets'].items():
+            check(sha(kit/path)==asset['sha256'], path)
+    print('PASS stored 0.4.0 candidate, source selection and package references')
+
+
 def audit(base, kit=None, archive=None):
     def read(rel):
         return json.loads((base / rel).read_bytes())
     report = read('report.json')
+    if release_version()=='0.4.0':
+        return audit_selection(base, report, kit, archive)
     stages = report['stages']
     # The archived 0.3.2 run predates the addition of the public repository URL.
     # Check that exact field, then compare all other module bytes with the historical digest.

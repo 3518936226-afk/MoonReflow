@@ -1,0 +1,383 @@
+{
+  "moduleSHA256": "1271756f69002654d9fd530a88802b9bca4a8e24d4fd0889a2f0d4a1a4e23447",
+  "pilotTests": 9,
+  "logReaderTests": {
+    "js": 19,
+    "wasm-gc": 19,
+    "wasm": 19
+  },
+  "compile.txt": {
+    "ok": true,
+    "viewport_height": 5,
+    "anchor_row": 0,
+    "target_line": 29,
+    "target_offset": 0,
+    "initial_records": 221,
+    "appended_records": 2,
+    "widths": [
+      80,
+      36,
+      20,
+      80
+    ],
+    "phases": [
+      {
+        "phase": "start",
+        "width": 80,
+        "records": 221,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 32,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": false,
+          "resubmitted_records": 0,
+          "extra_reposition_ops": 0,
+          "fixed_scroll_drift": 0
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 29,
+          "hit_offset": 0,
+          "row_line": 29,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      },
+      {
+        "phase": "append",
+        "width": 80,
+        "records": 223,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 32,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": false,
+          "resubmitted_records": 0,
+          "extra_reposition_ops": 0,
+          "fixed_scroll_drift": 0
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 29,
+          "hit_offset": 0,
+          "row_line": 29,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      },
+      {
+        "phase": "narrow_36",
+        "width": 36,
+        "records": 223,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 56,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": true,
+          "resubmitted_records": 223,
+          "extra_reposition_ops": 1,
+          "fixed_scroll_drift": 24
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 29,
+          "hit_offset": 0,
+          "row_line": 29,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      },
+      {
+        "phase": "narrow_20",
+        "width": 20,
+        "records": 223,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 78,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": true,
+          "resubmitted_records": 223,
+          "extra_reposition_ops": 1,
+          "fixed_scroll_drift": 46
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 29,
+          "hit_offset": 0,
+          "row_line": 29,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      },
+      {
+        "phase": "restore_80",
+        "width": 80,
+        "records": 223,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 32,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": true,
+          "resubmitted_records": 223,
+          "extra_reposition_ops": 1,
+          "fixed_scroll_drift": 0
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 29,
+          "hit_offset": 0,
+          "row_line": 29,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      }
+    ],
+    "summary": {
+      "all_fair": true,
+      "append_only_tie": true,
+      "rich_log_all_aligned": true,
+      "reflow_log_all_aligned": true,
+      "rich_log_rewrites": 3,
+      "rich_log_resubmitted_records": 669,
+      "rich_log_extra_reposition_ops": 3,
+      "rich_log_fixed_scroll_drifted_phases": 2,
+      "reflow_log_pins": 1,
+      "reflow_log_resubmitted_records": 0,
+      "reflow_log_extra_reposition_ops": 0,
+      "reflow_log_total_fallbacks": 0,
+      "cost_note": "counts host-side resubmitted records and reposition ops only; not underlying CPU work or speed"
+    }
+  },
+  "history.txt": {
+    "ok": true,
+    "viewport_height": 5,
+    "anchor_row": 0,
+    "target_line": 50,
+    "target_offset": 0,
+    "initial_records": 98,
+    "appended_records": 2,
+    "widths": [
+      80,
+      36,
+      20,
+      80
+    ],
+    "phases": [
+      {
+        "phase": "start",
+        "width": 80,
+        "records": 98,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 75,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": false,
+          "resubmitted_records": 0,
+          "extra_reposition_ops": 0,
+          "fixed_scroll_drift": 0
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 50,
+          "hit_offset": 0,
+          "row_line": 50,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      },
+      {
+        "phase": "append",
+        "width": 80,
+        "records": 100,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 75,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": false,
+          "resubmitted_records": 0,
+          "extra_reposition_ops": 0,
+          "fixed_scroll_drift": 0
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 50,
+          "hit_offset": 0,
+          "row_line": 50,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      },
+      {
+        "phase": "narrow_36",
+        "width": 36,
+        "records": 100,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 141,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": true,
+          "resubmitted_records": 100,
+          "extra_reposition_ops": 1,
+          "fixed_scroll_drift": 66
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 50,
+          "hit_offset": 0,
+          "row_line": 50,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      },
+      {
+        "phase": "narrow_20",
+        "width": 20,
+        "records": 100,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 244,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": true,
+          "resubmitted_records": 100,
+          "extra_reposition_ops": 1,
+          "fixed_scroll_drift": 169
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 50,
+          "hit_offset": 0,
+          "row_line": 50,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      },
+      {
+        "phase": "restore_80",
+        "width": 80,
+        "records": 100,
+        "fair": true,
+        "clamped": false,
+        "rich_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "scroll_offset": 75,
+          "screen_verified": true,
+          "clamped": false,
+          "rewrote": true,
+          "resubmitted_records": 100,
+          "extra_reposition_ops": 1,
+          "fixed_scroll_drift": 0
+        },
+        "reflow_log": {
+          "aligned": true,
+          "screen_row": 0,
+          "screen_col": 0,
+          "hit_line": 50,
+          "hit_offset": 0,
+          "row_line": 50,
+          "row_start": 0,
+          "screen_verified": true,
+          "verify_note": "ok",
+          "clamped": false,
+          "fallback_spans": 0
+        }
+      }
+    ],
+    "summary": {
+      "all_fair": true,
+      "append_only_tie": true,
+      "rich_log_all_aligned": true,
+      "reflow_log_all_aligned": true,
+      "rich_log_rewrites": 3,
+      "rich_log_resubmitted_records": 300,
+      "rich_log_extra_reposition_ops": 3,
+      "rich_log_fixed_scroll_drifted_phases": 2,
+      "reflow_log_pins": 1,
+      "reflow_log_resubmitted_records": 0,
+      "reflow_log_extra_reposition_ops": 0,
+      "reflow_log_total_fallbacks": 0,
+      "cost_note": "counts host-side resubmitted records and reposition ops only; not underlying CPU work or speed"
+    }
+  }
+}

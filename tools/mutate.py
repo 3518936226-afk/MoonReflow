@@ -48,6 +48,12 @@ MUTANTS=[
  ('M39','paint_host.mbt','last_break.0 > 0','last_break.0 > len','lose the prefix before a giant last cluster'),
  ('M40','navigation.mbt','at < 0 {\n    return false','at < 0 {\n    self.evicted = false\n    return false','clear eviction on a rejected pin'),
 ]
+SELECTION_MUTANTS = [
+ ('S01','selection.mbt','if i > end {','if i >= end {','lose the inclusive end at a cluster boundary'),
+ ('S02','selection.mbt','a.offset <= self.store.length(a.line)','a.offset < self.store.length(a.line)','reject the empty end-of-line position'),
+ ('S03','selection.mbt','if i <= start {','if i < start {','include the cluster before the first hit'),
+]
+
 def run_tests(base,log):
     with log.open('wb') as output:
         proc=subprocess.run(['moon','test','--target','js','--frozen','-d'],cwd=base,stdout=output,stderr=subprocess.STDOUT,timeout=140)
@@ -62,7 +68,7 @@ def run_tests(base,log):
     else:status='tool_error'
     return dict(status=status,total=tests,failed=failed,witnesses=[dict(location=f,name=t) for f,t in cases[:3]])
 
-def campaign(dest):
+def campaign(dest,mutants=MUTANTS):
     work=ROOT/'work'
     work.mkdir(exist_ok=True)
     tmp=Path(tempfile.mkdtemp(prefix='mutations-',dir=work))
@@ -80,7 +86,7 @@ def campaign(dest):
     control=run_tests(base,tmp/'control.log')
     if control['status']!='passed':raise RuntimeError(('original failed',control,tmp))
     report={'type':'synthetic hand-selected faults','backend':'js','sources':digest.hexdigest(),'control':control,'mutants':[]}
-    for name,file,old,new,why in MUTANTS:
+    for name,file,old,new,why in mutants:
         p=base/file
         text=p.read_text('utf8')
         if text.count(old)!=1:raise AssertionError((name,'unique target required'))
@@ -93,13 +99,15 @@ def campaign(dest):
         print(name,result['status'],result['failed'],flush=True)
     report['restored']=run_tests(base,tmp/'restored.log')
     report['killed']=sum(q['status']=='killed' for q in report['mutants'])
-    ok=report['killed']==len(MUTANTS) and report['restored']==control
+    ok=report['killed']==len(mutants) and report['restored']==control
     report['status']='PASS' if ok else 'FAIL'
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n','utf8',newline='\n')
-    print(report['status'],report['killed'],'/',len(MUTANTS),'raw logs:',tmp)
+    print(report['status'],report['killed'],'/',len(mutants),'raw logs:',tmp)
     if not ok:raise SystemExit(1)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--out',type=Path,default=ROOT/'work/mutations.json')
-    campaign(p.parse_args().out)
+    p.add_argument('--selection',action='store_true',help='run only the source-selection fault cases')
+    args=p.parse_args()
+    campaign(args.out, SELECTION_MUTANTS if args.selection else MUTANTS)

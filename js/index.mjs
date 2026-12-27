@@ -111,6 +111,10 @@ export class Transcript {
   reader(options) { return this.#reader(engine.screen,engine.update,options); }
   styledReader(options) { return this.#reader(engine.styledScreen,engine.styledUpdate,options); }
   source(line) { return parsed(engine.source(this.#v,integer(line,'line'))); }
+  selectedText(a,b) {
+    return parsed(engine.selectedText(this.#v,integer(a.line,'line'),integer(a.offset,'offset'),
+      integer(b.line,'line'),integer(b.offset,'offset')));
+  }
   find(needle,{line,offset=0,maxLines=MAX}={}) {
     return parsed(engine.find(this.#v,text(needle),line===undefined?-1:integer(line,'line'),
       integer(offset,'offset'),integer(maxLines,'maxLines')));

@@ -83,6 +83,9 @@ export class Transcript {
   styledReader(options?: {allowShift?: boolean}): Reader<StyledRow>;
   reader(options?: {allowShift?: boolean}): Reader;
   source(line: number): string | null;
+  /** Include both hit graphemes in source order. LF separates hard lines.
+   * Raw retained text may contain control characters. Invalid or evicted endpoints return null. */
+  selectedText(a: Pick<Anchor, 'line' | 'offset'>, b: Pick<Anchor, 'line' | 'offset'>): string | null;
   find(needle: string, options?: Search): Span | null;
   pin(line: number, offset?: number, at?: number): boolean;
   hit(row: number, column: number): Anchor | null;

@@ -56,7 +56,7 @@ def run(a):
     def tests(target):
         log=stage('test-'+target,'moon','test','--target',target,'--frozen','-d')
         m=re.search(r'Total tests: (\d+), passed: (\d+), failed: (\d+)',log)
-        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<141:raise ValueError(log[-500:])
+        if not m or m[1]!=m[2] or m[3]!='0' or int(m[1])<150:raise ValueError(log[-500:])
         report['tests'][target]=int(m[1])
     try:
         version=stage('version','moon','version','--all')
@@ -95,6 +95,10 @@ def run(a):
         stage('standalone','node','tools/bundle.mjs',kit)
         for key,script,target in [('js-api','js/index.test.mjs','lib/index.mjs'),('cli','bin/cli.test.mjs','moonreflow.mjs')]:
             stage(key,'node',script,kit/target)
+        selection=json.loads(stage('selection','node','bench/selection.mjs',kit/'lib/index.mjs'))
+        if selection['librarySHA256']!=sha(kit/'lib/index.mjs'):
+            raise ValueError('Selection checks ran against another library')
+        report['selection']=selection['cases']
         stage('ring','node','tools/ring.mjs',kit/'lib/index.mjs',out/'ring.json')
         report['ring']=read(out/'ring.json')
         if report['ring']['librarySHA256']!=sha(kit/'lib/index.mjs'):

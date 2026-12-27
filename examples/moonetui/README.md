@@ -10,6 +10,8 @@ Open a terminal and run `node ReadLogs.cjs` from the offline kit, or `node work/
 
 At 80 columns, type `/8412` and press Enter to apply the filter. Move up in the list, then press Enter again. The marker `>` identifies that match in a snapshot of the filtered records. The host owns the filter and caret. Its filter bar can clip in narrow windows. The reader follows the last record on open and pins an earlier selection. If space runs out below a pin, press Down to finish the record. The reader uses one hard line per sample and does not stream changes to the snapshot.
 
+Press **c** in the list to see up to ten original records before and after the selected match, including records hidden by the filter. Try `/8412`, Enter, Page Up, then **c**. Check the number next to `>`, resize the terminal, and press Esc or Enter to return to the same filtered selection. While typing a query, **c** remains ordinary text. Like the Enter view, context is a snapshot. It uses the selected record's original index so repeated messages stay distinct. This behavior was inspired by [Grafana's log context view](https://grafana.com/docs/grafana/latest/datasources/loki/query-editor/#show-log-context).
+
 This is a local integration with the [MoonetUI logs example](https://github.com/moonbitstack/moonetui/tree/0a1f67c535a1b45ed4f5f2655f33d8c3825a9d88/src/examples/logs). The host generates 200 sample records. [InspectLog](inspect/inspect.mbt) wraps the existing list widget. [The Node entry point](readlogs/main.mbt) supplies the terminal and a one-row key guide. To remove the reader, mount the upstream `screen.root` directly. The pinned source files in `integration/moonetui/logs.zip` supplement the registry package, which excludes the examples.
 
 ## Run the comparison
