@@ -1,0 +1,46 @@
+{
+  "commit": "0412afed790fe0d0b88081dd1bbd44338f1b36fa",
+  "run": "https://github.com/3518936226-afk/MoonReflow/actions/runs/52135211043",
+  "attempt": 1,
+  "completed_at": "2026-12-27T16:13:56Z",
+  "jobs": {
+    "verification": {
+      "runner": "ubuntu-24.04",
+      "job": "https://github.com/3518936226-afk/MoonReflow/actions/runs/52135211043/job/161211070122",
+      "result": "success",
+      "verify_stages": 54,
+      "passed": {
+        "js": 150,
+        "wasm-gc": 150,
+        "wasm": 150,
+        "native": 150
+      },
+      "native_trace_matches_js": true,
+      "starter_zip_tested": true
+    },
+    "macos-native": {
+      "runner": "macos-15",
+      "job": "https://github.com/3518936226-afk/MoonReflow/actions/runs/52135211043/job/161211070447",
+      "result": "success",
+      "verify_stages": 25,
+      "passed": {
+        "js": 150,
+        "wasm-gc": 150,
+        "wasm": 150,
+        "native": 150
+      }
+    },
+    "windows-native": {
+      "runner": "windows-2025",
+      "job": "https://github.com/3518936226-afk/MoonReflow/actions/runs/52135211043/job/161211070690",
+      "result": "success",
+      "verify_stages": 25,
+      "passed": {
+        "js": 150,
+        "wasm-gc": 150,
+        "wasm": 150,
+        "native": 150
+      }
+    }
+  }
+}

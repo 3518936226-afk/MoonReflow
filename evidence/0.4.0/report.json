@@ -17,331 +17,331 @@
       "id": "version",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.131
+      "seconds": 1.831
     },
     {
       "id": "node",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.065
+      "seconds": 0.222
     },
     {
       "id": "format",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.838
+      "seconds": 4.005
     },
     {
       "id": "unicode",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.327
+      "seconds": 0.712
     },
     {
       "id": "contracts",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.18
+      "seconds": 3.527
     },
     {
       "id": "test-js",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.129
+      "seconds": 2.691
     },
     {
       "id": "test-wasm-gc",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.634
+      "seconds": 1.424
     },
     {
       "id": "test-wasm",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.874
+      "seconds": 1.835
     },
     {
       "id": "gcc",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.037
+      "seconds": 0.131
     },
     {
       "id": "native-windows",
       "status": "PASS",
       "exit": 0,
-      "seconds": 37.539
+      "seconds": 75.779
     },
     {
       "id": "bridge",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.315
+      "seconds": 0.792
     },
     {
       "id": "emoji",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.134
+      "seconds": 0.222
     },
     {
       "id": "utf8",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.495
+      "seconds": 3.226
     },
     {
       "id": "foreign",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.107
+      "seconds": 0.177
     },
     {
       "id": "certificates",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.863
+      "seconds": 1.599
     },
     {
       "id": "slices",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.38
+      "seconds": 0.726
     },
     {
       "id": "paint",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.801
+      "seconds": 1.802
     },
     {
       "id": "transport",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.26
+      "seconds": 0.54
     },
     {
       "id": "standalone",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.1
+      "seconds": 0.259
     },
     {
       "id": "js-api",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.19
+      "seconds": 0.354
     },
     {
       "id": "cli",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.337
+      "seconds": 3.992
     },
     {
       "id": "selection",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.488
+      "seconds": 0.907
     },
     {
       "id": "ring",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.767
+      "seconds": 1.66
     },
     {
       "id": "tsc-version",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.164
+      "seconds": 0.815
     },
     {
       "id": "typecheck",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.644
+      "seconds": 2.334
     },
     {
       "id": "packaged-consumer",
       "status": "PASS",
       "exit": 0,
-      "seconds": 6.026
+      "seconds": 14.479
     },
     {
       "id": "doc-examples",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.166
+      "seconds": 2.341
     },
     {
       "id": "moonetui",
       "status": "PASS",
       "exit": 0,
-      "seconds": 21.924
+      "seconds": 47.516
     },
     {
       "id": "terminal-replay",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.157
+      "seconds": 0.316
     },
     {
       "id": "terminal-chromium",
       "status": "PASS",
       "exit": 0,
-      "seconds": 3.357
+      "seconds": 7.834
     },
     {
       "id": "terminal-firefox",
       "status": "PASS",
       "exit": 0,
-      "seconds": 4.749
+      "seconds": 9.379
     },
     {
       "id": "terminal-webkit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 4.873
+      "seconds": 7.029
     },
     {
       "id": "openseek",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.541
+      "seconds": 3.793
     },
     {
       "id": "host-rejection",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.739
+      "seconds": 3.286
     },
     {
       "id": "styled-oracle",
       "status": "PASS",
       "exit": 0,
-      "seconds": 12.327
+      "seconds": 33.722
     },
     {
       "id": "replay-source-before",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.277
+      "seconds": 0.616
     },
     {
       "id": "replay-interrupted-cr",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.282
+      "seconds": 0.482
     },
     {
       "id": "replay-partial",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.284
+      "seconds": 0.494
     },
     {
       "id": "oracle-history",
       "status": "PASS",
       "exit": 0,
-      "seconds": 11.842
+      "seconds": 32.161
     },
     {
       "id": "oracle-scroll",
       "status": "PASS",
       "exit": 0,
-      "seconds": 7.893
+      "seconds": 19.587
     },
     {
       "id": "oracle-projection",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.827
+      "seconds": 7.895
     },
     {
       "id": "oracle-directory",
       "status": "PASS",
       "exit": 0,
-      "seconds": 28.146
+      "seconds": 73.314
     },
     {
       "id": "oracle-partial",
       "status": "PASS",
       "exit": 0,
-      "seconds": 12.472
+      "seconds": 46.13
     },
     {
       "id": "oracle-alternate",
       "status": "PASS",
       "exit": 0,
-      "seconds": 8.822
+      "seconds": 25.086
     },
     {
       "id": "mutations",
       "status": "PASS",
       "exit": 0,
-      "seconds": 64.428
+      "seconds": 122.859
     },
     {
       "id": "bench-run",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.143
+      "seconds": 3.813
     },
     {
       "id": "bench-fit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 4.167
+      "seconds": 7.239
     },
     {
       "id": "bench-interactive",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.66
+      "seconds": 2.814
     },
     {
       "id": "bench-host",
       "status": "PASS",
       "exit": 0,
-      "seconds": 7.378
+      "seconds": 12.917
     },
     {
       "id": "bench-paint-host",
       "status": "PASS",
       "exit": 0,
-      "seconds": 1.437
+      "seconds": 2.52
     },
     {
       "id": "palette",
       "status": "PASS",
       "exit": 0,
-      "seconds": 2.901
+      "seconds": 5.671
     },
     {
       "id": "viewer",
       "status": "PASS",
       "exit": 0,
-      "seconds": 8.936
+      "seconds": 14.22
     },
     {
       "id": "browser-firefox",
       "status": "PASS",
       "exit": 0,
-      "seconds": 11.84
+      "seconds": 22.28
     },
     {
       "id": "browser-webkit",
       "status": "PASS",
       "exit": 0,
-      "seconds": 10.678
+      "seconds": 17.655
     },
     {
       "id": "release-labels",
       "status": "PASS",
       "exit": 0,
-      "seconds": 0.302
+      "seconds": 0.501
     }
   ],
   "tests": {
@@ -504,8 +504,8 @@
   "consumer": {
     "status": "PASS",
     "moduleFiles": 86,
-    "moduleBytes": 126600,
-    "moduleSHA256": "1271756f69002654d9fd530a88802b9bca4a8e24d4fd0889a2f0d4a1a4e23447",
+    "moduleBytes": 126878,
+    "moduleSHA256": "df64bf067de0cdbf129c1cbec82a45c181db2301b27e5be74867c9c28de4c924",
     "readerSHA256": "64ac4e30068250741b14f4127056179d0ae3818c7e8535873643a4a838b04111",
     "results": {
       "js": [
@@ -547,8 +547,8 @@
   "examples": {
     "status": "PASS",
     "moduleFiles": 86,
-    "moduleBytes": 126600,
-    "moduleSHA256": "1271756f69002654d9fd530a88802b9bca4a8e24d4fd0889a2f0d4a1a4e23447",
+    "moduleBytes": 126878,
+    "moduleSHA256": "df64bf067de0cdbf129c1cbec82a45c181db2301b27e5be74867c9c28de4c924",
     "results": {
       "moonbit": [
         "0",
@@ -569,11 +569,11 @@
       ],
       "json": 7
     },
-    "readmeSHA256": "e67e80ff4e66d196c8fe576ebe6dc0f079cb4c8468ba88b8ca74fecf0e3e2599",
+    "readmeSHA256": "7ac8fd885a07f751fc5c49e284359472a40e0ef3d99517bc7d9ae549a7ffb8bb",
     "bundleSHA256": "7e95526aa1adda7839f39d662b0aa9b6075a494057c01b9714d52cb5b1612411"
   },
   "moonetui": {
-    "moduleSHA256": "1271756f69002654d9fd530a88802b9bca4a8e24d4fd0889a2f0d4a1a4e23447",
+    "moduleSHA256": "df64bf067de0cdbf129c1cbec82a45c181db2301b27e5be74867c9c28de4c924",
     "registry": "b303432a88aae87433e03fcb8309f7daa28d07f7",
     "officialPackages": 26,
     "moonetui": {
@@ -909,7 +909,7 @@
   "killed": 40,
   "palette": {
     "html": "aaedeff7ee3a68f3e8a15c68ac42c3980965036a9146b145cfd717d539095117",
-    "module": "1271756f69002654d9fd530a88802b9bca4a8e24d4fd0889a2f0d4a1a4e23447",
+    "module": "df64bf067de0cdbf129c1cbec82a45c181db2301b27e5be74867c9c28de4c924",
     "widths": [
       1366,
       390
@@ -956,8 +956,8 @@
     ],
     "chromium": "160.0.8195.19",
     "touchViewportOnly": false,
-    "live_sample": "本机生成并写入 1,000,000 行用时 536 ms，含界面让出时间。可以直接跳到源行 500,000。",
-    "live_index": "目录已就绪。本轮构建耗时 1551.7 ms，含界面让出时间，已从本帧扫描统计中分开。",
+    "live_sample": "本机生成并写入 1,000,000 行用时 1115 ms，含界面让出时间。可以直接跳到源行 500,000。",
+    "live_index": "目录已就绪。本轮构建耗时 2613.9 ms，含界面让出时间，已从本帧扫描统计中分开。",
     "page_errors": 0,
     "external_requests": 0
   },
@@ -1001,8 +1001,8 @@
       ],
       "firefox": "162.0",
       "touchViewportOnly": true,
-      "live_sample": "本机生成并写入 1,000,000 行用时 348 ms，含界面让出时间。可以直接跳到源行 500,000。",
-      "live_index": "目录已就绪。本轮构建耗时 1865.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
+      "live_sample": "本机生成并写入 1,000,000 行用时 787 ms，含界面让出时间。可以直接跳到源行 500,000。",
+      "live_index": "目录已就绪。本轮构建耗时 3955.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
       "page_errors": 0,
       "external_requests": 0
     },
@@ -1045,8 +1045,8 @@
       ],
       "webkit": "27.2",
       "touchViewportOnly": false,
-      "live_sample": "本机生成并写入 1,000,000 行用时 494 ms，含界面让出时间。可以直接跳到源行 500,000。",
-      "live_index": "目录已就绪。本轮构建耗时 1723.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
+      "live_sample": "本机生成并写入 1,000,000 行用时 813 ms，含界面让出时间。可以直接跳到源行 500,000。",
+      "live_index": "目录已就绪。本轮构建耗时 3088.0 ms，含界面让出时间，已从本帧扫描统计中分开。",
       "page_errors": 0,
       "external_requests": 0
     }

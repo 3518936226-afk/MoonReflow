@@ -4,7 +4,15 @@
 
 Windows x64 本地执行了 JS、Wasm-GC、Wasm 及 MinGW Native 同步子集，每个目标通过同一套 150 项核心测试。MoonetUI 在前三个目标各通过 14 项组件测试和一项上游示例，另有 13 帧 xterm.js 回放。选区与复制的区别见[接入约定](API.md#从两个屏幕位置取原文)。
 
-[首轮线上验证](https://github.com/3518936226-afk/MoonReflow/actions/runs/52133469941)中，Ubuntu 24.04 与 Windows Server 2025 MSVC 对每个目标各运行 150 项核心测试，包含原版 Native。Linux 上还对照了 JS 与 Native 的终端输出。后续工作流加入 macOS Apple Silicon 和打包后接入示例。请在 [GitHub Actions](https://github.com/3518936226-afk/MoonReflow/actions/workflows/verify.yml) 核对具体提交的结果。MinGW 不代替 MSVC，浏览器引擎不代表实体手机。
+[三平台验证](https://github.com/3518936226-afk/MoonReflow/actions/runs/52135211043)使用提交 `0412afe`。每个平台各跑同一组 150 项核心测试，包含原版 Native。完整步骤和校验范围见[线上回执](../evidence/0.4.0/ci.json)。其他提交的状态见 [GitHub Actions](https://github.com/3518936226-afk/MoonReflow/actions/workflows/verify.yml)。
+
+| 平台 | 编译目标 | 另外验证的内容 |
+|---|---|---|
+| [Ubuntu 24.04 x86-64](https://github.com/3518936226-afk/MoonReflow/actions/runs/52135211043/job/161211070122) | JS、Wasm-GC、Wasm、Native | 三种无头浏览器、安装包和解压后的接入示例、宿主 Native 与 JS 终端轨迹 |
+| [Windows Server 2025 x64](https://github.com/3518936226-afk/MoonReflow/actions/runs/52135211043/job/161211070690) | JS、Wasm-GC、Wasm、MSVC Native | 公共 API、README 示例、独立包消费者和 JS 接口 |
+| [macOS 15 Apple Silicon](https://github.com/3518936226-afk/MoonReflow/actions/runs/52135211043/job/161211070447) | JS、Wasm-GC、Wasm、Native | 确认 arm64 架构，验证同一套接口、示例与消费者 |
+
+浏览器验证使用无头引擎与模拟剪贴板，手机真机和实际用户的系统授权仍需单独验证。
 
 ## 0.3.2 发布前的本地记录
 
