@@ -4,7 +4,7 @@
 
 MoonReflow 是给终端应用、日志阅读器和对话界面用的 MoonBit 库。把阅读位置固定到源行和字素，继续接收新内容，改宽后仍能找到同一个字。读完历史再回到最新一行。宿主拥有文本区域和绘制时机。
 
-**0.4.0 本地候选版** · Apache-2.0 · 核心无第三方运行依赖
+**0.4.0** · Apache-2.0 · 核心无第三方运行依赖
 
 **试试选区**　在本版离线阅读器中点“选取原文”，依次点选首字和末字。缩窄窗口或追加记录后再点“复制选区”，自动折行会合并，原文的换行仍然保留。MoonBit 用 `Viewport::selected_text`，JS 用 `selectedText`。[选区约定](docs/API.md#从两个屏幕位置取原文)
 
@@ -12,14 +12,14 @@ MoonReflow 是给终端应用、日志阅读器和对话界面用的 MoonBit 库
 
 ## 在 MoonBit 项目中安装
 
-下列命令安装已发布的 0.3.2。要验证新增选区，请用 0.4.0 本地库包和下文的 `moon.work` 方式。0.3.2 没有选区接口。
+在使用它的模块根目录安装。0.4.0 新增原文选区，已使用 0.3.2 的项目也需更新依赖。
 
 ```sh
 moon update
-moon add 3518936226-afk/moonreflow@0.3.2
+moon add 3518936226-afk/moonreflow@0.4.0
 ```
 
-在使用它的 `moon.pkg` 的 `import` 列表中加入 `"3518936226-afk/moonreflow" @flow`。下面的[完整示例](#先跑一个真实消费者)展示固定阅读位置、追加和改宽。只想试用阅读器时，可从 GitHub Releases 下载 Pilot 03，解压后用 Node.js 执行 `node LogReader.cjs --find 136:24 compile.txt`。
+在使用它的 `moon.pkg` 的 `import` 列表中加入 `"3518936226-afk/moonreflow" @flow`。下面的[完整示例](#先跑一个真实消费者)展示固定阅读位置、追加、改宽和反向选取。只想试用阅读器时，可从 [GitHub Releases](https://github.com/3518936226-afk/MoonReflow/releases/tag/v0.4.0) 下载 `MoonReflow-0.4.0-offline.zip`。解压后双击 `MoonReflow.html`，或在解压目录中运行 `node pilot/LogReader.cjs --find 136:24 compile.txt`。
 
 ## 一分钟体验
 
@@ -57,6 +57,10 @@ fn main {
   println(@flow.diff(before, v.rows()).updates.length()) // 0
   v.resize(width=4, height=3)
   println(v.rows()[1].text) // 中-Z
+  // 搜索结果的 end 不含末尾。选区的两个端点都包含所在字素。
+  let first = @flow.Anchor(line=hit.line, offset=hit.start)
+  let last = @flow.Anchor(line=hit.line, offset=hit.end - 1)
+  if v.selected_text(last, first) != Some("中-Z") { abort("selection") }
 }
 ```
 
@@ -87,4 +91,4 @@ node out/local/moonreflow.mjs --ansi --json out/local/sample.ansi
 
 [API 约定](docs/API.md) · [架构与行高证明](docs/ARCHITECTURE.md) · [已知限制](docs/LIMITATIONS.md) · [变更](CHANGELOG.md) · [来源与许可](THIRD_PARTY_NOTICES.md)
 
-完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.3.2/`。两套宿主均为本项目维护的接入验证，尚无可核验的第三方采用。各次提交的远端结果见 [GitHub Actions](https://github.com/3518936226-afk/MoonReflow/actions)。
+完整源码另含可重跑的 `tools/verify.py`、`docs/BENCHMARK.md`、`docs/BUG_JOURNAL.md`、`docs/ECOSYSTEM.md`、`docs/DEMO.md`、`CONTRIBUTING.md`、`FINAL_REVIEW.md` 与 `evidence/0.4.0/`。两套宿主均为本项目维护的接入验证，尚无可核验的第三方采用。各次提交的远端结果见 [GitHub Actions](https://github.com/3518936226-afk/MoonReflow/actions)。

@@ -48,6 +48,11 @@ jobs:
           python -B tools/verify.py --exact --full --typecheck
           --native stock --viewer --extra-browser firefox --extra-browser webkit
           --moonetui work/moonetui-cache --out work/ci
+      - name: Build the starter from the verified package and test its extracted contents
+        run: |
+          export MOON_HOME="$GITHUB_WORKSPACE/work/sdk"
+          export PATH="$MOON_HOME/bin:$PATH"
+          python -B tools/starter.py --archive _build/publish/*-moonreflow-*.zip --check --out work/starter.zip
       - name: Reject off-by-one mistakes in source selections
         run: |
           export MOON_HOME="$GITHUB_WORKSPACE/work/sdk"
@@ -106,4 +111,29 @@ jobs:
           & (Join-Path $vs 'Common7\Tools\Launch-VsDevShell.ps1') -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
           Set-Location -LiteralPath $env:GITHUB_WORKSPACE
           Get-Command cl.exe
+          python -B tools/verify.py --exact --native stock --out work/native-ci
+
+  macos-native:
+    runs-on: macos-15
+    timeout-minutes: 35
+    env:
+      MOON_NO_TELEMETRY: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14.4"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24.20.0"
+          package-manager-cache: false
+      - name: Install the pinned compiler and core
+        run: python -B tools/bootstrap.py --fetch
+      - name: Check Apple Silicon Native, JS, Wasm-GC and Wasm
+        run: |
+          test "$(uname -m)" = arm64
           python -B tools/verify.py --exact --native stock --out work/native-ci

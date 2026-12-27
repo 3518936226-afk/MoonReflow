@@ -1,6 +1,8 @@
 # 验证与复现
 
-## 0.4.0 本地候选版
+## 0.4.0
+
+[线上测试](https://github.com/3518936226-afk/MoonReflow/actions/workflows/verify.yml)在 Ubuntu x86-64、Windows x64 MSVC 和 macOS Apple Silicon 上使用相同版本的 MoonBit 工具链，分别执行 JS、Wasm、Wasm-GC 和原生测试。Ubuntu 还执行三浏览器、终端、接入和差分验证。查看结果时请核对提交号和对应平台的状态。
 
 使用下方列出的锁定工具和依赖。在源码根目录中运行下列命令，输出目录需为空或不存在。第二条命令仅测试选区故障，第一条的完整验证另有通用故障集。
 
@@ -67,7 +69,7 @@ python -B tools/verify.py --sdk work/sdk --exact --full --native mingw --typeche
 
 - `--full` 加入 Native、OpenSeek、历史失败重放、独立样式模型、6 组普通差分、人工变异和缩小版基准。另加 `--bench` 执行完整样本。`--exact` 额外匹配 Python 和 Node 补丁版本。
 - [Windows 同步 Native](../tools/native_windows.py) 使用官方生成的代码和同步运行时，未编译需要 MSVC 的事件及线程路径。可在配置 MSVC 的开发环境选择 `--native stock`。`--native skip` 会明确跳过。
-- [CI 配置](../.github/workflows/verify.yml) 固定 Linux 依赖与三种浏览器，另含可手动触发的 Windows 原版 Native 作业。工作流尚未在 GitHub 运行。
+- 0.3.2 的 [公开运行记录](https://github.com/3518936226-afk/MoonReflow/actions/runs/51001764602)覆盖 Ubuntu 和 Windows MSVC。本文后续的 141 项数据来自发布前的本地验证。
 
 ## Linux x86_64
 

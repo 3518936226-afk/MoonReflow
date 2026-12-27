@@ -49,8 +49,9 @@ def unpack(file,dest):
         with tarfile.open(file) as t:t.extractall(dest,filter='data')
 
 def main(folder,fetch,check_only):
-    host={'Windows':'windows','Linux':'linux'}.get(platform.system())
-    if host is None or architecture().lower() not in ['x86_64','amd64']:
+    host={'Windows':'windows','Linux':'linux','Darwin':'darwin'}.get(platform.system())
+    supported=('arm64','aarch64') if host=='darwin' else ('x86_64','amd64')
+    if host is None or architecture().lower() not in supported:
         raise SystemExit('Install the matching MoonBit SDK manually on this platform.')
     suffix='.zip' if host=='windows' else '.tar.gz'
     home=folder.resolve()
@@ -61,7 +62,7 @@ def main(folder,fetch,check_only):
     if home.exists():raise FileExistsError(f'Refusing to replace {home}. Use a fresh folder or run tools/verify.py.')
     unpack(inputs['sdk'],home)
     unpack(inputs['core'],home/'lib')
-    if host=='linux':
+    if host in ('linux','darwin'):
         for p in [*(home/'bin').iterdir(),home/'bin/internal/tcc']:
             if p.is_file():p.chmod(p.stat().st_mode|0o111)
     env=prepare(home)
