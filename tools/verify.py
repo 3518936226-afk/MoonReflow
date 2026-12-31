@@ -70,6 +70,8 @@ def run(a):
         stage('format','moon','fmt','--check')
         py('unicode','tools/unicode_data.py','--check')
         py('contracts','tools/contracts.py')
+        stage('check','moon','check','--frozen','-d')
+        stage('build','moon','build','--frozen','-d')
         for target in ['js','wasm-gc','wasm']:tests(target)
         if mode=='stock':tests('native')
         elif mode=='mingw':

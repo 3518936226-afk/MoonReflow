@@ -1,15 +1,15 @@
 """Checked comparison to the rebuilt 0.2.0 library, alternating fresh Node processes."""
 import argparse, json, math, statistics, subprocess, tempfile
 from pathlib import Path
-from previous import ROOT, VERSION, RELEASE, bundle, previous, sha
+from previous import ROOT, VERSION, REBUILT_JS, bundle, previous, sha
 
 
 def run(out, revision, quick):
     old = previous()
     work = Path(tempfile.mkdtemp(dir=ROOT/'work', prefix='interactive-'))
     builds = dict(previous=bundle(old, work/'old'), current=bundle(ROOT, work/'new'))
-    if sha(builds['previous']) != RELEASE:
-        raise ValueError('Use the pinned SDK to rebuild the exact 0.2.0 release')
+    if sha(builds['previous']) != REBUILT_JS:
+        raise ValueError('Rebuilt 0.2.0 JS differs. Use the SDK in toolchain.lock.json')
     out.mkdir(parents=True, exist_ok=True)
     runs = 1 if quick else 5
     profile = 'quick' if quick else 'full'

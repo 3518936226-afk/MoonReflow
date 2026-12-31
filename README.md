@@ -10,6 +10,18 @@ MoonReflow 是给终端应用、日志阅读器和对话界面用的 MoonBit 库
 
 [Mooncakes](https://mooncakes.io/docs/3518936226-afk/moonreflow) · [GitHub](https://github.com/3518936226-afk/MoonReflow) · [自动化测试](https://github.com/3518936226-afk/MoonReflow/actions/workflows/verify.yml) · [下载与发布记录](https://github.com/3518936226-afk/MoonReflow/releases)
 
+## 从源码验证
+
+在仓库根目录运行下面的命令。当前源码和 CI 使用 [MoonBit 工具链](https://www.moonbitlang.com/download) 的 `moonc 1.0.0-rc3+59b6157b9` 与配套 core。`moon version --all` 可同时查看编译器及包管理器版本。
+
+```sh
+moon check --frozen -d
+moon build --frozen -d
+moon test --frozen -d
+```
+
+默认后端为 Wasm-GC。下文的[独立示例](#先跑一个真实消费者)会从打包产物运行实际调用方。
+
 ## 在 MoonBit 项目中安装
 
 在使用它的模块根目录安装。0.4.0 新增原文选区，已使用 0.3.2 的项目也需更新依赖。

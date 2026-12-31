@@ -1,4 +1,4 @@
-"""Install a verified RC2 compiler and core under this checkout. Python 3.12+."""
+"""Install the verified compiler and core from toolchain.lock.json under this checkout. Python 3.12+."""
 import argparse, hashlib, json, os, platform, shutil, subprocess, sys, sysconfig, tarfile, urllib.request, zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]

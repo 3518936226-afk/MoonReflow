@@ -4,7 +4,8 @@ import hashlib, subprocess, tempfile, zipfile
 from run import ROOT, build
 VERSION = '4957720db05f377223ab38125f6b1e17587e9ff1'
 ARCHIVE = 'c82b1ddc0b1f4d049de378230352fe8d831152cb5685f61350b850467a1fc8be'
-RELEASE = 'b81fba1575b3d117baf054f1a3e922a5d79a67ffe448f7691d2d1a0fb597ffbb'
+# JS built from ARCHIVE with the RC3 toolchain in toolchain.lock.json.
+REBUILT_JS = '71254c3ecec2b050c9204cb54edf37c06c2fcb624b06271072a3a9fc9b57dba4'
 
 
 def sha(p):

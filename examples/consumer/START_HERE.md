@@ -1,6 +1,6 @@
 # 用自己的程序试用 MoonReflow
 
-本地示例需要 MoonBit 1.0.0-rc2+ca74ebe6d 和它配套的 core（moon 0.1.20261207）。请先解压整个目录，在本文件所在目录打开终端。用 `moon version --all` 检查版本。运行以下命令不需要注册账号或发布依赖。
+本地示例需要 MoonBit 1.0.0-rc3+59b6157b9 和它配套的 core（moon 0.1.20261218）。请先解压整个目录，在本文件所在目录打开终端。用 `moon version --all` 检查版本。运行以下命令不需要注册账号或发布依赖。
 
 ```sh
 cd reader

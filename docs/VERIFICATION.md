@@ -2,6 +2,10 @@
 
 ## 0.4.0
 
+当前分支使用 `moonc 1.0.0-rc3+59b6157b9`、`moon 0.1.20261218` 和配套 core。精确版本与各平台文件摘要见 [toolchain.lock.json](../toolchain.lock.json)。首次安装请在干净的源码目录运行 `python -B tools/bootstrap.py --fetch`，然后运行 `python -B tools/verify.py`。脚本会优先使用本地 `work/sdk`。如果需要同时保留旧版 SDK 的复现环境，请使用单独的源码目录，以免旧版下载缓存被当成新输入。
+
+验证会对主模块显式运行 `moon check` 和 `moon build`，然后执行各后端测试。`v0.4.0` 标签及 `evidence/0.4.0` 保留原发布环境下的记录。rc3 更新了四份生成接口的首行注释。复核原版摘要时只对这一行使用 rc2 的固定文本，其余字节仍逐一参与校验。当前接口另由 `moon info` 在隔离目录重新生成并逐文件比较。复跑原始归档请使用对应标签的源码与工具链。当前分支的结果以同一提交的 CI 为准。
+
 [线上测试](https://github.com/3518936226-afk/MoonReflow/actions/workflows/verify.yml)在 Ubuntu x86-64、Windows x64 MSVC 和 macOS Apple Silicon 上使用相同版本的 MoonBit 工具链，分别执行 JS、Wasm、Wasm-GC 和原生测试。Ubuntu 还执行三浏览器、终端、接入和差分验证。查看结果时请核对提交号和对应平台的状态。
 
 使用下方列出的锁定工具和依赖。在源码根目录中运行下列命令，输出目录需为空或不存在。第二条命令仅测试选区故障，第一条的完整验证另有通用故障集。

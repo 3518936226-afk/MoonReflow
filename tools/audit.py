@@ -174,7 +174,7 @@ def check_replays(base, report):
 
 def audit_selection(base, report, kit, archive):
     """Check the 0.4 candidate's local runs separately from the 0.3.2 archive."""
-    check(report['status']=='PASS' and report['module_sha256']==module_hash(), 'source')
+    check(report['status']=='PASS' and report['module_sha256']==module_hash(rc2_info=True), 'source')
     runs=report['stages']
     stages={s['id'] for s in runs}
     check(len(stages)==len(runs) and all(s['status']=='PASS' and s['exit']==0 for s in runs), 'stages')

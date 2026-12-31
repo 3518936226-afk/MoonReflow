@@ -13,10 +13,15 @@ def module_files():
             if f.is_file() and (f.suffix in ('.mbt','.mbti') or f.name in ('moon.pkg','moon.mod')):
                 yield f.relative_to(ROOT)
 
-def module_hash(manifest=None):
+def module_hash(manifest=None, *, rc2_info=False):
     h=hashlib.sha256()
     for rel in module_files():
         data = manifest if manifest is not None and rel.as_posix() == 'moon.mod' else normalized(ROOT/rel)
+        # The 0.4.0 receipt hashes RC2's fixed first line. Preserve every other byte.
+        if rc2_info and rel.name == 'pkg.generated.mbti':
+            current = b"// Generated file, DON'T EDIT IT\n"
+            if data.startswith(current):
+                data = b"// Generated using `moon info`, DON'T EDIT IT\n" + data[len(current):]
         h.update(rel.as_posix().encode('utf-8')+b'\0'+data+b'\0')
     return h.hexdigest()
 

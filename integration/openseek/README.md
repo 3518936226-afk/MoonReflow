@@ -1,6 +1,6 @@
 # OpenSeek transcript integration
 
-Run `python -B tools/openseek.py --out work/open-first` from this repository with MoonBit 1.0 RC2. Use a fresh directory on each run. All source inputs are local and hash-checked before use.
+Run `python -B tools/openseek.py --out work/open-first` from this repository with the MoonBit 1.0 RC3 toolchain pinned in this checkout. Use a fresh directory on each run. All source inputs are local and hash-checked before use.
 
 The adapter projects a MoonReflow viewport onto the real [OpenSeek terminal Surface](https://github.com/moonbitlang/openseek/tree/9b5f058a1642527a545d9e676281800f63c2ddab/openseek_tui/tui/internal/surface). All three render paths constrain the surface width to the viewport range of 1 through 1,048,576 cells. A caller can provide a per-source-line style. It preserves the old frame when a later frame is rendered. It compiles inside the same module because OpenSeek correctly keeps Surface internal.
 
